@@ -1,0 +1,15 @@
+# Classic Films on Render — one Node web service.
+# Render injects PORT automatically; do not set it here.
+services:
+  - type: web
+    name: classic-films
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TMDB_READ_ACCESS_TOKEN
+        sync: false

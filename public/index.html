@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classic Films — Watch Public-Domain Classics Free, Plus New Films &amp; Series</title>
+  <meta name="description" content="Classic Films: 16 public-domain classics that play in full and free, plus a TMDB catalogue of trending movies and series with honest where-to-watch links.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="/">CLASSIC<span>FILMS</span></a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/movies.html">Movies</a>
+        <a href="/series.html">Series</a>
+        <a href="/search.html">Search</a>
+        <a href="/about.html">About</a>
+      </nav>
+      <form class="header-search" id="header-search-form" role="search">
+        <input id="header-search-input" type="search" placeholder="Search films…" aria-label="Search films">
+        <button class="btn btn-sm" type="submit">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-track" id="hero-track"></div>
+      <div class="hero-controls">
+        <div class="hero-dots" id="hero-dots"></div>
+        <button type="button" id="hero-prev" aria-label="Previous feature">&#8249;</button>
+        <button type="button" id="hero-next" aria-label="Next feature">&#8250;</button>
+      </div>
+    </div>
+
+    <div class="container">
+      <section aria-labelledby="browse-heading">
+        <div class="section-head"><h2 id="browse-heading">Browse by genre</h2></div>
+        <div class="tiles">
+          <a class="tile" href="/search.html?q=Horror"><strong>Horror</strong><span>4 free classics</span></a>
+          <a class="tile" href="/search.html?q=Film+Noir"><strong>Film Noir</strong><span>4 free classics</span></a>
+          <a class="tile" href="/search.html?q=Comedy"><strong>Comedy</strong><span>3 free classics</span></a>
+          <a class="tile" href="/search.html?q=Sci-Fi"><strong>Sci-Fi</strong><span>3 free classics</span></a>
+          <a class="tile" href="/search.html?q=Thriller"><strong>Thriller</strong><span>Charade (1963)</span></a>
+          <a class="tile" href="/search.html?q=Western"><strong>Western</strong><span>The Great Train Robbery</span></a>
+          <a class="tile" href="/search.html?q=Silent"><strong>Silent Era</strong><span>6 silent classics</span></a>
+          <a class="tile" href="/search.html?q=Shorts"><strong>Shorts</strong><span>2 short films</span></a>
+        </div>
+      </section>
+
+      <section aria-labelledby="latest-heading">
+        <div class="section-head">
+          <h2 id="latest-heading">Latest updates</h2>
+          <span class="muted small">Trending this week — TMDB, fetched 2 December 2026</span>
+          <a class="more" href="/movies.html">All movies &rarr;</a>
+        </div>
+        <div class="grid" id="latest-movies"></div>
+      </section>
+
+      <section aria-labelledby="classics-heading">
+        <div class="section-head">
+          <h2 id="classics-heading">The full collection — free films to watch in full</h2>
+          <span class="muted small">Public domain &middot; plays on this site from the Internet Archive</span>
+        </div>
+        <div class="grid" id="classics-grid"></div>
+      </section>
+
+      <section aria-labelledby="recent-movies-heading">
+        <div class="section-head">
+          <h2 id="recent-movies-heading">Recently updated movies</h2>
+          <a class="more" href="/movies.html">All movies &rarr;</a>
+        </div>
+        <div class="grid" id="recent-movies"></div>
+      </section>
+
+      <section aria-labelledby="recent-series-heading">
+        <div class="section-head">
+          <h2 id="recent-series-heading">Recently updated series</h2>
+          <a class="more" href="/series.html">All series &rarr;</a>
+        </div>
+        <div class="grid" id="recent-series"></div>
+      </section>
+
+      <section aria-labelledby="top-heading">
+        <div class="section-head"><h2 id="top-heading">Top rated</h2></div>
+        <div class="ranked">
+          <div>
+            <h3>Top movies</h3>
+            <ol id="top-movies"></ol>
+          </div>
+          <div>
+            <h3>Top shows</h3>
+            <ol id="top-shows"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="why-heading">
+        <div class="promo">
+          <h2 id="why-heading">Why it&rsquo;s free</h2>
+          <p>The 16 films in the collection are in the public domain in the United States — their copyrights expired or were never renewed. That is why they can play here in full, free, from the Internet Archive. Newer films are still under copyright: this site lists them, shows their rating and overview, and links out to the services that stream them. It never hosts, embeds or links to unlicensed copies.</p>
+          <ul>
+            <li><strong>Free classics:</strong> watch the whole film on this site, no account.</li>
+            <li><strong>New films &amp; series:</strong> TMDB catalogue with honest where-to-watch information.</li>
+            <li><strong>No downloads of copyrighted films, no torrents, no piracy links.</strong></li>
+          </ul>
+        </div>
+      </section>
+
+      <section aria-labelledby="archive-heading">
+        <div class="section-head">
+          <h2 id="archive-heading">Search the Internet Archive</h2>
+          <span class="muted small">Live search of Archive feature films — thousands more</span>
+        </div>
+        <form id="archive-form" class="filters" role="search">
+          <label for="archive-input">Title</label>
+          <input id="archive-input" type="search" placeholder="e.g. Nosferatu" aria-label="Archive title">
+          <label for="archive-decade">Decade</label>
+          <select id="archive-decade">
+            <option value="">Any decade</option>
+            <option value="1900">1900s</option>
+            <option value="1910">1910s</option>
+            <option value="1920">1920s</option>
+            <option value="1930">1930s</option>
+            <option value="1940">1940s</option>
+            <option value="1950">1950s</option>
+            <option value="1960">1960s</option>
+          </select>
+          <button class="btn" type="submit">Search the Archive</button>
+        </form>
+        <div id="archive-results"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="logo" href="/">CLASSIC<span>FILMS</span></a>
+        <p class="attribution">Classic Films is a catalogue of public-domain films that play in full, plus a TMDB catalogue of new films and series that link out to where to watch. This product uses the TMDB API but is not endorsed or certified by TMDB. Movie and TV data: TMDB, fetched 2 December 2026. Films: Internet Archive.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/about.html">About</a>
+        <a href="/dmca.html">DMCA</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+    </div>
+    <div class="container small muted" style="margin-top:16px">&copy; <span id="year">2026</span> Classic Films. Public-domain films play free; new titles link to their legal streaming homes.</div>
+  </footer>
+
+  <div class="theater" id="theater" role="dialog" aria-modal="true" aria-labelledby="theater-title">
+    <div class="theater-inner">
+      <h2 id="theater-title"></h2>
+      <p class="muted small" id="theater-note"></p>
+      <div class="theater-frame" id="theater-frame"></div>
+      <button class="btn btn-ghost theater-close" id="theater-close" type="button">Close player</button>
+    </div>
+  </div>
+
+  <script src="/js/app.js" defer></script>
+</body>
+</html>

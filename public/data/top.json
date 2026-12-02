@@ -1,0 +1,148 @@
+{
+ "fetched": "2026-12-02",
+ "source": "TMDB /movie/top_rated + /tv/top_rated (page 1)",
+ "top_movies": [
+  {
+   "tmdb_id": 1560520,
+   "title": "Batman: Knightfall Part 1: Knightfall",
+   "year": "2026",
+   "rating": 9.1,
+   "poster_path": "/360qdtu2hLnqMu8SVHMywn420w1.jpg"
+  },
+  {
+   "tmdb_id": 980431,
+   "title": "Avatar Aang: The Last Airbender",
+   "year": "2026",
+   "rating": 9.0,
+   "poster_path": "/3sgnSfNT27Bx5O5ukr7B26mhEQq.jpg"
+  },
+  {
+   "tmdb_id": 1007757,
+   "title": "Swapped",
+   "year": "2026",
+   "rating": 8.8,
+   "poster_path": "/tHhxWxge06goXU6ZQH1hj7vK8Hd.jpg"
+  },
+  {
+   "tmdb_id": 1311031,
+   "title": "Demon Slayer: Kimetsu no Yaiba Infinity Castle",
+   "year": "2025",
+   "rating": 8.8,
+   "poster_path": "/fWVSwgjpT2D78VUh6X8UBd2rorW.jpg"
+  },
+  {
+   "tmdb_id": 1632181,
+   "title": "Accidental Partners",
+   "year": "2026",
+   "rating": 8.8,
+   "poster_path": "/j0CIVzeR7hRAPBPGR54qDZoOQpp.jpg"
+  },
+  {
+   "tmdb_id": 278,
+   "title": "The Shawshank Redemption",
+   "year": "1994",
+   "rating": 8.7,
+   "poster_path": "/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg"
+  },
+  {
+   "tmdb_id": 1621552,
+   "title": "Facing El Chapo",
+   "year": "2026",
+   "rating": 8.7,
+   "poster_path": "/alpf5v4UqSFawPmG9RX03Or4BDk.jpg"
+  },
+  {
+   "tmdb_id": 238,
+   "title": "The Godfather",
+   "year": "1972",
+   "rating": 8.7,
+   "poster_path": "/3bhkrj58Vtu7enYsRolD1fZdja1.jpg"
+  },
+  {
+   "tmdb_id": 687163,
+   "title": "Project Hail Mary",
+   "year": "2026",
+   "rating": 8.6,
+   "poster_path": "/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg"
+  },
+  {
+   "tmdb_id": 389,
+   "title": "12 Angry Men",
+   "year": "1957",
+   "rating": 8.6,
+   "poster_path": "/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg"
+  }
+ ],
+ "top_shows": [
+  {
+   "tmdb_id": 312359,
+   "title": "Dragon Ball Super: Beerus",
+   "year": "2026",
+   "rating": 9.6,
+   "poster_path": "/AojgldgsOlzZV8ahyOzaiAjJWvV.jpg"
+  },
+  {
+   "tmdb_id": 276161,
+   "title": "Teach You a Lesson",
+   "year": "2026",
+   "rating": 9.3,
+   "poster_path": "/fMECSPrTmRClSViMsXFYmiYIcWP.jpg"
+  },
+  {
+   "tmdb_id": 299167,
+   "title": "Dutton Ranch",
+   "year": "2026",
+   "rating": 9.1,
+   "poster_path": "/xsiecCxd8lkcAluw0wWwbW5CwSv.jpg"
+  },
+  {
+   "tmdb_id": 1396,
+   "title": "Breaking Bad",
+   "year": "2008",
+   "rating": 9.0,
+   "poster_path": "/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg"
+  },
+  {
+   "tmdb_id": 229544,
+   "title": "Among Us",
+   "year": "2026",
+   "rating": 8.9,
+   "poster_path": "/ourBbG4B1dAjfFUCzuUYEZpR101.jpg"
+  },
+  {
+   "tmdb_id": 278573,
+   "title": "Perfect Crown",
+   "year": "2026",
+   "rating": 8.9,
+   "poster_path": "/ocXkHSslrSWMz2ZJGl5MjF6dQr3.jpg"
+  },
+  {
+   "tmdb_id": 85077,
+   "title": "The Chosen",
+   "year": "2019",
+   "rating": 8.9,
+   "poster_path": "/nr0r7YTn1l84KLG1iCSO5ofHTvO.jpg"
+  },
+  {
+   "tmdb_id": 214999,
+   "title": "The Good Bad Mother",
+   "year": "2023",
+   "rating": 8.9,
+   "poster_path": "/m3xAWhl5Au7EYm6d2EQ26lPjuQF.jpg"
+  },
+  {
+   "tmdb_id": 273240,
+   "title": "Off Campus",
+   "year": "2026",
+   "rating": 8.8,
+   "poster_path": "/tcPc5ZMBO4y2BtCJMe3o2nwZb2B.jpg"
+  },
+  {
+   "tmdb_id": 209867,
+   "title": "Frieren: Beyond Journey's End",
+   "year": "2023",
+   "rating": 8.8,
+   "poster_path": "/dqZENchTd7lp5zht7BdlqM7RBhD.jpg"
+  }
+ ]
+}

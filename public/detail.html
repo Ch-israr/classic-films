@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Title — Classic Films</title>
+  <meta name="description" content="Film details on Classic Films: rating, runtime, overview, and where to watch. Public-domain classics play in full and free.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="detail">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="/">CLASSIC<span>FILMS</span></a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/movies.html">Movies</a>
+        <a href="/series.html">Series</a>
+        <a href="/search.html">Search</a>
+        <a href="/about.html">About</a>
+      </nav>
+      <form class="header-search" id="header-search-form" role="search">
+        <input id="header-search-input" type="search" placeholder="Search films…" aria-label="Search films">
+        <button class="btn btn-sm" type="submit">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <p style="margin-top:20px"><a href="/" class="muted">&larr; Back to home</a></p>
+      <div id="detail-root"></div>
+      <div id="more-like" style="margin-top:36px"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="logo" href="/">CLASSIC<span>FILMS</span></a>
+        <p class="attribution">Classic Films is a catalogue of public-domain films that play in full, plus a TMDB catalogue of new films and series that link out to where to watch. This product uses the TMDB API but is not endorsed or certified by TMDB. Movie and TV data: TMDB, fetched 2 December 2026. Films: Internet Archive.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/about.html">About</a>
+        <a href="/dmca.html">DMCA</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+    </div>
+    <div class="container small muted" style="margin-top:16px">&copy; <span id="year">2026</span> Classic Films. Public-domain films play free; new titles link to their legal streaming homes.</div>
+  </footer>
+
+  <div class="theater" id="theater" role="dialog" aria-modal="true" aria-labelledby="theater-title">
+    <div class="theater-inner">
+      <h2 id="theater-title"></h2>
+      <p class="muted small" id="theater-note"></p>
+      <div class="theater-frame" id="theater-frame"></div>
+      <button class="btn btn-ghost theater-close" id="theater-close" type="button">Close player</button>
+    </div>
+  </div>
+
+  <script src="/js/app.js" defer></script>
+</body>
+</html>

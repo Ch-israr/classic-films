@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Use — Classic Films</title>
+  <meta name="description" content="Terms of use for Classic Films.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="info">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="/">CLASSIC<span>FILMS</span></a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/movies.html">Movies</a>
+        <a href="/series.html">Series</a>
+        <a href="/search.html">Search</a>
+        <a href="/about.html">About</a>
+      </nav>
+      <form class="header-search" id="header-search-form" role="search">
+        <input id="header-search-input" type="search" placeholder="Search films…" aria-label="Search films">
+        <button class="btn btn-sm" type="submit">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <div class="container prose">
+      <h1>Terms of Use</h1>
+      <p>Last updated: 2 December 2026.</p>
+      <h2>The service</h2>
+      <p>Classic Films is a free film catalogue. Public-domain films play in full on this site from the Internet Archive. Newer films and series are listed as catalogue entries only; they do not play here and are not available to download from here.</p>
+      <h2>Acceptable use</h2>
+      <ul>
+        <li>Use the site for personal, non-commercial browsing and watching.</li>
+        <li>Do not attempt to download, copy, or re-host copyrighted titles through this site — there is no such feature, and trying to abuse the site&rsquo;s proxies or players to fetch unlicensed content is not permitted.</li>
+        <li>Do not scrape the site aggressively or attempt to disrupt it. The catalogue data is refreshed periodically by the operator; if you need bulk data, use TMDB&rsquo;s and the Internet Archive&rsquo;s own APIs under their terms.</li>
+      </ul>
+      <h2>Content and accuracy</h2>
+      <p>Film facts, ratings, and where-to-watch information come from TMDB and the Internet Archive and are refreshed periodically (catalogue data on this deployment was fetched 2 December 2026). Availability changes; a provider listed on a title page may no longer carry it, and a title shown as unreleased may since have been released. The TMDB page linked from each title is the current source.</p>
+      <p>Public-domain status is judged under United States law. A film that is public domain in the US may still be protected elsewhere; you are responsible for complying with the law where you watch from.</p>
+      <h2>Third-party links</h2>
+      <p>The site links to the Internet Archive, TMDB, and streaming services. Those sites have their own terms and privacy policies, and the operator of this site is not responsible for them.</p>
+      <h2>Liability</h2>
+      <p>The site is provided &ldquo;as is&rdquo;, without warranties of any kind. To the extent permitted by law, the operator is not liable for interruptions, inaccuracies in third-party data, or the content of linked sites.</p>
+      <h2>Changes</h2>
+      <p>These terms may change; the &ldquo;last updated&rdquo; date above will change with them. Continued use of the site after a change means you accept the new terms.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="logo" href="/">CLASSIC<span>FILMS</span></a>
+        <p class="attribution">Classic Films is a catalogue of public-domain films that play in full, plus a TMDB catalogue of new films and series that link out to where to watch. This product uses the TMDB API but is not endorsed or certified by TMDB. Movie and TV data: TMDB, fetched 2 December 2026. Films: Internet Archive.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/about.html">About</a>
+        <a href="/dmca.html">DMCA</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+    </div>
+    <div class="container small muted" style="margin-top:16px">&copy; <span id="year">2026</span> Classic Films. Public-domain films play free; new titles link to their legal streaming homes.</div>
+  </footer>
+
+  <div class="theater" id="theater" role="dialog" aria-modal="true" aria-labelledby="theater-title">
+    <div class="theater-inner">
+      <h2 id="theater-title"></h2>
+      <p class="muted small" id="theater-note"></p>
+      <div class="theater-frame" id="theater-frame"></div>
+      <button class="btn btn-ghost theater-close" id="theater-close" type="button">Close player</button>
+    </div>
+  </div>
+
+  <script src="/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search — Classic Films</title>
+  <meta name="description" content="Search the Classic Films catalogue: free public-domain classics and the TMDB catalogue of movies and series.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="search">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="/">CLASSIC<span>FILMS</span></a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/movies.html">Movies</a>
+        <a href="/series.html">Series</a>
+        <a href="/search.html">Search</a>
+        <a href="/about.html">About</a>
+      </nav>
+      <form class="header-search" id="header-search-form" role="search">
+        <input id="header-search-input" type="search" placeholder="Search films…" aria-label="Search films">
+        <button class="btn btn-sm" type="submit">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section>
+        <h1 id="search-heading">Search</h1>
+        <form id="search-form" class="search-box" role="search">
+          <input id="search-input" type="search" placeholder="Search by title, director or genre…" aria-label="Search the catalogue">
+          <button class="btn" type="submit">Search</button>
+        </form>
+        <div id="search-results"></div>
+      </section>
+
+      <section aria-labelledby="archive-heading">
+        <div class="section-head">
+          <h2 id="archive-heading">Search the Internet Archive</h2>
+          <span class="muted small">Live search of Archive feature films</span>
+        </div>
+        <form id="archive-form" class="filters" role="search">
+          <label for="archive-input">Title</label>
+          <input id="archive-input" type="search" placeholder="e.g. Metropolis" aria-label="Archive title">
+          <label for="archive-decade">Decade</label>
+          <select id="archive-decade">
+            <option value="">Any decade</option>
+            <option value="1900">1900s</option>
+            <option value="1910">1910s</option>
+            <option value="1920">1920s</option>
+            <option value="1930">1930s</option>
+            <option value="1940">1940s</option>
+            <option value="1950">1950s</option>
+            <option value="1960">1960s</option>
+          </select>
+          <button class="btn" type="submit">Search the Archive</button>
+        </form>
+        <div id="archive-results"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="logo" href="/">CLASSIC<span>FILMS</span></a>
+        <p class="attribution">Classic Films is a catalogue of public-domain films that play in full, plus a TMDB catalogue of new films and series that link out to where to watch. This product uses the TMDB API but is not endorsed or certified by TMDB. Movie and TV data: TMDB, fetched 2 December 2026. Films: Internet Archive.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/about.html">About</a>
+        <a href="/dmca.html">DMCA</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+    </div>
+    <div class="container small muted" style="margin-top:16px">&copy; <span id="year">2026</span> Classic Films. Public-domain films play free; new titles link to their legal streaming homes.</div>
+  </footer>
+
+  <div class="theater" id="theater" role="dialog" aria-modal="true" aria-labelledby="theater-title">
+    <div class="theater-inner">
+      <h2 id="theater-title"></h2>
+      <p class="muted small" id="theater-note"></p>
+      <div class="theater-frame" id="theater-frame"></div>
+      <button class="btn btn-ghost theater-close" id="theater-close" type="button">Close player</button>
+    </div>
+  </div>
+
+  <script src="/js/app.js" defer></script>
+</body>
+</html>

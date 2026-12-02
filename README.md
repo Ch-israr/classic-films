@@ -1,0 +1,141 @@
+# Classic Films
+
+A legal movie site in a dark streaming layout (hero carousel, latest updates,
+recently updated movies and series, genre browsing, detail pages, DMCA page).
+Only the **layout** is modelled on a familiar streaming-site pattern — the
+content and the model are this site's own, legal ones:
+
+- **16 public-domain classics play in full, free**, from the Internet Archive
+  (*Night of the Living Dead*, *Nosferatu*, *Metropolis*, *Charade*,
+  *His Girl Friday*, *The General*, and 10 more). Every Archive identifier
+  was verified live against `archive.org/metadata` on 2 December 2026.
+- **New movies and series are a TMDB catalogue only.** They never play on
+  this site. Each title page shows its rating, overview and runtime, and
+  where it streams in the US and UAE where TMDB reports it. Unreleased or
+  cinema-only titles say so honestly instead of inventing a provider.
+- **No downloads of copyrighted films, no torrents, no piracy links, no
+  unlicensed embeds.** Ever.
+
+## Quick start (local)
+
+```bash
+npm install
+npm start          # serves http://localhost:3000
+```
+
+Open http://localhost:3000. The site works with **no API token at all** —
+it reads the baked-in catalogue in `public/data/*.json`.
+
+## Environment variables
+
+| Variable | Required? | What it is |
+|---|---|---|
+| `TMDB_READ_ACCESS_TOKEN` | No | TMDB API Read Access Token (v4 auth) — the long token from TMDB account settings → API. Enables live TMDB lookups through `/api/tmdb/*` and the data refresh script. Without it the site uses baked data and `/api/tmdb/*` answers 503. |
+| `PORT` | No | Port for the Express server (default `3000`). Render injects its own `PORT` — do not set it there. |
+| `NODE_ENV` | No | `production` on Render; `development` locally. |
+
+Copy `.env.example` to `.env` for local development. **Never commit `.env`**
+and never paste a token into chat, a file, or a log. The short v3 API Key
+does **not** work as a Bearer token — use the Read Access Token.
+
+## Project structure
+
+```
+classic-films/
+├── public/                 # static site (served by Express, and by Vercel as-is)
+│   ├── index.html          # home: hero carousel, genres, latest, collection, top rated
+│   ├── movies.html         # movies listing with genre / year / rating / sort filters
+│   ├── series.html         # series listing with the same filters
+│   ├── search.html         # catalogue search + live Internet Archive search
+│   ├── detail.html         # title detail: player for classics, where-to-watch for TMDB
+│   ├── dmca.html  privacy.html  terms.html  about.html
+│   ├── css/style.css
+│   ├── js/app.js           # rendering, filters, search, carousel, theatre player
+│   └── data/               # baked catalogue, fetched 2026-12-02
+│       ├── classics.json   # 16 public-domain films + verified Archive identifiers
+│       ├── trending.json   # 12 trending movies + 12 trending series (TMDB)
+│       ├── top.json        # top 10 movies + top 10 series (TMDB)
+│       └── meta.json       # fetch date + notes
+├── lib/proxy.js            # shared TMDB + Archive proxy logic (both platforms)
+├── server.js               # Express server for Render / local
+├── api/
+│   ├── tmdb/[...path].js    # Vercel serverless TMDB proxy (catch-all)
+│   └── archive/[...path].js # Vercel serverless Archive proxy (catch-all)
+├── tools/fetch-data.js     # refresh the baked data (needs the TMDB token)
+├── test/smoke.js           # static checks run by `npm test`
+├── package.json  vercel.json  render.yaml  .env.example  .gitignore
+├── README.md  API.md  TEST-REPORT.md
+```
+
+## API endpoints (served by this codebase)
+
+| Endpoint | What it does |
+|---|---|
+| `GET /health` | `{ "status": "ok", "tmdb_configured": true/false }` |
+| `GET /api/tmdb/<tmdb-path>?<query>` | Server-side TMDB v3 proxy (Bearer token from env). Only read-only catalogue paths are allowed. 503 when no token is set. |
+| `GET /api/archive/search?q=...&rows=12` | Live Internet Archive `advancedsearch` (feature films). No auth. |
+| `GET /api/archive/metadata/:id` | Live Internet Archive metadata for one identifier. No auth. |
+
+Full per-API documentation — endpoints, auth, rate limits, pricing,
+limitations and how to swap providers — is in **`API.md`** (separate file).
+
+## Refreshing the catalogue data
+
+TMDB allows caching for up to 6 months. To refresh the baked data:
+
+```bash
+TMDB_READ_ACCESS_TOKEN=<your Read Access Token> npm run fetch-data
+```
+
+The script verifies every Archive identifier live first and aborts if any
+check fails, then rewrites `public/data/*.json` and updates the fetch date.
+After refreshing, also update the "fetched 2 December 2026" wording in the
+page footers and detail-page copy if the date has changed.
+
+## Deploy — Render
+
+1. Push this repo to GitHub.
+2. In Render: **New → Web Service → Build and deploy from a Git repository**,
+   pick the repo. Render detects `render.yaml` (or use it as a Blueprint:
+   **New → Blueprint**, pick the repo).
+3. Build command: `npm install`. Start command: `npm start`.
+   Health check path: `/health`.
+4. Set the environment variable `TMDB_READ_ACCESS_TOKEN` in the Render
+   dashboard (optional — the site works without it). Do not put the token
+   in `render.yaml` or in the repo.
+5. Deploy. Render assigns the URL; the app listens on Render's injected
+   `PORT`.
+
+## Deploy — Vercel
+
+1. Push this repo to GitHub.
+2. In Vercel: **Add New → Project → Import** the repo.
+3. No build step is needed: `public/` is served as static files and
+   `api/` is deployed as serverless functions (see `vercel.json`).
+   Framework preset: **Other**.
+4. Set the environment variable `TMDB_READ_ACCESS_TOKEN` in the Vercel
+   dashboard (optional — same baked-data fallback as above).
+5. Deploy. The same codebase serves both platforms; `server.js` is not
+   used on Vercel, and the `api/` functions are not used on Render.
+
+## Tests
+
+```bash
+npm test        # static checks: files, configs, data, links, secret scan
+```
+
+See **`TEST-REPORT.md`** for the actual results of the tests that were run,
+including what is **not** verified (notably: Render and Vercel deployments
+were not run — only local build/runtime and config syntax were verified).
+
+## Before going live
+
+- **Replace the DMCA contact address** in `public/dmca.html`
+  (`dmca@classicfilms.example`) with a real, monitored email address. The
+  page says so on its face until it is replaced.
+- Confirm the public-domain status of each classic under the law of every
+  country you operate in — status is judged here under US law and noted on
+  each film's page.
+- TMDB's free licence is for **non-commercial** use with attribution
+  (attribution is in the footer). Commercial use needs a separate TMDB
+  agreement — see `API.md`.

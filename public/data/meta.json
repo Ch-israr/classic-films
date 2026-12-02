@@ -1,0 +1,10 @@
+{
+ "fetched": "2026-12-02",
+ "site": "Classic Films",
+ "notes": [
+  "TMDB data baked in on 2026-12-02 from api.themoviedb.org/3. TMDB allows caching up to 6 months; refresh by re-running the fetch scripts (see API.md).",
+  "Trending titles with no watch providers and a 0.0 rating are unreleased/theatrical at fetch time; the site says so instead of inventing a provider.",
+  "All 16 classics were verified live against archive.org/metadata on 2026-12-02: mediatype=movies and a playable MP4 file exist for each identifier.",
+  "Posters are served from image.tmdb.org (TMDB image CDN) using the poster_path values in the data files."
+ ]
+}

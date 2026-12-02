@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Classic Films</title>
+  <meta name="description" content="About Classic Films: free public-domain classics that play in full, and a TMDB catalogue of new films and series with where-to-watch links.">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="info">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="/">CLASSIC<span>FILMS</span></a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/movies.html">Movies</a>
+        <a href="/series.html">Series</a>
+        <a href="/search.html">Search</a>
+        <a href="/about.html">About</a>
+      </nav>
+      <form class="header-search" id="header-search-form" role="search">
+        <input id="header-search-input" type="search" placeholder="Search films…" aria-label="Search films">
+        <button class="btn btn-sm" type="submit">Search</button>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <div class="container prose">
+      <h1>About Classic Films</h1>
+      <p>Classic Films is a small movie site with a simple idea: the films you can watch here are free because nobody owns them any more, and the films you can&rsquo;t watch here are listed honestly, with a link to where you can watch them legally.</p>
+      <h2>What plays here</h2>
+      <p>Sixteen public-domain classics — <em>Night of the Living Dead</em>, <em>Nosferatu</em>, <em>Metropolis</em>, <em>Charade</em>, <em>His Girl Friday</em>, <em>The General</em>, and more — play in full, free, in the on-site player. The video comes from the Internet Archive, which hosts these films. No account, no payment, no download of a copyrighted film.</p>
+      <p>Public-domain status is judged under United States law, where these films&rsquo; copyrights expired or were never renewed. Status can differ in other countries; the note on each film&rsquo;s page says so.</p>
+      <h2>What does not play here</h2>
+      <p>New movies and series are under copyright. This site lists them — poster, rating, overview, runtime — using data from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">TMDB</a>, and shows where they stream in the US and UAE where TMDB reports it. If a title is unreleased or cinema-only, the page says that instead of inventing a provider. The site never hosts, embeds, or links to unlicensed copies, and it never links to torrents.</p>
+      <h2>Where the data comes from</h2>
+      <ul>
+        <li><strong>Films:</strong> the Internet Archive (<a href="https://archive.org/" target="_blank" rel="noopener">archive.org</a>) — item pages and the embed player. Each classic&rsquo;s Archive identifier was verified live against the Archive metadata API on 2 December 2026.</li>
+        <li><strong>Catalogue data:</strong> TMDB (<a href="https://www.themoviedb.org/" target="_blank" rel="noopener">themoviedb.org</a>), fetched 2 December 2026 and baked into the site. This product uses the TMDB API but is not endorsed or certified by TMDB.</li>
+        <li><strong>Where to watch:</strong> TMDB watch-provider data for the US and UAE, fetched the same day.</li>
+      </ul>
+      <h2>Layout</h2>
+      <p>The layout follows the familiar dark streaming-site pattern — hero carousel, latest updates, recently updated movies and series, genre browsing, detail pages — because it is a good way to browse films. Only the layout is borrowed; the content and the model are this site&rsquo;s own, legal ones.</p>
+      <h2>Contact</h2>
+      <p>For copyright concerns, see the <a href="/dmca.html">DMCA page</a>. For anything else, use the contact details published with the deployed site.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="logo" href="/">CLASSIC<span>FILMS</span></a>
+        <p class="attribution">Classic Films is a catalogue of public-domain films that play in full, plus a TMDB catalogue of new films and series that link out to where to watch. This product uses the TMDB API but is not endorsed or certified by TMDB. Movie and TV data: TMDB, fetched 2 December 2026. Films: Internet Archive.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/about.html">About</a>
+        <a href="/dmca.html">DMCA</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+    </div>
+    <div class="container small muted" style="margin-top:16px">&copy; <span id="year">2026</span> Classic Films. Public-domain films play free; new titles link to their legal streaming homes.</div>
+  </footer>
+
+  <div class="theater" id="theater" role="dialog" aria-modal="true" aria-labelledby="theater-title">
+    <div class="theater-inner">
+      <h2 id="theater-title"></h2>
+      <p class="muted small" id="theater-note"></p>
+      <div class="theater-frame" id="theater-frame"></div>
+      <button class="btn btn-ghost theater-close" id="theater-close" type="button">Close player</button>
+    </div>
+  </div>
+
+  <script src="/js/app.js" defer></script>
+</body>
+</html>
