@@ -309,7 +309,7 @@
     if (isClassic) {
       html += '<div class="watch-box"><h2>Watch it here — free, in full</h2>' +
         "<p>This film is in the public domain in the United States, so it plays in full from the Internet Archive. " +
-        "No account, no payment. The player below is the Archive&rsquo;s own embed.</p>" +
+        "No account, no payment. The player is a direct MP4 stream from the Internet Archive, not an embed.</p>" +
         '<p class="small muted">' + esc(item.public_domain_note) + "</p></div>";
     } else {
       html += '<div class="watch-box"><h2>Where to watch</h2><p>This title is under copyright, so it does not play on this site. ' +
@@ -387,12 +387,31 @@
       var c = data.classics.find(function (x) { return x.id === id; });
       if (!c) return;
       titleEl.textContent = c.title + " (" + c.year + ")";
-      noteEl.innerHTML = "Playing in full from the Internet Archive — <a href='" + esc(c.archive_url) + "' target='_blank' rel='noopener'>open on archive.org</a>.";
-      frame.innerHTML = '<iframe src="' + esc(c.embed_url) + '" title="Watch ' + esc(c.title) + ' on the Internet Archive" allowfullscreen></iframe>';
+      noteEl.innerHTML = "Playing in full — a direct MP4 stream from the Internet Archive — <a href='" + esc(c.archive_url) + "' target='_blank' rel='noopener'>open on archive.org</a>.";
+      var posterUrl = c.backdrop_path ? IMG_ORIG + c.backdrop_path : poster(c.poster_path);
+      frame.innerHTML = '<video id="theater-video" controls preload="metadata" playsinline poster="' + esc(posterUrl) + '">' +
+        '<source src="' + esc(c.mp4_url) + '" type="video/mp4">' +
+        "Your browser cannot play this video. <a href='" + esc(c.archive_url) + "' target='_blank' rel='noopener'>Watch it on archive.org instead</a>." +
+        "</video>" +
+        '<p class="theater-error" id="theater-error" hidden>This video could not be loaded from the Internet Archive. <a href="' + esc(c.archive_url) + '" target="_blank" rel="noopener">Watch it on archive.org instead</a>.</p>';
+      var video = document.getElementById("theater-video");
+      if (video) {
+        video.addEventListener("error", function () {
+          var err = document.getElementById("theater-error");
+          if (err) err.hidden = false;
+        });
+        var src = video.querySelector("source");
+        if (src) src.addEventListener("error", function () {
+          var err = document.getElementById("theater-error");
+          if (err) err.hidden = false;
+        });
+      }
       theater.classList.add("open");
       document.body.style.overflow = "hidden";
     }
     function close() {
+      var video = document.getElementById("theater-video");
+      if (video) { video.pause(); video.removeAttribute("src"); video.load(); }
       theater.classList.remove("open");
       frame.innerHTML = "";
       document.body.style.overflow = "";

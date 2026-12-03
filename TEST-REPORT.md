@@ -1,11 +1,13 @@
 # Test Report — Classic Films
 
-Date: **2 December 2026**. All results below are from tests actually run
-on this date. Nothing in this file claims a test that was not run.
+Date: **2 December 2026**, updated **3 December 2026** (direct MP4 player).
+All results below are from tests actually run on those dates. Nothing in
+this file claims a test that was not run.
 
 ## Summary
 
-- Static checks (`npm test`): **40 passed, 0 failed** (final run).
+- Static checks (`npm test`): **42 passed, 0 failed** (final run, 3 Dec 2026;
+  was 40 on 2 Dec — 2 new checks added for the direct MP4 player).
 - Local server (`npm start`, Express on port 3101): all 9 pages, all CSS/JS/
   data files, and `/health` returned **HTTP 200**.
 - API proxies: TMDB proxy verified **live with a token** (200) and without
@@ -15,12 +17,17 @@ on this date. Nothing in this file claims a test that was not run.
   home renders 46 cards, hero carousel + theatre player work, detail
   pages render, filters and search work, live Archive search works.
   No horizontal overflow at either width. No JavaScript page errors.
+- **Direct MP4 player (3 Dec 2026):** all 16 chosen MP4 URLs verified
+  live with a Range request (HTTP 206, `video/mp4`); theatre opens a
+  native `<video>` with the correct `archive.org/download/…` source,
+  0 iframes, and Escape closes it and removes the video. See §10.
 - **Not verified:** Render deployment, Vercel deployment, and playback of
   a film inside a real user's browser. See "What was NOT verified".
 
 ## 1. Static checks — `npm test` (node test/smoke.js)
 
-Run: `npm install` then `npm test`. Final run: **40 passed, 0 failed**.
+Run: `npm install` then `npm test`. Final run: **42 passed, 0 failed**
+(3 December 2026; 40 on 2 December, plus 2 new MP4 checks — see §10).
 
 | Check | Result |
 |---|---|
@@ -156,8 +163,8 @@ Full identifier list: `night-of-the-living-dead_1968`, `nosferatu_201508`,
   mocked requests (§5), but the Vercel runtime, its routing of the
   `[...path].js` catch-all files, and the deployed site were not tested.
 - **Film playback in a real browser was not verified end-to-end.** The
-  theatre player opens the correct Archive embed URL and the embed URL
-  returns HTTP 200, but archive.org was unreachable from the headless
+  theatre player opens the correct Archive MP4 URL (see §10) and the MP4
+  URL returns HTTP 206, but archive.org was unreachable from the headless
   test browser (see §6), so actual video playback was not observed.
   The parent should play *Night of the Living Dead* on the deployed
   site and confirm it plays.
@@ -174,3 +181,65 @@ Full identifier list: `night-of-the-living-dead_1968`, `nosferatu_201508`,
    pattern restricted to a single line; the file was clean.
 3. Home-page "Thriller" tile said "Charade, and more" though there is
    only one thriller classic — changed to "Charade (1963)".
+
+## 10. Direct MP4 player — 3 December 2026
+
+The theatre overlay no longer uses the Internet Archive embed iframe.
+It renders a native `<video controls preload="metadata">` element whose
+`<source>` is the film's MP4 at `archive.org/download/<id>/<file>`.
+Closing (Close button, Escape, or click-outside) pauses the video and
+clears its source. If the video errors, a message with a link to the
+film's Archive page is shown. The detail-page copy now says the player
+is a direct MP4 stream, not an embed. `embed_url` is kept in the data
+as fallback reference data only; nothing in the site renders it as a
+player any more. `tools/fetch-data.js` re-verifies the same MP4 file on
+every future refresh.
+
+Pick rule: main full-film MP4, unless it is over 1 GB and a 512Kb
+derivative exists — then the 512Kb file. Charade, Plan 9 and The
+Stranger have no smaller full-film MP4, so their large main files are
+used. Every URL below was verified live on 3 December 2026 with a
+`Range: bytes=0-99` request: **all 16 returned HTTP 206,
+`Content-Type: video/mp4`, 100 bytes**.
+
+| Film | MP4 file | Size | Range check |
+|---|---|---|---|
+| Night of the Living Dead | Night of the Living Dead - (1968).mp4 | 532.8 MB | 206 |
+| Nosferatu | dom-6567newnosferatu.mp4 | 554.2 MB | 206 |
+| Charade | charade_fhd.mp4 | 3,554.3 MB | 206 |
+| His Girl Friday | his_girl_friday_512kb.mp4 | 380.8 MB | 206 |
+| Metropolis | Metropolis (1927) GBR Eureka Bluray.mp4 | 840.7 MB | 206 |
+| The Cabinet of Dr. Caligari | The Cabinet of Dr. Caligari.mp4 | 98.6 MB | 206 |
+| The General | The_General_512kb.mp4 | 279.5 MB | 206 |
+| Plan 9 from Outer Space | Plan 9 From Outer Space (1957)/mp4/Plan.9.From.Outer.Space.1957.mp4 | 1,335.2 MB | 206 |
+| The Little Shop of Horrors | The.Little.Shop.of.Horrors.60.mp4 | 409.6 MB | 206 |
+| Carnival of Souls | Carnival of Souls (1962) Cult Film ｜ Horror, Mystery ｜ Full Length Movie.mp4 | 815.9 MB | 206 |
+| Detour | Detour.mp4 | 404.1 MB | 206 |
+| D.O.A. | DOA 1950.mp4 | 453.1 MB | 206 |
+| The Stranger | The Stranger 1946.mp4 | 1,520.4 MB | 206 |
+| Scarlet Street | scarlet street-1945-restored movie-720p-hd.mp4 | 619.1 MB | 206 |
+| A Trip to the Moon | TripToTheMoon20Fps.mp4 | 147.2 MB | 206 |
+| The Great Train Robbery | TheGreatTrainRobbery.mp4 | 229.5 MB | 206 |
+
+Tests run for this change (3 December 2026):
+
+- `npm test`: **42 passed, 0 failed** (2 new checks: every classic has
+  an `archive.org/download/` `mp4_url` + file + size; the theatre uses
+  a native `<video>` with `mp4_url`, not an embed iframe).
+- `node --check`: `public/js/app.js`, `tools/fetch-data.js`,
+  `test/smoke.js` all pass.
+- Local server (port 3102): home **200**, `/health` **200**
+  `{"status":"ok","tmdb_configured":false}`.
+- Headless Chromium (Playwright, 1440×900): home shows 5 play buttons;
+  clicking one opens the theatre with a `<video id="theater-video">`
+  whose source is
+  `https://archive.org/download/night-of-the-living-dead_1968/Night%20of%20the%20Living%20Dead%20-%20%281968%29.mp4`,
+  0 iframes in the theatre; Escape closes it and the video element is
+  removed. Same source confirmed from the classic detail page. No
+  JavaScript page errors (only `ERR_TUNNEL_CONNECTION_FAILED` console
+  entries — the known VM limit: headless Chromium cannot reach the
+  public internet, so posters/MP4s do not load in the test browser).
+- **Not verified:** actual video playback in a real browser (see §8);
+  the error-fallback message was coded and its listener wired, but was
+  not triggered in the browser test because the video could not load
+  in that environment at all.

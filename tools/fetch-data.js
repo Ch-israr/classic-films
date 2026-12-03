@@ -44,6 +44,35 @@ const ARCHIVE = [
   ["The Great Train Robbery", 1903, "Western", "TheGreatTrainRobbery_555"],
 ];
 
+/* Direct MP4 files for the theatre player (one per classic, verified live
+   2026-12-03 with a Range request returning 206 video/mp4). Rule used to
+   pick them: the main full-film MP4, unless it is over 1 GB and a 512Kb
+   derivative exists — then the 512Kb file. Charade, Plan 9 and The Stranger
+   have no smaller full-film MP4, so their large main files are used. */
+const MP4_FILES = {
+  "night-of-the-living-dead_1968": "Night of the Living Dead - (1968).mp4",
+  "nosferatu_201508": "dom-6567newnosferatu.mp4",
+  "charade_fhd": "charade_fhd.mp4",
+  "his_girl_friday_ipod": "his_girl_friday_512kb.mp4",
+  "metropolis-lang": "Metropolis (1927) GBR Eureka Bluray.mp4",
+  "silent-the-cabinet-of-dr-caligari": "The Cabinet of Dr. Caligari.mp4",
+  "TheGeneral": "The_General_512kb.mp4",
+  "plan.-9.-from.-outer.-space.-1957": "Plan 9 From Outer Space (1957)/mp4/Plan.9.From.Outer.Space.1957.mp4",
+  "The.Little.Shop.of.Horrors.60": "The.Little.Shop.of.Horrors.60.mp4",
+  "carnival-of-souls-1962-cult-film-horror": "Carnival of Souls (1962) Cult Film ｜ Horror, Mystery ｜ Full Length Movie.mp4",
+  "Detour": "Detour.mp4",
+  "doa-1949": "DOA 1950.mp4",
+  "the-stranger-1946_202404": "The Stranger 1946.mp4",
+  "scarlet-street-1945-restored-movie-720p-hd": "scarlet street-1945-restored movie-720p-hd.mp4",
+  "ATripToTheMoon20Fps": "TripToTheMoon20Fps.mp4",
+  "TheGreatTrainRobbery_555": "TheGreatTrainRobbery.mp4",
+};
+
+function mp4Url(aid, file) {
+  return "https://archive.org/download/" + encodeURIComponent(aid) + "/" +
+    file.split("/").map((p) => encodeURIComponent(p)).join("/");
+}
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function tmdb(path, params) {
@@ -99,6 +128,7 @@ async function enrich(kind, item) {
 
 async function main() {
   // 1. Verify every Archive identifier live before anything is written.
+  const mp4ById = {};
   for (const [title, , , aid] of ARCHIVE) {
     const meta = await archiveMeta(aid);
     const mediatype = (meta.metadata || {}).mediatype;
@@ -106,7 +136,11 @@ async function main() {
     if (mediatype !== "movies" || !playable) {
       throw new Error(`Archive check failed for "${title}" (${aid}): mediatype=${mediatype}, playable=${playable}`);
     }
-    console.log(`Archive OK: ${title} (${aid})`);
+    const mp4File = MP4_FILES[aid];
+    const mp4Meta = (meta.files || []).find((f) => f.name === mp4File);
+    if (!mp4File || !mp4Meta) throw new Error(`Archive MP4 check failed for "${title}" (${aid}): ${mp4File} not in metadata`);
+    mp4ById[aid] = { file: mp4File, size: Number(mp4Meta.size || 0), url: mp4Url(aid, mp4File) };
+    console.log(`Archive OK: ${title} (${aid}) — MP4 ${mp4File} (${(mp4ById[aid].size / 1048576).toFixed(1)} MB)`);
     await sleep(50);
   }
 
@@ -159,6 +193,10 @@ async function main() {
       archive_id: aid,
       archive_url: `https://archive.org/details/${aid}`,
       embed_url: `https://archive.org/embed/${aid}`,
+      mp4_url: mp4ById[aid].url,
+      mp4_file: mp4ById[aid].file,
+      mp4_size_bytes: mp4ById[aid].size,
+      mp4_size_mb: Math.round((mp4ById[aid].size / 1048576) * 10) / 10,
       silent: year < 1930,
       short: Boolean(d.runtime && d.runtime <= 20),
       public_domain: true,

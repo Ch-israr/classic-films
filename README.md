@@ -9,6 +9,11 @@ content and the model are this site's own, legal ones:
   (*Night of the Living Dead*, *Nosferatu*, *Metropolis*, *Charade*,
   *His Girl Friday*, *The General*, and 10 more). Every Archive identifier
   was verified live against `archive.org/metadata` on 2 December 2026.
+  The theatre player is a native HTML5 `<video>` element streaming the
+  film's MP4 directly from `archive.org/download/…` (one verified MP4 per
+  film, recorded in `public/data/classics.json` as `mp4_url` — see
+  "Direct MP4 player" below); if the video fails to load, the player shows
+  a link to the film's Archive page instead.
 - **New movies and series are a TMDB catalogue only.** They never play on
   this site. Each title page shows its rating, overview and runtime, and
   where it streams in the US and UAE where TMDB reports it. Unreleased or
@@ -91,6 +96,46 @@ The script verifies every Archive identifier live first and aborts if any
 check fails, then rewrites `public/data/*.json` and updates the fetch date.
 After refreshing, also update the "fetched 2 December 2026" wording in the
 page footers and detail-page copy if the date has changed.
+
+## Direct MP4 player
+
+The theatre overlay (`public/js/app.js`, `initTheater`) plays classics with
+a native `<video controls preload="metadata">` element, not an Archive
+embed iframe. Each classic in `public/data/classics.json` carries:
+
+- `mp4_url` — e.g. `https://archive.org/download/night-of-the-living-dead_1968/Night%20of%20the%20Living%20Dead%20-%20%281968%29.mp4`
+- `mp4_file` — the file name inside the Archive item
+- `mp4_size_bytes` / `mp4_size_mb`
+
+The MP4s were picked on 2026-12-03 from each item's live metadata: the
+main full-film MP4, unless it is over 1 GB and a 512Kb derivative exists,
+in which case the 512Kb file is used. Charade (3,554 MB), Plan 9
+(1,335 MB) and The Stranger (1,520 MB) have no smaller full-film MP4, so
+their large main files are used. Every chosen URL was verified with a
+Range request returning HTTP 206 `video/mp4`. Closing the theatre pauses
+the video and clears its source, so playback stops. If the video errors,
+the player shows a fallback link to the film's Archive page.
+`tools/fetch-data.js` re-verifies the same MP4 file on every refresh, so
+a future data refresh cannot silently drop the player URLs.
+
+| Film | Archive file | Size |
+|---|---|---|
+| Night of the Living Dead | Night of the Living Dead - (1968).mp4 | 532.8 MB |
+| Nosferatu | dom-6567newnosferatu.mp4 | 554.2 MB |
+| Charade | charade_fhd.mp4 | 3,554.3 MB |
+| His Girl Friday | his_girl_friday_512kb.mp4 | 380.8 MB |
+| Metropolis | Metropolis (1927) GBR Eureka Bluray.mp4 | 840.7 MB |
+| The Cabinet of Dr. Caligari | The Cabinet of Dr. Caligari.mp4 | 98.6 MB |
+| The General | The_General_512kb.mp4 | 279.5 MB |
+| Plan 9 from Outer Space | Plan 9 From Outer Space (1957)/mp4/Plan.9.From.Outer.Space.1957.mp4 | 1,335.2 MB |
+| The Little Shop of Horrors | The.Little.Shop.of.Horrors.60.mp4 | 409.6 MB |
+| Carnival of Souls | Carnival of Souls (1962) Cult Film ｜ Horror, Mystery ｜ Full Length Movie.mp4 | 815.9 MB |
+| Detour | Detour.mp4 | 404.1 MB |
+| D.O.A. | DOA 1950.mp4 | 453.1 MB |
+| The Stranger | The Stranger 1946.mp4 | 1,520.4 MB |
+| Scarlet Street | scarlet street-1945-restored movie-720p-hd.mp4 | 619.1 MB |
+| A Trip to the Moon | TripToTheMoon20Fps.mp4 | 147.2 MB |
+| The Great Train Robbery | TheGreatTrainRobbery.mp4 | 229.5 MB |
 
 ## Deploy — Render
 

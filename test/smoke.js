@@ -64,6 +64,12 @@ try {
     bad.map((c) => c.title).join(", "));
   const noMp4Note = classics.classics.filter((c) => !c.embed_url.startsWith("https://archive.org/embed/"));
   check("every classic embed is an archive.org embed", noMp4Note.length === 0);
+  const noMp4 = classics.classics.filter((c) => !c.mp4_url || !c.mp4_url.startsWith("https://archive.org/download/") || !c.mp4_file || !c.mp4_size_bytes);
+  check("every classic has a direct archive.org/download mp4_url + file + size", noMp4.length === 0,
+    noMp4.map((c) => c.title).join(", "));
+  const appJs = read("public/js/app.js");
+  check("theatre uses a native <video> with mp4_url, not an embed iframe",
+    appJs.includes("<video") && appJs.includes("c.mp4_url") && !appJs.includes("archive.org/embed") && !appJs.includes("<iframe"));
 } catch (e) { check("classics.json parses", false, e.message); }
 try {
   trending = JSON.parse(read("public/data/trending.json"));
