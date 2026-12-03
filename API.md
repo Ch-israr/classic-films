@@ -56,9 +56,40 @@ rated 3.4, "Not Official", unstable). TMDB was the clear fit.
   `api/tmdb/[...path].js` (Vercel). The token is sent as a Bearer header
   from the server only and never reaches the browser. The live Archive
   search on the home/search pages uses `/api/archive/*`, not TMDB.
+  The proxy also powers **live TMDB search and live detail pages** —
+  see "Live search and live detail pages" below.
 - **Attribution:** every page footer carries "This product uses the TMDB API
   but is not endorsed or certified by TMDB" with a link to themoviedb.org,
   as TMDB's terms require. Posters are hotlinked from `image.tmdb.org`.
+
+### Live search and live detail pages
+
+- **Search (`public/js/app.js`, `initSearch`):** baked results are shown
+  first (all 60 catalogue titles). Only when the baked search has no
+  movie/show match does the page query the live proxy,
+  `GET /api/tmdb/search/movie?query=<q>` and
+  `GET /api/tmdb/search/tv?query=<q>` (first 12 results combined,
+  de-duplicated against the baked catalogue by TMDB id), rendered under
+  "From TMDB — live" as normal cards linking to the detail page.
+- **Detail (`initDetail` / `renderDetail`):** a
+  `detail.html?type=movie|tv&id=<tmdb_id>` not in the baked data is
+  fetched live: `GET /api/tmdb/movie|tv/<id>`,
+  `/credits` (director + top 10 cast) and `/watch/providers` (US + AE,
+  service names only). The full details render on the site — title,
+  year, rating, runtime/seasons, genres, overview, poster, director,
+  cast, where-to-watch.
+- **Without a token** the proxy answers 503: search falls back silently
+  to the baked results + "nothing matches" message, and the detail page
+  shows a "not found" message noting that live details need
+  `TMDB_READ_ACCESS_TOKEN` on the server. Nothing renders broken.
+- **No "View on TMDB" button:** detail pages (and the watch page meta
+  table) no longer link out to TMDB for the film itself — the button and
+  the TMDB meta-table row were removed, and the TMDB watch-provider
+  fallback renders service names only, with no link. TMDB attribution
+  stays in every page footer, as the licence requires.
+- **Vercel:** set `TMDB_READ_ACCESS_TOKEN` in Project Settings →
+  Environment Variables (Production) for live search/detail to work
+  live; without it the site stays baked-only.
 
 ### Endpoints used
 
@@ -70,10 +101,10 @@ Base: `https://api.themoviedb.org/3` (all GET).
 | `/trending/movie/week`, `/trending/tv/week` | Latest updates / recently updated rows |
 | `/movie/top_rated`, `/tv/top_rated` | Top 10 movies / shows |
 | `/movie/popular`, `/movie/now_playing` | (available via proxy; not baked in this release) |
-| `/movie/{id}`, `/tv/{id}` | Details: runtime, overview, genres, poster |
-| `/movie/{id}/credits` | Director + cast for classics |
-| `/movie/{id}/watch/providers`, `/tv/{id}/watch/providers` | Where-to-watch (US + AE) |
-| `/search/movie` | Finding a classic's TMDB id by title + year |
+| `/movie/{id}`, `/tv/{id}` | Details: runtime, overview, genres, poster — also used for live detail pages for titles not in the baked catalogue |
+| `/movie/{id}/credits` | Director + cast for classics — also used for live detail pages |
+| `/movie/{id}/watch/providers`, `/tv/{id}/watch/providers` | Where-to-watch (US + AE) — also used for live detail pages (service names only) |
+| `/search/movie`, `/search/tv` | Live search on the search page when the baked catalogue has no match (plus finding a classic's TMDB id by title + year) |
 | `/genre/movie/list`, `/genre/tv/list` | Genre names |
 | `/configuration/languages` | Language list (187 entries) |
 

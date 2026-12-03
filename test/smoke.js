@@ -128,7 +128,7 @@ try {
     topOnly.some((t) => t.title === "Breaking Bad"), "top-only: " + topOnly.length);
   const allTitles = [...classics.classics.map((c) => c.title),
     ...trending.movies, ...trending.shows, ...top.top_movies, ...top.top_shows].map((t) => typeof t === "string" ? t : t.title);
-  check("Inception is not in the catalogue and stays unfindable",
+  check("Inception is not in the baked catalogue (live TMDB search is what finds it)",
     !allTitles.some((t) => (t || "").toLowerCase() === "inception"));
 } catch (e) { check("search coverage checks", false, e.message); }
 
@@ -138,8 +138,8 @@ try {
   check("detail page renders providers_sa first with service/type/quality/price/link",
     appJs.includes("providers_sa") && appJs.includes("Streaming Availability, fetched 3 December 2026") &&
     appJs.includes("o.price.formatted") && appJs.includes("class=\\\"providers\\\""));
-  check("detail page keeps TMDB providers as fallback when Streaming Availability has nothing",
-    appJs.includes("Streaming Availability had no listing for this title"));
+  check("detail page keeps TMDB providers as fallback (stream/rent/buy, no link out)",
+    appJs.includes("Availability from TMDB watch providers") && appJs.includes("rent on") && appJs.includes("buy on"));
   const footerPages = ["index.html", "detail.html", "movies.html", "series.html", "search.html",
     "dmca.html", "about.html", "terms.html", "privacy.html", "watch.html"];
   const noAttr = footerPages.filter((p) => !read("public/" + p).includes("Where-to-watch data: Streaming Availability"));
@@ -148,6 +148,30 @@ try {
   check("meta.json records the 2026-12-03 Streaming Availability refresh",
     meta.fetched === "2026-12-03" && JSON.stringify(meta.notes).includes("Streaming Availability"));
 } catch (e) { check("Streaming Availability checks", false, e.message); }
+
+/* --- live TMDB search + detail, no TMDB button --- */
+try {
+  const appJs = read("public/js/app.js");
+  const pages = ["index.html", "movies.html", "series.html", "search.html", "detail.html",
+    "watch.html", "dmca.html", "about.html", "terms.html", "privacy.html"];
+  check("no \"View on TMDB\" button text remains in app.js or any HTML page",
+    !appJs.includes("View on TMDB") && !pages.some((p) => read("public/" + p).includes("View on TMDB")));
+  check("app.js has no themoviedb.org link (detail pages do not link out to TMDB)",
+    !appJs.includes("themoviedb.org"));
+  check("live search queries the TMDB proxy and renders a live section",
+    appJs.includes("/api/tmdb/search/movie?query=") && appJs.includes("/api/tmdb/search/tv?query=") &&
+    appJs.includes("From TMDB — live") && appJs.includes("tmdbToItem"));
+  check("live search only runs when the baked search has no movie/show match",
+    appJs.includes("if (movies.length || shows.length)"));
+  check("live detail fetches TMDB details + credits + watch providers and renders on-site",
+    appJs.includes("/api/tmdb/\" + kind + \"/\" + id") && appJs.includes("/credits?language=en-US") &&
+    appJs.includes("/watch/providers") && appJs.includes("Live details from TMDB") &&
+    appJs.includes("renderDetail(data, live, type, true)"));
+  check("live detail falls back gracefully without a token (503 / failure message)",
+    appJs.includes("TMDB_READ_ACCESS_TOKEN set on the server"));
+  check("live TMDB providers are normalised to service names only, no links",
+    appJs.includes("tmdbProvidersToBaked") && appJs.includes("provider_name"));
+} catch (e) { check("live TMDB checks", false, e.message); }
 
 /* --- internal links resolve --- */
 const pages = ["index.html", "movies.html", "series.html", "search.html", "detail.html",

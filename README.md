@@ -29,6 +29,12 @@ content and the model are this site's own, legal ones:
   44 unique trending/top movies and series), de-duplicated by TMDB id.
   The Top Movies / Top Shows lists are included, so titles such as The
   Godfather and Breaking Bad are findable, not just the trending ones.
+  If the baked catalogue has no movie/show match, the search page asks
+  TMDB live (when the server has a TMDB token) and shows up to 12
+  results under "From TMDB — live"; opening one fetches its full
+  details from TMDB and renders them on the site. Detail pages no
+  longer have a "View on TMDB" button — the details live on the site,
+  with TMDB attribution kept in the footer.
 
 ## Quick start (local)
 
@@ -168,8 +174,9 @@ a future data refresh cannot silently drop the player URLs.
 3. Build command: `npm install`. Start command: `npm start`.
    Health check path: `/health`.
 4. Set the environment variable `TMDB_READ_ACCESS_TOKEN` in the Render
-   dashboard (optional — the site works without it). Do not put the token
-   in `render.yaml` or in the repo.
+   dashboard (optional — the site works without it, but live TMDB search
+   and live detail pages need it and fall back gracefully without it).
+   Do not put the token in `render.yaml` or in the repo.
 5. Deploy. Render assigns the URL; the app listens on Render's injected
    `PORT`.
 
@@ -181,7 +188,9 @@ a future data refresh cannot silently drop the player URLs.
    `api/` is deployed as serverless functions (see `vercel.json`).
    Framework preset: **Other**.
 4. Set the environment variable `TMDB_READ_ACCESS_TOKEN` in the Vercel
-   dashboard (optional — same baked-data fallback as above).
+   dashboard (Project Settings → Environment Variables, Production).
+   Without it the site works from its baked data only; live TMDB search
+   and live detail pages need it, and fall back gracefully without it.
 5. Deploy. The same codebase serves both platforms; `server.js` is not
    used on Vercel, and the `api/` functions are not used on Render.
 

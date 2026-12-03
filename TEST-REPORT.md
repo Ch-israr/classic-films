@@ -1,13 +1,13 @@
 # Test Report — Classic Films
 
-Date: **2 December 2026**, updated **3 December 2026** (direct MP4 player, full watch page, Streaming Availability where-to-watch, then search covering Top Movies/Shows).
+Date: **2 December 2026**, updated **3 December 2026** (direct MP4 player, full watch page, Streaming Availability where-to-watch, search covering Top Movies/Shows, then live TMDB search + live detail pages).
 All results below are from tests actually run on those dates. Nothing in
 this file claims a test that was not run.
 
 ## Summary
 
-- Static checks (`npm test`): **58 passed, 0 failed** (final run, 3 Dec 2026;
-  was 54 before the search fix — 4 new checks added for it, see §13).
+- Static checks (`npm test`): **65 passed, 0 failed** (final run, 3 Dec 2026;
+  was 58 before the live TMDB work — 7 new checks added for it, see §14).
 - Local server (`npm start`, Express): all pages, all CSS/JS/data files,
   and `/health` returned **HTTP 200** (9 pages on 2 Dec; 10 pages
   including `/watch.html` on 3 Dec).
@@ -33,13 +33,19 @@ this file claims a test that was not run.
   unreleased titles have none in either source, 0 errors. The detail
   page now shows service, type, quality and price in local currency
   with deep links. See §12.
+- **Live TMDB search + live detail pages, "View on TMDB" button removed
+  (3 Dec 2026):** search asks TMDB live only when the baked catalogue
+  has no movie/show match; a detail page for a TMDB id not in the baked
+  data fetches its full details, credits and watch providers live and
+  renders them on the site. No detail page links out to TMDB any more.
+  See §14.
 - **Not verified:** Render deployment, Vercel deployment, and playback of
   a film inside a real user's browser. See "What was NOT verified".
 
 ## 1. Static checks — `npm test` (node test/smoke.js)
 
-Run: `npm install` then `npm test`. Final run: **58 passed, 0 failed**
-(3 December 2026; 54 before the search fix, plus 4 new checks — see §13).
+Run: `npm install` then `npm test`. Final run: **65 passed, 0 failed**
+(3 December 2026; 58 before the live TMDB work, plus 7 new checks — see §14).
 
 | Check | Result |
 |---|---|
@@ -454,3 +460,87 @@ Tests run for this change (3 December 2026):
   **0 JavaScript page errors.**
 - **Not verified:** a live Vercel deploy of this change has not been
   run (the parent pushes, Vercel auto-deploys).
+
+## 14. Live TMDB search + live detail pages, "View on TMDB" removed — 3 December 2026
+
+Until now the site was baked-only: a title not in the 60-title catalogue
+could not be found or opened, and every non-classic detail page had a
+"View on TMDB" button sending the visitor away. Now the search page and
+the detail page fetch from TMDB live (through the existing server-side
+proxy, `/api/tmdb/*`, token never in the browser) and render everything
+on the site, and the button is gone.
+
+What changed:
+
+- `public/js/app.js` — `initSearch`: baked results first (all 60 titles).
+  Only when the baked search has no movie/show match does it query
+  `GET /api/tmdb/search/movie?query=…` and `/api/tmdb/search/tv?query=…`
+  (first 12 combined, de-duplicated against the baked catalogue by
+  TMDB id) and render them under "From TMDB — live" as normal cards
+  linking to the detail page. A per-query token discards stale responses
+  if the user types a new query while a live search is in flight. With
+  no token the proxy answers 503 and the page falls back silently to the
+  baked results + "nothing matches" message. New helpers `tmdbToItem`
+  (normalises TMDB search/detail objects into the site's card/detail
+  shape) and `tmdbProvidersToBaked` (TMDB watch-provider results into
+  service-name lists, no links).
+- `public/js/app.js` — `initDetail` / new `renderDetail`: a detail page
+  for a TMDB id not in the baked data fetches live
+  `GET /api/tmdb/movie|tv/<id>`, `/credits` (director + top 10 cast)
+  and `/watch/providers` (US + AE) and renders the full details on the
+  site, with a "Live details from TMDB" note. With no token (or a 404)
+  it shows a "not found" message noting that live details need
+  `TMDB_READ_ACCESS_TOKEN` on the server. Baked titles (including the
+  Godfather's Streaming Availability providers) render exactly as before.
+- `public/js/app.js` — the "View on TMDB" button is removed from the
+  detail page, the TMDB row is removed from the detail and watch-page
+  meta tables, and the TMDB watch-provider fallback now renders service
+  names only (stream / rent / buy) with no link out. TMDB attribution
+  stays in every page footer.
+- `test/smoke.js` — 7 new checks: no "View on TMDB" text in `app.js` or
+  any HTML page; no `themoviedb.org` link in `app.js`; live search calls
+  the proxy and renders a live section, only when the baked search has
+  no movie/show match; live detail fetches details + credits + providers
+  and renders on-site; graceful fallback without a token; live providers
+  normalised to service names only. The old "Inception is not in the
+  catalogue" check now says "not in the *baked* catalogue" — Inception
+  is what the live search is for.
+- `API.md` — new "Live search and live detail pages" subsection in §1,
+  endpoints table updated (`/search/tv`, live detail rows).
+- `README.md` — search bullet now covers live TMDB search/detail and
+  the removed button; Render and Vercel deploy steps note that
+  `TMDB_READ_ACCESS_TOKEN` is required for live search/detail.
+- `TEST-REPORT.md` — this section; summary and §1 counts updated to 65.
+
+Tests run for this change (3 December 2026):
+
+- `npm test`: **65 passed, 0 failed** (7 new live-TMDB checks).
+- `node --check`: `public/js/app.js`, `test/smoke.js` — both pass.
+- Local server with a TMDB token (transient surrogate only, never in a
+  file; port 3106): `/api/tmdb/search/movie?query=Inception` returns
+  Inception (id 27205) live; `/api/tmdb/movie/27205` returns the full
+  details; `/api/tmdb/tv/1399` + `/credits` + `/watch/providers` return
+  Game of Thrones details, cast and providers; `/health` reports
+  `tmdb_configured: true`.
+- Headless Chromium (Playwright, 1440×900), with token: `search.html?q=Inception`
+  shows a "From TMDB — live" section with an Inception card (★ 8.4, 2010)
+  plus other Inception titles; `detail.html?type=movie&id=27205` renders
+  Inception on the site (★ 8.4, 2010, 148 min, Action / Science Fiction /
+  Crime, full overview, director, Leonardo DiCaprio in the cast,
+  where-to-watch: US rent/buy on Amazon Video, Apple TV Store, Google Play
+  Movies and more, UAE streaming on Shahid VIP) with no "View on TMDB"
+  button and a "Live details from TMDB" note; Godfather detail still
+  shows its Streaming Availability providers (Paramount+); `search.html?q=Godfather`
+  still returns the baked result with no live section. **0 JavaScript page errors.**
+- Headless Chromium, without a token (port 3107, `/health` reports
+  `tmdb_configured: false`, proxy answers 503 as designed):
+  `search.html?q=Inception` shows "Nothing in the catalogue matches
+  'Inception'" with no live section and no error; `detail.html?type=movie&id=27205`
+  shows the "not found" message noting live details need
+  `TMDB_READ_ACCESS_TOKEN` on the server; Godfather search/detail still
+  work from the baked data. **0 JavaScript page errors.**
+- **Not verified:** a live Vercel deploy of this change has not been run
+  (the parent pushes, Vercel auto-deploys). Live search/detail on the
+  deployed site also needs `TMDB_READ_ACCESS_TOKEN` set in Vercel
+  (Project Settings → Environment Variables, Production) — without it the
+  live site stays baked-only, as verified above.

@@ -1,7 +1,11 @@
 /* Classic Films — front-end logic.
    Data: baked JSON in /data (classics, trending, top). Live extras come from
    /api/tmdb/* and /api/archive/* when the server has a TMDB token; the site
-   works fully offline of those APIs using the baked data. */
+   works fully offline of those APIs using the baked data. Live TMDB search
+   (search page) and live TMDB detail pages run through the same server-side
+   proxy — with no token the proxy answers 503 and the site falls back
+   silently to the baked catalogue. Detail pages never link out to TMDB:
+   the per-film TMDB button and the TMDB meta-table row were removed. */
 (function () {
   "use strict";
 
@@ -80,6 +84,49 @@
   }
 
   function renderInto(el, html) { if (el) el.innerHTML = html; }
+
+  /* Normalise a TMDB API object (search result or full detail) into the
+     shape the site's cards and detail page already render. */
+  function tmdbToItem(d, kind) {
+    return {
+      tmdb_id: d.id,
+      title: d.title || d.name || "Untitled",
+      year: (d.release_date || d.first_air_date || "").slice(0, 4),
+      rating: d.vote_average || 0,
+      runtime: d.runtime || null,
+      seasons: d.number_of_seasons || null,
+      genres: (d.genres || []).map(function (g) { return g.name; }),
+      overview: d.overview || "",
+      poster_path: d.poster_path || null,
+      backdrop_path: d.backdrop_path || null,
+      director: null,
+      cast: [],
+      providers: null,
+      providers_sa: null,
+      providers_source: "tmdb-live",
+      live: true,
+      kind: kind || "movie"
+    };
+  }
+
+  /* Convert TMDB /watch/providers results into the baked providers shape
+     ({US:{stream,rent,buy}, AE:{...}}) — service names only, no links out
+     to TMDB. */
+  function tmdbProvidersToBaked(results) {
+    var out = {};
+    ["US", "AE"].forEach(function (region) {
+      var r = (results || {})[region];
+      if (!r) return;
+      function names(list) { return (list || []).map(function (p) { return p.provider_name; }).filter(Boolean); }
+      var stream = names(r.flatrate).concat(names(r.free));
+      var entry = {};
+      if (stream.length) entry.stream = stream;
+      if (names(r.rent).length) entry.rent = names(r.rent);
+      if (names(r.buy).length) entry.buy = names(r.buy);
+      if (Object.keys(entry).length) out[region] = entry;
+    });
+    return out;
+  }
 
   /* ---------- Home page ---------- */
   function initHome(data) {
@@ -215,6 +262,7 @@
     var resultsEl = document.getElementById("search-results");
     var heading = document.getElementById("search-heading");
     if (input) input.value = q;
+    var liveToken = 0;
     function run(query) {
       var needle = query.toLowerCase();
       if (!needle) {
@@ -243,12 +291,46 @@
       var allShows = mergeUnique(data.shows.concat(data.topShows || []));
       var movies = allMovies.filter(function (m) { return (m.title || "").toLowerCase().includes(needle); });
       var shows = allShows.filter(function (s) { return (s.title || "").toLowerCase().includes(needle); });
-      var html = "";
-      if (classics.length) html += "<h2>Free classics — watch in full</h2><div class='grid'>" + classics.map(classicCardHTML).join("") + "</div>";
-      if (movies.length) html += "<h2>Movies</h2><div class='grid'>" + movies.map(function (m) { return cardHTML(m, "movie"); }).join("") + "</div>";
-      if (shows.length) html += "<h2>TV series</h2><div class='grid'>" + shows.map(function (s) { return cardHTML(s, "tv"); }).join("") + "</div>";
-      if (!html) html = '<p class="empty">Nothing in the catalogue matches "' + esc(query) + '". Try the live Archive search below, or check the spelling.</p>';
-      renderInto(resultsEl, html);
+      var bakedHtml = "";
+      if (classics.length) bakedHtml += "<h2>Free classics — watch in full</h2><div class='grid'>" + classics.map(classicCardHTML).join("") + "</div>";
+      if (movies.length) bakedHtml += "<h2>Movies</h2><div class='grid'>" + movies.map(function (m) { return cardHTML(m, "movie"); }).join("") + "</div>";
+      if (shows.length) bakedHtml += "<h2>TV series</h2><div class='grid'>" + shows.map(function (s) { return cardHTML(s, "tv"); }).join("") + "</div>";
+      if (movies.length || shows.length) {
+        // The baked catalogue has a match — live TMDB is not needed.
+        renderInto(resultsEl, bakedHtml);
+        return;
+      }
+      // No baked movie/show match: ask TMDB live through the server-side
+      // proxy. With no token the proxy answers 503 and this falls back
+      // silently to the baked results + "nothing matches" message.
+      var myToken = ++liveToken;
+      renderInto(resultsEl, bakedHtml +
+        '<div id="live-results"><p class="muted">Searching TMDB for more titles&hellip;</p></div>');
+      var bakedIds = {};
+      allMovies.concat(allShows).forEach(function (it) { bakedIds[it.tmdb_id] = true; });
+      Promise.all([
+        fetchJSON("/api/tmdb/search/movie?query=" + encodeURIComponent(query) + "&language=en-US&page=1").catch(function () { return null; }),
+        fetchJSON("/api/tmdb/search/tv?query=" + encodeURIComponent(query) + "&language=en-US&page=1").catch(function () { return null; })
+      ]).then(function (parts) {
+        if (myToken !== liveToken) return; // superseded by a newer query
+        var liveMovies = [], liveShows = [];
+        ((parts[0] && parts[0].results) || []).forEach(function (r) {
+          if (r && r.id != null && !bakedIds[r.id]) liveMovies.push(tmdbToItem(r, "movie"));
+        });
+        ((parts[1] && parts[1].results) || []).forEach(function (r) {
+          if (r && r.id != null && !bakedIds[r.id]) liveShows.push(tmdbToItem(r, "tv"));
+        });
+        var live = liveMovies.slice(0, 6).concat(liveShows.slice(0, 6)).slice(0, 12);
+        var el = document.getElementById("live-results");
+        if (!el) return;
+        if (!live.length) {
+          el.innerHTML = bakedHtml ? "" : '<p class="empty">Nothing in the catalogue matches "' + esc(query) + '". Try the live Archive search below, or check the spelling.</p>';
+          return;
+        }
+        el.innerHTML = "<h2>From TMDB — live</h2><div class='grid'>" +
+          live.map(function (it) { return cardHTML(it, it.kind); }).join("") + "</div>" +
+          '<p class="small muted">Live results from TMDB — these titles are not in this site&rsquo;s own catalogue. Open one to see its full details here.</p>';
+      });
     }
     if (input) {
       input.addEventListener("input", function () { run(input.value.trim()); });
@@ -286,40 +368,31 @@
       var tmdbHtml = "";
       regions.forEach(function (region) {
         var r = p[region];
-        var services = (r.stream || []).join(", ");
+        var parts = [];
+        var stream = (r.stream || []).join(", ");
+        if (stream) parts.push("streaming on " + esc(stream));
+        var rent = (r.rent || []).join(", ");
+        if (rent) parts.push("rent on " + esc(rent));
+        var buy = (r.buy || []).join(", ");
+        if (buy) parts.push("buy on " + esc(buy));
+        if (!parts.length) parts.push("available");
         tmdbHtml += "<p><strong>" + esc(region === "US" ? "United States" : region === "AE" ? "UAE" : region) + ":</strong> " +
-          (services ? "streaming on " + esc(services) : "available") +
-          (r.link ? ' — <a href="' + esc(r.link) + '" target="_blank" rel="noopener">see on TMDB watch</a>' : "") + "</p>";
+          parts.join("; ") + "</p>";
       });
-      return tmdbHtml + '<p class="small muted">Availability from TMDB watch providers, fetched 2 December 2026 (Streaming Availability had no listing for this title). Providers change — the TMDB link is the current source.</p>';
+      return tmdbHtml + '<p class="small muted">Availability from TMDB watch providers. Providers change over time.</p>';
     }
     var unreleased = !item.rating || item.rating <= 0;
     return "<p>" + (unreleased
-      ? "Not currently listed as streaming in the US or UAE — this title looks unreleased or cinema-only at the moment, so we are not inventing a provider for it. Check back, or open its TMDB page for the latest availability."
-      : "No streaming provider is listed for the US or UAE in the data we have (Streaming Availability, fetched 3 December 2026). It may be available to rent or buy — open its TMDB page for the latest availability.") + "</p>";
+      ? "Not currently listed as streaming in the US or UAE — this title looks unreleased or cinema-only at the moment, so we are not inventing a provider for it. Check back later."
+      : "No streaming provider is listed for the US or UAE in the data we have. It may be available to rent or buy elsewhere — check back later.") + "</p>";
   }
 
-  function initDetail(data) {
-    var params = new URLSearchParams(location.search);
-    var type = params.get("type") || "classic";
-    var id = params.get("id") || "";
+  /* Render a detail page for one title (baked, or live from TMDB).
+     Detail pages never link out to TMDB: no per-film TMDB button and
+     no TMDB row in the meta table. */
+  function renderDetail(data, item, type, isLive) {
     var root = document.getElementById("detail-root");
     if (!root) return;
-    var item = null, kind = type;
-    if (type === "classic") {
-      item = data.classics.find(function (c) { return c.id === id; }) || null;
-    } else if (type === "movie") {
-      item = data.movies.find(function (m) { return String(m.tmdb_id) === id; }) ||
-             data.topMovies.find(function (m) { return String(m.tmdb_id) === id; }) || null;
-    } else {
-      item = data.shows.find(function (s) { return String(s.tmdb_id) === id; }) ||
-             data.topShows.find(function (s) { return String(s.tmdb_id) === id; }) || null;
-    }
-    if (!item) {
-      root.innerHTML = '<p class="empty">That title was not found in the catalogue. <a href="/">Back to the home page</a>.</p>';
-      document.title = "Not found — Classic Films";
-      return;
-    }
     var title = item.title;
     document.title = title + " (" + (item.year || "") + ") — Classic Films";
     var isClassic = type === "classic";
@@ -330,15 +403,13 @@
       '<img class="poster" src="' + poster(item.poster_path) + '" alt="Poster for ' + esc(title) + '">' +
       "</div><div><h1>" + esc(title) + "</h1>" +
       '<div class="facts">' + facts + "</div>" +
-      (item.overview ? '<p class="overview">' + esc(item.overview) + "</p>" : "") +
-      '<div class="detail-actions">';
+      (item.overview ? '<p class="overview">' + esc(item.overview) + "</p>" : "");
     if (isClassic) {
-      html += '<a class="btn" href="/watch.html?id=' + encodeURIComponent(item.id) + '">&#9654; Watch the full film — free</a>' +
-        '<a class="btn btn-ghost" href="' + esc(item.archive_url) + '" target="_blank" rel="noopener">View on Internet Archive</a>';
-    } else {
-      html += '<a class="btn" href="https://www.themoviedb.org/' + (type === "tv" ? "tv" : "movie") + '/' + item.tmdb_id + '" target="_blank" rel="noopener">View on TMDB</a>';
+      html += '<div class="detail-actions">' +
+        '<a class="btn" href="/watch.html?id=' + encodeURIComponent(item.id) + '">&#9654; Watch the full film — free</a>' +
+        '<a class="btn btn-ghost" href="' + esc(item.archive_url) + '" target="_blank" rel="noopener">View on Internet Archive</a>' +
+        "</div>";
     }
-    html += "</div>";
     if (isClassic) {
       html += '<div class="watch-box"><h2>Watch it here — free, in full</h2>' +
         "<p>This film is in the public domain in the United States, so it plays in full from the Internet Archive. " +
@@ -347,13 +418,15 @@
     } else {
       html += '<div class="watch-box"><h2>Where to watch</h2><p>This title is under copyright, so it does not play on this site. ' +
         "Here is where it streams, where that is known:</p>" + providersHTML(item) + "</div>";
+      if (isLive) {
+        html += '<p class="small muted">Live details from TMDB — this title is not in this site&rsquo;s own catalogue.</p>';
+      }
     }
     html += '<table class="meta-table"><tbody>' +
       (item.director ? "<tr><th>Director</th><td>" + esc(item.director) + "</td></tr>" : "") +
       (item.cast && item.cast.length ? "<tr><th>Cast</th><td>" + esc(item.cast.join(", ")) + "</td></tr>" : "") +
       (item.category ? "<tr><th>Collection</th><td>" + esc(item.category) + "</td></tr>" : "") +
       (isClassic ? "<tr><th>Source</th><td>Internet Archive — <a href='" + esc(item.archive_url) + "' target='_blank' rel='noopener'>" + esc(item.archive_id) + "</a></td></tr>" : "") +
-      "<tr><th>TMDB</th><td><a href='https://www.themoviedb.org/" + (isClassic ? "movie" : type === "tv" ? "tv" : "movie") + "/" + item.tmdb_id + "' target='_blank' rel='noopener'>View on TMDB</a></td></tr>" +
       "</tbody></table></div></div>";
     root.innerHTML = html;
 
@@ -364,6 +437,55 @@
         moreEl.innerHTML = "<h2>More " + esc(item.category) + "</h2><div class='grid'>" + more.map(classicCardHTML).join("") + "</div>";
       }
     }
+  }
+
+  function initDetail(data) {
+    var params = new URLSearchParams(location.search);
+    var type = params.get("type") || "classic";
+    var id = params.get("id") || "";
+    var root = document.getElementById("detail-root");
+    if (!root) return;
+    var item = null;
+    if (type === "classic") {
+      item = data.classics.find(function (c) { return c.id === id; }) || null;
+    } else if (type === "movie") {
+      item = data.movies.find(function (m) { return String(m.tmdb_id) === id; }) ||
+             data.topMovies.find(function (m) { return String(m.tmdb_id) === id; }) || null;
+    } else {
+      item = data.shows.find(function (s) { return String(s.tmdb_id) === id; }) ||
+             data.topShows.find(function (s) { return String(s.tmdb_id) === id; }) || null;
+    }
+    if (item) { renderDetail(data, item, type, false); return; }
+    // Not in the baked catalogue: fetch the full details live from TMDB
+    // (details + credits + watch providers, via the server-side proxy).
+    // With no token the proxy answers 503 and this falls back gracefully.
+    if (type === "classic" || !/^\d+$/.test(id)) {
+      root.innerHTML = '<p class="empty">That title was not found in the catalogue. <a href="/">Back to the home page</a>.</p>';
+      document.title = "Not found — Classic Films";
+      return;
+    }
+    var kind = type === "tv" ? "tv" : "movie";
+    root.innerHTML = '<p class="muted">Loading live details from TMDB&hellip;</p>';
+    Promise.all([
+      fetchJSON("/api/tmdb/" + kind + "/" + id + "?language=en-US"),
+      fetchJSON("/api/tmdb/" + kind + "/" + id + "/credits?language=en-US").catch(function () { return null; }),
+      fetchJSON("/api/tmdb/" + kind + "/" + id + "/watch/providers").catch(function () { return null; })
+    ]).then(function (parts) {
+      var d = parts[0];
+      if (!d || d.id == null) throw new Error("no TMDB title");
+      var live = tmdbToItem(d, kind);
+      var credits = parts[1];
+      if (credits) {
+        live.cast = (credits.cast || []).slice(0, 10).map(function (c) { return c.name; }).filter(Boolean);
+        var dir = (credits.crew || []).filter(function (c) { return c.job === "Director"; })[0];
+        if (dir) live.director = dir.name;
+      }
+      if (parts[2] && parts[2].results) live.providers = tmdbProvidersToBaked(parts[2].results);
+      renderDetail(data, live, type, true);
+    }).catch(function () {
+      root.innerHTML = '<p class="empty">That title was not found in the catalogue, and live details from TMDB are not available right now. Live details need the site&rsquo;s TMDB connection (TMDB_READ_ACCESS_TOKEN set on the server). <a href="/">Back to the home page</a>.</p>';
+      document.title = "Not found — Classic Films";
+    });
   }
 
   /* ---------- Live Archive search (decade browser) ---------- */
@@ -450,7 +572,6 @@
       (c.cast && c.cast.length ? "<tr><th>Cast</th><td>" + esc(c.cast.join(", ")) + "</td></tr>" : "") +
       (c.category ? "<tr><th>Collection</th><td>" + esc(c.category) + "</td></tr>" : "") +
       "<tr><th>Source</th><td>Internet Archive — <a href='" + esc(c.archive_url) + "' target='_blank' rel='noopener'>" + esc(c.archive_id) + "</a></td></tr>" +
-      "<tr><th>TMDB</th><td><a href='https://www.themoviedb.org/movie/" + c.tmdb_id + "' target='_blank' rel='noopener'>View on TMDB</a></td></tr>" +
       "</tbody></table></div>";
     root.innerHTML = html;
     var video = document.getElementById("watch-video");
