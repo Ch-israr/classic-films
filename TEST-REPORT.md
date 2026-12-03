@@ -1,6 +1,6 @@
 # Test Report — Classic Films
 
-Date: **2 December 2026**, updated **3 December 2026** (direct MP4 player, full watch page, Streaming Availability where-to-watch, search covering Top Movies/Shows, live TMDB search + live detail pages, then classics expanded to 100).
+Date: **2 December 2026**, updated **3 December 2026** (direct MP4 player, full watch page, Streaming Availability where-to-watch, search covering Top Movies/Shows, live TMDB search + live detail pages, classics expanded to 100, then a full data refresh).
 All results below are from tests actually run on those dates. Nothing in
 this file claims a test that was not run.
 
@@ -44,6 +44,15 @@ this file claims a test that was not run.
   data fetches its full details, credits and watch providers live and
   renders them on the site. No detail page links out to TMDB any more.
   See §14.
+- **Full data refresh (3 Dec 2026):** `tools/fetch-data.js` re-run with
+  the TMDB token and RapidAPI key (transient surrogates, env-only).
+  Trending movies: Spider-Man: Brand New Day and You Can See Everything
+  in, Violent Night 2 and The Hunchback, Soul of Paris out. Trending
+  shows: Pride and Prejudice, Tulsa King and MobLand in; One Piece, The
+  Remarried Empress and Sweetpea out. Top Movies/Shows unchanged. 41 of
+  44 titles have Streaming Availability providers (was 40). All 100
+  classics re-verified live; the 4 previously unmatched classics now
+  have TMDB matches, so all 100 are TMDB-enriched. See §16.
 - **Not verified:** Render deployment, Vercel deployment, and playback of
   a film inside a real user's browser. See "What was NOT verified".
 
@@ -659,3 +668,72 @@ Tests run for this change (3 December 2026):
   Venus, Gamera vs. Viras = Destroy All Planets, War of the
   Wildcats = In Old Oklahoma); Archive titles were kept as display
   titles where the batch noted a difference.
+
+## 16. Full data refresh — 3 December 2026
+
+`tools/fetch-data.js` was re-run in full (TMDB token + RapidAPI key
+obtained transiently from the registered connectors `custom.tmdb` and
+`custom.streaming-availability` via `dynamic_credentials.py`, passed
+only as environment variables to the run, never written to a file).
+The run completed with no errors and no retries needed.
+
+What changed vs the previous baked data (2–3 December 2026):
+
+- Trending movies (12): **new** Spider-Man: Brand New Day (★ 8.4) and
+  You Can See Everything (★ 8.4); **dropped** Violent Night 2 and The
+  Hunchback, Soul of Paris. Order reshuffled (Avengers: Doomsday now
+  first). Ratings/votes updated for the returning titles (e.g. The Man
+  with the Bag ★ 5.6 → 5.9, 5 votes → 50).
+- Trending shows (12): **new** Pride and Prejudice, Tulsa King
+  (★ 8.3) and MobLand (★ 8.7); **dropped** One Piece, The Remarried
+  Empress and Sweetpea.
+- Top Movies / Top Shows (10 + 10): **unchanged titles and order**;
+  providers and ratings re-fetched.
+- Where-to-watch (Streaming Availability, US + AE): **41 of 44 titles**
+  now have providers (was 40 of 44). New totals: trending movies 20 US
+  + 7 AE options, trending shows 46 US + 11 AE, top movies 53 US + 16 AE,
+  top shows 50 US + 7 AE. The 3 trending movies with none are the
+  unreleased Avengers: Doomsday, Dune: Part Three and Hexed; TMDB
+  fallback was needed for 0 titles.
+- Classics (100): **no title dropped, no title added, same order.**
+  All 100 Archive identifiers re-verified live against
+  archive.org/metadata (mediatype movies + playable MP4). The 4
+  classics that had no confident TMDB match in the expansion
+  (Reefer Madness, The Amazing Adventure, Grave of the Vampire, In the
+  Year 2889) **now all have TMDB matches** with posters and ratings,
+  so all 100 classics are TMDB-enriched. Classic ratings are now
+  rounded to 1 decimal place by the refresh script (e.g. Battleship
+  Potemkin 7.566 → 7.6), which accounts for the small rating changes
+  across the list.
+- One fix found during the refresh: the script's `mp4Url` used
+  `encodeURIComponent`, which leaves `(` and `)` unencoded, so the
+  refresh rewrote 4 MP4 URLs to the unencoded form (Night of the Living
+  Dead, Metropolis, Plan 9 from Outer Space, Carnival of Souls). The
+  4 URLs were restored to the previously verified `%28`/`%29` form in
+  `classics.json`, `mp4Url` in `tools/fetch-data.js` was fixed to
+  encode parentheses explicitly, and all 4 restored URLs were
+  re-verified with a Range request (HTTP 206, `video/mp4`, 100 bytes).
+
+Tests run for this change (3 December 2026):
+
+- `npm test`: **66 passed, 0 failed**.
+- `node --check`: `tools/fetch-data.js`, `public/js/app.js` — pass.
+- Local server (port 3111): home **200**, detail and watch pages **200**.
+- Headless Chromium (Playwright, 1440×900), **0 JavaScript page
+  errors**: home "Latest" rail starts Avengers: Doomsday, The Man with
+  the Bag, Dune: Part Three, Whalefall, Street Fighter, Spider-Man:
+  Brand New Day; classics grid shows **100 cards**; Spider-Man: Brand
+  New Day detail (tmdb 969681) renders ★ 8.4, 145 min, overview, and a
+  where-to-watch list with prices (Prime Video buy UHD 19.99 USD,
+  Apple TV rent HD 19.99 AED, and more, US + UAE, "fetched 3 December
+  2026"); The Godfather detail still shows its Streaming Availability
+  providers (Paramount+ subscription, Apple TV rent 3.99 USD); the
+  watch page for classic-01 shows `<video id="watch-video">` with the
+  restored encoded Night of the Living Dead MP4 URL. The only console
+  entries were `ERR_TUNNEL_CONNECTION_FAILED` resource loads — the
+  headless Chromium in this VM cannot reach the public internet, the
+  same known limitation as before, not a page error.
+- **Not verified:** actual video playback in a real browser was not
+  observed — headless Chromium in this VM cannot reach archive.org;
+  the same MP4 URLs return 206 via shell curl. No GitHub push and no
+  deploy were done — the parent pushes, Vercel auto-deploys.

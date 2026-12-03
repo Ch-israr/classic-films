@@ -244,8 +244,13 @@ const MP4_FILES = {
 };
 
 function mp4Url(aid, file) {
-  return "https://archive.org/download/" + encodeURIComponent(aid) + "/" +
-    file.split("/").map((p) => encodeURIComponent(p)).join("/");
+  // encodeURIComponent leaves ( ) unencoded; the Archive download URLs
+  // used on the site encode them as %28/%29, so encode them explicitly
+  // to keep a future refresh from flipping the four URLs that contain
+  // parentheses back to the unencoded form.
+  const enc = (s) => encodeURIComponent(s).replace(/\(/g, "%28").replace(/\)/g, "%29");
+  return "https://archive.org/download/" + enc(aid) + "/" +
+    file.split("/").map(enc).join("/");
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

@@ -114,6 +114,11 @@ TMDB_READ_ACCESS_TOKEN=<your Read Access Token> RAPIDAPI_KEY=<your RapidAPI key>
 
 The script verifies every Archive identifier live first and aborts if any
 check fails, then rewrites `public/data/*.json` and updates the fetch date.
+Last full refresh: **3 December 2026** — trending reshuffled (Spider-Man:
+Brand New Day and You Can See Everything in; Violent Night 2 and The
+Hunchback, Soul of Paris out; Pride and Prejudice, Tulsa King and MobLand
+in on TV), top lists unchanged, 41 of 44 titles with Streaming
+Availability providers, all 100 classics re-verified (see TEST-REPORT §16).
 It fetches where-to-watch data from Streaming Availability for every title
 (US + AE, 88 calls — well inside the free 1,000/month limit); a title with
 no listing in either source is recorded honestly with

@@ -1,25 +1,49 @@
 {
- "fetched": "2026-12-02",
+ "fetched": "2026-12-03",
  "source": "TMDB trending/movie/week + trending/tv/week, enriched with /watch/providers for US and AE",
+ "providers_fetched": "2026-12-03",
+ "providers_source": "Streaming Availability API (Movie of the Night, via RapidAPI)",
  "movies": [
+  {
+   "tmdb_id": 1003596,
+   "kind": "movie",
+   "title": "Avengers: Doomsday",
+   "year": "2026",
+   "rating": 0,
+   "votes": 0,
+   "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+   "genres": [
+    "Science Fiction",
+    "Action",
+    "Adventure"
+   ],
+   "poster_path": "/sLYCyO58UvBuBtbHTQjPCCgJ4dG.jpg",
+   "backdrop_path": "/rObL4of4eFA8yWaN9pRFo9aOVNi.jpg",
+   "providers": {},
+   "providers_sa": {
+    "US": [],
+    "AE": []
+   },
+   "providers_source": "none",
+   "tmdb_url": "https://www.themoviedb.org/movie/1003596",
+   "runtime": 151
+  },
   {
    "tmdb_id": 1137888,
    "kind": "movie",
    "title": "The Man with the Bag",
    "year": "2026",
-   "rating": 5.6,
-   "votes": 5,
-   "overview": "After Santa\u2019s magic bag is stolen, he turns to his naughty list to find Vance, a thief, to help him get it back. Along with his daughter, Santa, and a group of misfits, Vance will have to pull off the greatest heist of his life to save Christmas.",
+   "rating": 5.9,
+   "votes": 50,
+   "overview": "After Santa's magic bag is stolen, he turns to his naughty list to find Vance, a thief, to help him get it back. Along with his daughter, Santa, and a group of misfits, Vance will have to pull off the greatest heist of his life to save Christmas.",
    "genres": [
-    "Fantasy",
+    "Family",
     "Comedy",
-    "Family"
+    "Action"
    ],
    "poster_path": "/s5nq2q5tB9N0nUYsZE9LR1BuQw6.jpg",
    "backdrop_path": "/gMqRqfm4ajCIbzSvwoy4IiDg2Ch.jpg",
    "providers": {},
-   "tmdb_url": "https://www.themoviedb.org/movie/1137888",
-   "runtime": 113,
    "providers_sa": {
     "US": [
      {
@@ -40,14 +64,16 @@
      }
     ]
    },
-   "providers_source": "streaming-availability"
+   "providers_source": "streaming-availability",
+   "tmdb_url": "https://www.themoviedb.org/movie/1137888",
+   "runtime": 111
   },
   {
    "tmdb_id": 1170608,
    "kind": "movie",
    "title": "Dune: Part Three",
    "year": "2026",
-   "rating": 0.0,
+   "rating": 0,
    "votes": 0,
    "overview": "Nearly two decades after he seized control of the Imperium, Paul Atreides is now a ruthless Emperor, and must face the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, Paul is drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As enemies",
    "genres": [
@@ -57,21 +83,66 @@
    "poster_path": "/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg",
    "backdrop_path": "/i5E9H7Ik0u61ylDDTbmUpTL3Yw.jpg",
    "providers": {},
-   "tmdb_url": "https://www.themoviedb.org/movie/1170608",
-   "runtime": 150,
    "providers_sa": {
     "US": [],
     "AE": []
    },
-   "providers_source": "none"
+   "providers_source": "none",
+   "tmdb_url": "https://www.themoviedb.org/movie/1170608",
+   "runtime": 150
+  },
+  {
+   "tmdb_id": 1255833,
+   "kind": "movie",
+   "title": "Whalefall",
+   "year": "2026",
+   "rating": 7.1,
+   "votes": 267,
+   "overview": "Following the death of his father, Jay Gardiner goes diving off the central Coast of California in search of his remains, but is swallowed by a massive sperm whale. While trapped inside its belly with only one hour of oxygen left, Jay comes to realize that the hard-earned lessons his father imparted may be the key to his escape.",
+   "genres": [
+    "Thriller"
+   ],
+   "poster_path": "/vjTYUTgh9nO88i6HZ4YPRhiFL05.jpg",
+   "backdrop_path": "/uCA9Uz9Iq7PxCc21S5cRrjyEn2x.jpg",
+   "providers": {},
+   "providers_sa": {
+    "US": [
+     {
+      "service": "Prime Video",
+      "type": "rent",
+      "quality": "uhd",
+      "price": {
+       "amount": "19.99",
+       "currency": "USD",
+       "formatted": "19.99 USD"
+      },
+      "link": "https://www.amazon.com/gp/video/detail/0NN3RRJYKW1B3BYWOTIJ6OI2P4?ref_=atv_dp"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "uhd",
+      "price": {
+       "amount": "24.99",
+       "currency": "USD",
+       "formatted": "24.99 USD"
+      },
+      "link": "https://www.amazon.com/gp/video/detail/0NN3RRJYKW1B3BYWOTIJ6OI2P4?ref_=atv_dp"
+     }
+    ],
+    "AE": []
+   },
+   "providers_source": "streaming-availability",
+   "tmdb_url": "https://www.themoviedb.org/movie/1255833",
+   "runtime": 106
   },
   {
    "tmdb_id": 1153576,
    "kind": "movie",
    "title": "Street Fighter",
    "year": "2026",
-   "rating": 6.4,
-   "votes": 470,
+   "rating": 6.5,
+   "votes": 492,
    "overview": "In 1993, estranged Street Fighters Ryu and Ken Masters are thrown back into combat when the mysterious Chun-Li recruits them for the next World Warrior Tournament: a brutal clash of fists, fate, and fury. But behind this battle royale lies a deadly conspiracy that forces them to face off against each other and the demons of their past. And if they don't, it's GAME OVER!",
    "genres": [
     "Action",
@@ -80,149 +151,205 @@
    "poster_path": "/dJPT2Uf12X6aFg8i5N67NTpIZ9t.jpg",
    "backdrop_path": "/4ZQoQ5OeTHI2gsKMwRhb6UStG6y.jpg",
    "providers": {},
+   "providers_sa": {
+    "US": [
+     {
+      "service": "Prime Video",
+      "type": "rent",
+      "quality": "uhd",
+      "price": {
+       "amount": "19.99",
+       "currency": "USD",
+       "formatted": "19.99 USD"
+      },
+      "link": "https://www.amazon.com/gp/video/detail/0RO2ESBNQ42F4IT5Y2XDY6XIMV?ref_=atv_dp"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "uhd",
+      "price": {
+       "amount": "24.99",
+       "currency": "USD",
+       "formatted": "24.99 USD"
+      },
+      "link": "https://www.amazon.com/gp/video/detail/0RO2ESBNQ42F4IT5Y2XDY6XIMV?ref_=atv_dp"
+     }
+    ],
+    "AE": []
+   },
+   "providers_source": "streaming-availability",
    "tmdb_url": "https://www.themoviedb.org/movie/1153576",
-   "runtime": 120,
-   "providers_sa": {
-    "US": [
-     {
-      "service": "Prime Video",
-      "type": "rent",
-      "quality": "uhd",
-      "price": {
-       "amount": "19.99",
-       "currency": "USD",
-       "formatted": "19.99 USD"
-      },
-      "link": "https://www.amazon.com/gp/video/detail/0RO2ESBNQ42F4IT5Y2XDY6XIMV?ref_=atv_dp"
-     },
-     {
-      "service": "Prime Video",
-      "type": "buy",
-      "quality": "uhd",
-      "price": {
-       "amount": "24.99",
-       "currency": "USD",
-       "formatted": "24.99 USD"
-      },
-      "link": "https://www.amazon.com/gp/video/detail/0RO2ESBNQ42F4IT5Y2XDY6XIMV?ref_=atv_dp"
-     }
-    ],
-    "AE": []
-   },
-   "providers_source": "streaming-availability"
+   "runtime": 120
   },
   {
-   "tmdb_id": 1255833,
+   "tmdb_id": 969681,
    "kind": "movie",
-   "title": "Whalefall",
+   "title": "Spider-Man: Brand New Day",
    "year": "2026",
-   "rating": 7.0,
-   "votes": 236,
-   "overview": "Following the death of his father, Jay Gardiner goes diving off the central Coast of California in search of his remains, but is swallowed by a massive sperm whale. While trapped inside its belly with only one hour of oxygen left, Jay comes to realize that the hard-earned lessons his father imparted may be the key to his escape.",
-   "genres": [
-    "Thriller"
-   ],
-   "poster_path": "/vjTYUTgh9nO88i6HZ4YPRhiFL05.jpg",
-   "backdrop_path": "/uCA9Uz9Iq7PxCc21S5cRrjyEn2x.jpg",
-   "providers": {},
-   "tmdb_url": "https://www.themoviedb.org/movie/1255833",
-   "runtime": 106,
-   "providers_sa": {
-    "US": [
-     {
-      "service": "Prime Video",
-      "type": "rent",
-      "quality": "uhd",
-      "price": {
-       "amount": "19.99",
-       "currency": "USD",
-       "formatted": "19.99 USD"
-      },
-      "link": "https://www.amazon.com/gp/video/detail/0NN3RRJYKW1B3BYWOTIJ6OI2P4?ref_=atv_dp"
-     },
-     {
-      "service": "Prime Video",
-      "type": "buy",
-      "quality": "uhd",
-      "price": {
-       "amount": "24.99",
-       "currency": "USD",
-       "formatted": "24.99 USD"
-      },
-      "link": "https://www.amazon.com/gp/video/detail/0NN3RRJYKW1B3BYWOTIJ6OI2P4?ref_=atv_dp"
-     }
-    ],
-    "AE": []
-   },
-   "providers_source": "streaming-availability"
-  },
-  {
-   "tmdb_id": 1400940,
-   "kind": "movie",
-   "title": "Clayface",
-   "year": "2026",
-   "rating": 7.4,
-   "votes": 529,
-   "overview": "Matt Hagen's meteoric rise from Gotham street kid to Hollywood leading man is tragically cut short when a local crime boss's actions leave him horribly disfigured. Abandoned by his team and with nothing left, Matt seeks out a cutting edge treatment that miraculously returns him to his former self\u2026 but also unexpectedly affects his grip on reality, spiraling him down a destructive path of all-consuming revenge.",
-   "genres": [
-    "Horror",
-    "Thriller",
-    "Science Fiction"
-   ],
-   "poster_path": "/9l1NuFjel2j89hiuiJbsxfblqjy.jpg",
-   "backdrop_path": "/f1TVhqJJdxMvUsUDuKHS0ekgYkk.jpg",
-   "providers": {},
-   "tmdb_url": "https://www.themoviedb.org/movie/1400940",
-   "runtime": 109,
-   "providers_sa": {
-    "US": [
-     {
-      "service": "Prime Video",
-      "type": "buy",
-      "quality": "uhd",
-      "price": {
-       "amount": "24.99",
-       "currency": "USD",
-       "formatted": "24.99 USD"
-      },
-      "link": "https://www.amazon.com/gp/video/detail/0OT8G7BRIMZ4ZZF5LGE0EINT9F?ref_=atv_dp"
-     }
-    ],
-    "AE": []
-   },
-   "providers_source": "streaming-availability"
-  },
-  {
-   "tmdb_id": 1003596,
-   "kind": "movie",
-   "title": "Avengers: Doomsday",
-   "year": "2026",
-   "rating": 0.0,
-   "votes": 0,
-   "overview": "Beloved heroes from three distinct universes are set on a deadly collision course and face an existential threat unlike anything they've ever encountered.",
+   "rating": 8.4,
+   "votes": 7299,
+   "overview": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to control. But that transformation might also be the only thing that can stop a shocking new threat to the city and those he loves - a powerful villain no one can even see.",
    "genres": [
     "Science Fiction",
     "Action",
     "Adventure"
    ],
-   "poster_path": "/sLYCyO58UvBuBtbHTQjPCCgJ4dG.jpg",
-   "backdrop_path": "/rObL4of4eFA8yWaN9pRFo9aOVNi.jpg",
+   "poster_path": "/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg",
+   "backdrop_path": "/r08LxMJCbf1SiJIWeyH9aJmdqwC.jpg",
    "providers": {},
-   "tmdb_url": "https://www.themoviedb.org/movie/1003596",
-   "runtime": 151,
    "providers_sa": {
-    "US": [],
+    "US": [
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "uhd",
+      "price": {
+       "amount": "19.99",
+       "currency": "USD",
+       "formatted": "19.99 USD"
+      },
+      "link": "https://www.amazon.com/gp/video/detail/0MH84EJKE2M4I598UISANJRS1X?ref_=atv_dp"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "hd",
+      "price": {
+       "amount": "19.99",
+       "currency": "USD",
+       "formatted": "19.99 USD"
+      },
+      "link": "https://tv.apple.com/us/movie/spider-man-brand-new-day/umc.cmc.j7nnkr546ksfwf7f9aaihqsr?playableId=tvs.sbd.9001%3A6793590242"
+     },
+     {
+      "service": "Prime Video",
+      "type": "rent",
+      "quality": "uhd",
+      "price": {
+       "amount": "1.99",
+       "currency": "USD",
+       "formatted": "1.99 USD"
+      },
+      "link": "https://www.amazon.com/gp/video/region/eu/detail/0RPK4ZY51YFKA1MWGZPA6Y8CU3?ref_=atv_dp"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "uhd",
+      "price": {
+       "amount": "4.99",
+       "currency": "USD",
+       "formatted": "4.99 USD"
+      },
+      "link": "https://www.amazon.com/gp/video/region/eu/detail/0RPK4ZY51YFKA1MWGZPA6Y8CU3?ref_=atv_dp"
+     },
+     {
+      "service": "Apple TV",
+      "type": "rent",
+      "quality": "hd",
+      "price": {
+       "amount": "5.99",
+       "currency": "USD",
+       "formatted": "5.99 USD"
+      },
+      "link": "https://tv.apple.com/us/movie/spider-man-brand-new-day/umc.cmc.j7nnkr546ksfwf7f9aaihqsr?playableId=tvs.sbd.9001%3A6793590242"
+     },
+     {
+      "service": "Prime Video",
+      "type": "rent",
+      "quality": "uhd",
+      "price": {
+       "amount": "5.99",
+       "currency": "USD",
+       "formatted": "5.99 USD"
+      },
+      "link": "https://www.amazon.com/gp/video/detail/0MH84EJKE2M4I598UISANJRS1X?ref_=atv_dp"
+     }
+    ],
+    "AE": [
+     {
+      "service": "Apple TV",
+      "type": "rent",
+      "quality": "hd",
+      "price": {
+       "amount": "19.99",
+       "currency": "AED",
+       "formatted": "19.99 AED"
+      },
+      "link": "https://tv.apple.com/ae/movie/spider-man-brand-new-day/umc.cmc.j7nnkr546ksfwf7f9aaihqsr?playableId=tvs.sbd.9001%3A6812912000"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "hd",
+      "price": {
+       "amount": "59.99",
+       "currency": "AED",
+       "formatted": "59.99 AED"
+      },
+      "link": "https://tv.apple.com/ae/movie/spider-man-brand-new-day/umc.cmc.j7nnkr546ksfwf7f9aaihqsr?playableId=tvs.sbd.9001%3A6812912000"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "sd",
+      "price": {
+       "amount": "34.99",
+       "currency": "AED",
+       "formatted": "34.99 AED"
+      },
+      "link": "https://tv.apple.com/ae/movie/spider-man-brand-new-day/umc.cmc.j7nnkr546ksfwf7f9aaihqsr?playableId=tvs.sbd.9001%3A6812912000"
+     }
+    ]
+   },
+   "providers_source": "streaming-availability",
+   "tmdb_url": "https://www.themoviedb.org/movie/969681",
+   "runtime": 145
+  },
+  {
+   "tmdb_id": 1300968,
+   "kind": "movie",
+   "title": "The Hunger Games: Sunrise on the Reaping",
+   "year": "2026",
+   "rating": 7.6,
+   "votes": 539,
+   "overview": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
+   "genres": [
+    "Science Fiction",
+    "Action",
+    "Adventure"
+   ],
+   "poster_path": "/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
+   "backdrop_path": "/oRsu3HqtGOQlPZIIT0XLYGf0Z60.jpg",
+   "providers": {},
+   "providers_sa": {
+    "US": [
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "uhd",
+      "price": {
+       "amount": "24.99",
+       "currency": "USD",
+       "formatted": "24.99 USD"
+      },
+      "link": "https://www.amazon.com/gp/video/detail/0S9GUC8PR37R6YELTU80C0X94M?ref_=atv_dp"
+     }
+    ],
     "AE": []
    },
-   "providers_source": "none"
+   "providers_source": "streaming-availability",
+   "tmdb_url": "https://www.themoviedb.org/movie/1300968",
+   "runtime": 159
   },
   {
    "tmdb_id": 1368337,
    "kind": "movie",
    "title": "The Odyssey",
    "year": "2026",
-   "rating": 8.0,
-   "votes": 5725,
+   "rating": 8,
+   "votes": 5757,
    "overview": "Odysseus, the legendary King of Ithaca, embarks on a long and perilous journey home following the Trojan War. Throughout his voyage, he is forced to confront the whims of gods, mythological monsters, and trials that stretch both his cunning and his humanity to the breaking point.",
    "genres": [
     "Adventure",
@@ -232,8 +359,6 @@
    "poster_path": "/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
    "backdrop_path": "/c7btGYblBnfAaw713WvFM0Kimc7.jpg",
    "providers": {},
-   "tmdb_url": "https://www.themoviedb.org/movie/1368337",
-   "runtime": 173,
    "providers_sa": {
     "US": [
      {
@@ -284,73 +409,26 @@
      }
     ]
    },
-   "providers_source": "streaming-availability"
+   "providers_source": "streaming-availability",
+   "tmdb_url": "https://www.themoviedb.org/movie/1368337",
+   "runtime": 173
   },
   {
-   "tmdb_id": 1538497,
+   "tmdb_id": 1400940,
    "kind": "movie",
-   "title": "Hexed",
+   "title": "Clayface",
    "year": "2026",
-   "rating": 6.4,
-   "votes": 76,
-   "overview": "An impulsive and unconventional teenage girl named Billie discovers secret magical abilities which, once unleashed, hurtle her into a spectacle-filled journey out of suburbia and into a vast witch realm called Hexe. Forced to team up with her cautious mother, Alice, they uncover family mysteries that could change the world of witches forever.",
+   "rating": 7.5,
+   "votes": 556,
+   "overview": "Matt Hagen's meteoric rise from Gotham street kid to Hollywood leading man is tragically cut short when a local crime boss's actions leave him horribly disfigured. Abandoned by his team and with nothing left, Matt seeks out a cutting edge treatment that miraculously returns him to his former self… but also unexpectedly affects his grip on reality, spiraling him down a destructive path of all-consuming revenge.",
    "genres": [
-    "Animation",
-    "Adventure",
-    "Fantasy"
+    "Horror",
+    "Thriller",
+    "Science Fiction"
    ],
-   "poster_path": "/yykeYKbDBM9eUMJUucaaDo2mi1p.jpg",
-   "backdrop_path": "/wdjW11Tp4w9EfDBxbjyBJvDVHDA.jpg",
+   "poster_path": "/9l1NuFjel2j89hiuiJbsxfblqjy.jpg",
+   "backdrop_path": "/f1TVhqJJdxMvUsUDuKHS0ekgYkk.jpg",
    "providers": {},
-   "tmdb_url": "https://www.themoviedb.org/movie/1538497",
-   "runtime": 103,
-   "providers_sa": {
-    "US": [],
-    "AE": []
-   },
-   "providers_source": "none"
-  },
-  {
-   "tmdb_id": 1078446,
-   "kind": "movie",
-   "title": "Violent Night 2",
-   "year": "2026",
-   "rating": 6.6,
-   "votes": 8,
-   "overview": "When Santa forgets the true meaning of Christmas, he finds himself in the heart of a lively mall community in desperate need of his help. Sapped of his magic, he\u2019ll need another way to take on the goons threatening the mall, and time is running out. Santa has to rediscover his faith in goodness and call in some last-minute reinforcements from the one person no baddie wants to tangle with: Mrs. Claus.",
-   "genres": [
-    "Action",
-    "Comedy"
-   ],
-   "poster_path": "/3yG1gcbTUFueYZh5NE0ReLRAe6U.jpg",
-   "backdrop_path": "/uaxJlZLq5ghEimDhYNrU1w5YA1i.jpg",
-   "providers": {},
-   "tmdb_url": "https://www.themoviedb.org/movie/1078446",
-   "runtime": 110,
-   "providers_sa": {
-    "US": [],
-    "AE": []
-   },
-   "providers_source": "none"
-  },
-  {
-   "tmdb_id": 1300968,
-   "kind": "movie",
-   "title": "The Hunger Games: Sunrise on the Reaping",
-   "year": "2026",
-   "rating": 7.7,
-   "votes": 524,
-   "overview": "Return to the world of Panem 24 years before Katniss Everdeen volunteers in her sister's place, commencing on the morning of the reaping of the 50th Hunger Games, also known as the Second Quarter Quell.",
-   "genres": [
-    "Science Fiction",
-    "Action",
-    "Adventure"
-   ],
-   "poster_path": "/5ffVOGY3x3Sn3jovzvycJeizpks.jpg",
-   "backdrop_path": "/oRsu3HqtGOQlPZIIT0XLYGf0Z60.jpg",
-   "providers": {},
-   "tmdb_url": "https://www.themoviedb.org/movie/1300968",
-   "runtime": 159,
    "providers_sa": {
     "US": [
      {
@@ -362,64 +440,105 @@
        "currency": "USD",
        "formatted": "24.99 USD"
       },
-      "link": "https://www.amazon.com/gp/video/detail/0S9GUC8PR37R6YELTU80C0X94M?ref_=atv_dp"
+      "link": "https://www.amazon.com/gp/video/detail/0OT8G7BRIMZ4ZZF5LGE0EINT9F?ref_=atv_dp"
      }
     ],
     "AE": []
    },
-   "providers_source": "streaming-availability"
+   "providers_source": "streaming-availability",
+   "tmdb_url": "https://www.themoviedb.org/movie/1400940",
+   "runtime": 109
   },
   {
-   "tmdb_id": 1480665,
+   "tmdb_id": 1765072,
    "kind": "movie",
-   "title": "The Hunchback, Soul of Paris",
+   "title": "You Can See Everything",
    "year": "2026",
-   "rating": 6.5,
-   "votes": 102,
-   "overview": "Paris, 1830. As cholera threatens to ravage the city, a hunchback hunted for medical experiments is caught between political turmoil and impossible love.",
+   "rating": 8.4,
+   "votes": 356,
+   "overview": "Thirty-four days before she's sent to prison, notorious Silicon Valley founder Elizabeth Holmes invites a skeptical film crew to document her every move. What begins as an intimate portrait of an enigmatic felon becomes a mind-bending three-year journey into the abyss.",
    "genres": [
-    "Drama"
+    "Documentary"
    ],
-   "poster_path": "/ohAHJlZqmvoRBrJ3Cnfx66GSlZp.jpg",
-   "backdrop_path": "/7bsFkCxWM2Dx3vv7ollsGDLdlWn.jpg",
-   "providers": {
-    "US": {
-     "stream": [
-      "Netflix",
-      "Netflix Standard with Ads"
-     ],
-     "link": "https://www.themoviedb.org/movie/1480665-quasimodo-l-ame-de-paris/watch?locale=US"
-    },
-    "AE": {
-     "stream": [
-      "Netflix"
-     ],
-     "link": "https://www.themoviedb.org/movie/1480665-quasimodo-l-ame-de-paris/watch?locale=AE"
-    }
-   },
-   "tmdb_url": "https://www.themoviedb.org/movie/1480665",
-   "runtime": 106,
+   "poster_path": "/1CfIdJEAm3m1bgZ0jgjmZRxiCi5.jpg",
+   "backdrop_path": "/fnIcdPVaO4JAzfLhv8OVEqFK6a7.jpg",
+   "providers": {},
    "providers_sa": {
     "US": [
      {
-      "service": "Netflix",
-      "type": "subscription",
-      "quality": null,
-      "price": null,
-      "link": "https://www.netflix.com/title/82013434"
+      "service": "Apple TV",
+      "type": "rent",
+      "quality": "hd",
+      "price": {
+       "amount": "19.99",
+       "currency": "USD",
+       "formatted": "19.99 USD"
+      },
+      "link": "https://tv.apple.com/us/movie/you-can-see-everything/umc.cmc.53krxiwz0dcf0t35gbnonzs0f?playableId=tvs.sbd.9001%3A6829126960"
+     },
+     {
+      "service": "Prime Video",
+      "type": "rent",
+      "quality": "uhd",
+      "price": {
+       "amount": "19.99",
+       "currency": "USD",
+       "formatted": "19.99 USD"
+      },
+      "link": "https://www.amazon.com/gp/video/detail/0S9FTHPSK45E22KE924DSRPXTS?ref_=atv_dp"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "hd",
+      "price": {
+       "amount": "24.99",
+       "currency": "USD",
+       "formatted": "24.99 USD"
+      },
+      "link": "https://tv.apple.com/us/movie/you-can-see-everything/umc.cmc.53krxiwz0dcf0t35gbnonzs0f?playableId=tvs.sbd.9001%3A6829126960"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "uhd",
+      "price": {
+       "amount": "24.99",
+       "currency": "USD",
+       "formatted": "24.99 USD"
+      },
+      "link": "https://www.amazon.com/gp/video/detail/0S9FTHPSK45E22KE924DSRPXTS?ref_=atv_dp"
      }
     ],
-    "AE": [
-     {
-      "service": "Netflix",
-      "type": "subscription",
-      "quality": null,
-      "price": null,
-      "link": "https://www.netflix.com/title/82013434"
-     }
-    ]
+    "AE": []
    },
-   "providers_source": "streaming-availability"
+   "providers_source": "streaming-availability",
+   "tmdb_url": "https://www.themoviedb.org/movie/1765072",
+   "runtime": 175
+  },
+  {
+   "tmdb_id": 1538497,
+   "kind": "movie",
+   "title": "Hexed",
+   "year": "2026",
+   "rating": 6.5,
+   "votes": 82,
+   "overview": "An impulsive and unconventional teenage girl named Billie discovers secret magical abilities which, once unleashed, hurtle her into a spectacle-filled journey out of suburbia and into a vast witch realm called Hexe. Forced to team up with her cautious mother, Alice, they uncover family mysteries that could change the world of witches forever.",
+   "genres": [
+    "Animation",
+    "Adventure",
+    "Fantasy"
+   ],
+   "poster_path": "/yykeYKbDBM9eUMJUucaaDo2mi1p.jpg",
+   "backdrop_path": "/wdjW11Tp4w9EfDBxbjyBJvDVHDA.jpg",
+   "providers": {},
+   "providers_sa": {
+    "US": [],
+    "AE": []
+   },
+   "providers_source": "none",
+   "tmdb_url": "https://www.themoviedb.org/movie/1538497",
+   "runtime": 103
   },
   {
    "tmdb_id": 1458300,
@@ -427,7 +546,7 @@
    "title": "The Mosquito Bowl",
    "year": "2026",
    "rating": 7.5,
-   "votes": 151,
+   "votes": 159,
    "overview": "In the aftermath of Pearl Harbor, four college football stars enlist in the US Marines, discovering the strength of brotherhood and the cost of war.",
    "genres": [
     "War",
@@ -450,8 +569,6 @@
      "link": "https://www.themoviedb.org/movie/1458300-the-mosquito-bowl/watch?locale=AE"
     }
    },
-   "tmdb_url": "https://www.themoviedb.org/movie/1458300",
-   "runtime": 129,
    "providers_sa": {
     "US": [
      {
@@ -472,7 +589,9 @@
      }
     ]
    },
-   "providers_source": "streaming-availability"
+   "providers_source": "streaming-availability",
+   "tmdb_url": "https://www.themoviedb.org/movie/1458300",
+   "runtime": 129
   }
  ],
  "shows": [
@@ -482,7 +601,7 @@
    "title": "Blade Runner 2099",
    "year": "2026",
    "rating": 6.2,
-   "votes": 125,
+   "votes": 130,
    "overview": "Fifty years after the events of Blade Runner 2049, Los Angeles has been reborn, just not by humanity. Cora, a fugitive in a final bid to stop running, takes on one last identity: a Blade Runner. Forced to partner with Olwen, a Replicant days from dying, she hunts down a runaway hiding a truth that could collapse their fragile city.",
    "genres": [
     "Sci-Fi & Fantasy",
@@ -505,10 +624,6 @@
      "link": "https://www.themoviedb.org/tv/171802-blade-runner-2099/watch?locale=AE"
     }
    },
-   "tmdb_url": "https://www.themoviedb.org/tv/171802",
-   "seasons": 1,
-   "episodes": 8,
-   "runtime": null,
    "providers_sa": {
     "US": [
      {
@@ -536,22 +651,26 @@
      }
     ]
    },
-   "providers_source": "streaming-availability"
+   "providers_source": "streaming-availability",
+   "tmdb_url": "https://www.themoviedb.org/tv/171802",
+   "seasons": 1,
+   "episodes": 8,
+   "runtime": null
   },
   {
    "tmdb_id": 294607,
    "kind": "tv",
    "title": "Trinity",
    "year": "2026",
-   "rating": 5.2,
-   "votes": 18,
+   "rating": 5.7,
+   "votes": 29,
    "overview": "A heroic naval officer's newfound connection to the secretary of defense leads her to uncover a trail of secrets that may tie him to a global threat.",
    "genres": [
     "War & Politics",
     "Drama",
     "Crime"
    ],
-   "poster_path": "/4V1DsqIwLmEKsgfzQayDF60eRYc.jpg",
+   "poster_path": "/d5n8wccPZ9UVr4Qx8SpYvXCER4R.jpg",
    "backdrop_path": "/mlOTB1YfrXxDBxlZLwJWF5CG1GM.jpg",
    "providers": {
     "US": {
@@ -568,100 +687,31 @@
      "link": "https://www.themoviedb.org/tv/294607-trinity/watch?locale=AE"
     }
    },
+   "providers_sa": {
+    "US": [
+     {
+      "service": "Netflix",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://www.netflix.com/title/81696435"
+     }
+    ],
+    "AE": [
+     {
+      "service": "Netflix",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://www.netflix.com/title/81696435"
+     }
+    ]
+   },
+   "providers_source": "streaming-availability",
    "tmdb_url": "https://www.themoviedb.org/tv/294607",
    "seasons": 1,
    "episodes": 7,
-   "runtime": null,
-   "providers_sa": {
-    "US": [
-     {
-      "service": "Netflix",
-      "type": "subscription",
-      "quality": null,
-      "price": null,
-      "link": "https://www.netflix.com/title/81696435"
-     }
-    ],
-    "AE": [
-     {
-      "service": "Netflix",
-      "type": "subscription",
-      "quality": null,
-      "price": null,
-      "link": "https://www.netflix.com/title/81696435"
-     }
-    ]
-   },
-   "providers_source": "streaming-availability"
-  },
-  {
-   "tmdb_id": 130853,
-   "kind": "tv",
-   "title": "Bad Monkey",
-   "year": "2024",
-   "rating": 7.2,
-   "votes": 245,
-   "overview": "A detective turned restaurant inspector in Southern Florida is pulled into a world of greed and corruption after a tourist finds a severed arm while fishing. And yes, there's a monkey.",
-   "genres": [
-    "Comedy",
-    "Crime"
-   ],
-   "poster_path": "/6M74FnsJEB2cl6w5tUMKgxvmUSm.jpg",
-   "backdrop_path": "/bJWp7qjkzXEicqZl09N4BdFQhNt.jpg",
-   "providers": {
-    "US": {
-     "stream": [
-      "Apple TV",
-      "Apple TV Amazon Channel"
-     ],
-     "link": "https://www.themoviedb.org/tv/130853-bad-monkey/watch?locale=US"
-    },
-    "AE": {
-     "stream": [
-      "Apple TV"
-     ],
-     "link": "https://www.themoviedb.org/tv/130853-bad-monkey/watch?locale=AE"
-    }
-   },
-   "tmdb_url": "https://www.themoviedb.org/tv/130853",
-   "seasons": 2,
-   "episodes": 20,
-   "runtime": null,
-   "providers_sa": {
-    "US": [
-     {
-      "service": "The Roku Channel",
-      "type": "addon",
-      "quality": "hd",
-      "price": null,
-      "link": "https://therokuchannel.roku.com/details/2a81f0eacf60d59649c1130734507f10"
-     },
-     {
-      "service": "Prime Video",
-      "type": "addon",
-      "quality": "uhd",
-      "price": null,
-      "link": "https://www.amazon.com/gp/video/detail/0GT17MJKEIECVM1FQXNI6YVFWM"
-     },
-     {
-      "service": "Apple TV",
-      "type": "subscription",
-      "quality": "uhd",
-      "price": null,
-      "link": "https://tv.apple.com/us/show/bad-monkey/umc.cmc.2qoep59s6qukjonprttysfs8x"
-     }
-    ],
-    "AE": [
-     {
-      "service": "Apple TV",
-      "type": "subscription",
-      "quality": "uhd",
-      "price": null,
-      "link": "https://tv.apple.com/ae/show/bad-monkey/umc.cmc.2qoep59s6qukjonprttysfs8x"
-     }
-    ]
-   },
-   "providers_source": "streaming-availability"
+   "runtime": null
   },
   {
    "tmdb_id": 84773,
@@ -670,7 +720,7 @@
    "year": "2022",
    "rating": 7.2,
    "votes": 4182,
-   "overview": "Beginning in a time of relative peace, we follow an ensemble cast of characters as they confront the re-emergence of evil to Middle-earth. From the darkest depths of the Misty Mountains, to the majestic forests of Lindon, to the breathtaking island kingdom of N\u00famenor, to the furthest reaches of the map, these kingdoms and characters will carve out legacies that live on long after they are gone.",
+   "overview": "Beginning in a time of relative peace, we follow an ensemble cast of characters as they confront the re-emergence of evil to Middle-earth. From the darkest depths of the Misty Mountains, to the majestic forests of Lindon, to the breathtaking island kingdom of Númenor, to the furthest reaches of the map, these kingdoms and characters will carve out legacies that live on long after they are gone.",
    "genres": [
     "Action & Adventure",
     "Sci-Fi & Fantasy"
@@ -692,10 +742,6 @@
      "link": "https://www.themoviedb.org/tv/84773-the-lord-of-the-rings-the-rings-of-power/watch?locale=AE"
     }
    },
-   "tmdb_url": "https://www.themoviedb.org/tv/84773",
-   "seasons": 3,
-   "episodes": 24,
-   "runtime": null,
    "providers_sa": {
     "US": [
      {
@@ -723,15 +769,19 @@
      }
     ]
    },
-   "providers_source": "streaming-availability"
+   "providers_source": "streaming-availability",
+   "tmdb_url": "https://www.themoviedb.org/tv/84773",
+   "seasons": 3,
+   "episodes": 24,
+   "runtime": null
   },
   {
    "tmdb_id": 291507,
    "kind": "tv",
    "title": "The Body",
    "year": "2026",
-   "rating": 8.1,
-   "votes": 180,
+   "rating": 8,
+   "votes": 182,
    "overview": "On Halloween night, an all-girls dance squad tumbles into Catholic guilt, unholy desires and ghostly visions when an initiation goes to hell.",
    "genres": [
     "Mystery",
@@ -754,10 +804,6 @@
      "link": "https://www.themoviedb.org/tv/291507-the-body/watch?locale=AE"
     }
    },
-   "tmdb_url": "https://www.themoviedb.org/tv/291507",
-   "seasons": 1,
-   "episodes": 8,
-   "runtime": null,
    "providers_sa": {
     "US": [
      {
@@ -778,16 +824,20 @@
      }
     ]
    },
-   "providers_source": "streaming-availability"
+   "providers_source": "streaming-availability",
+   "tmdb_url": "https://www.themoviedb.org/tv/291507",
+   "seasons": 1,
+   "episodes": 8,
+   "runtime": null
   },
   {
    "tmdb_id": 326247,
    "kind": "tv",
    "title": "Fool Night",
    "year": "2026",
-   "rating": 8.9,
-   "votes": 21,
-   "overview": "In a sunless future where humans become plants to make oxygen, a desperate young man begins the transformation \u2014 and unearths a deep-rooted conspiracy.",
+   "rating": 8.8,
+   "votes": 25,
+   "overview": "In a sunless future where humans become plants to make oxygen, a desperate young man begins the transformation — and unearths a deep-rooted conspiracy.",
    "genres": [
     "Animation",
     "Drama",
@@ -810,10 +860,6 @@
      "link": "https://www.themoviedb.org/tv/326247-furunaito/watch?locale=AE"
     }
    },
-   "tmdb_url": "https://www.themoviedb.org/tv/326247",
-   "seasons": 1,
-   "episodes": 12,
-   "runtime": 25,
    "providers_sa": {
     "US": [
      {
@@ -834,7 +880,11 @@
      }
     ]
    },
-   "providers_source": "streaming-availability"
+   "providers_source": "streaming-availability",
+   "tmdb_url": "https://www.themoviedb.org/tv/326247",
+   "seasons": 1,
+   "episodes": 12,
+   "runtime": 25
   },
   {
    "tmdb_id": 259909,
@@ -868,10 +918,6 @@
      "link": "https://www.themoviedb.org/tv/259909-dexter-resurrection/watch?locale=AE"
     }
    },
-   "tmdb_url": "https://www.themoviedb.org/tv/259909",
-   "seasons": 2,
-   "episodes": 20,
-   "runtime": null,
    "providers_sa": {
     "US": [
      {
@@ -947,16 +993,235 @@
     ],
     "AE": []
    },
-   "providers_source": "streaming-availability"
+   "providers_source": "streaming-availability",
+   "tmdb_url": "https://www.themoviedb.org/tv/259909",
+   "seasons": 2,
+   "episodes": 20,
+   "runtime": null
+  },
+  {
+   "tmdb_id": 288672,
+   "kind": "tv",
+   "title": "Pride and Prejudice",
+   "year": "2026",
+   "rating": 1,
+   "votes": 1,
+   "overview": "When wealthy bachelors arrive in their neighborhood, the five Bennet sisters must navigate love, family, and society's expectations to secure their futures. Jane falls for the charming Mr. Bingley, while Elizabeth clashes with Bingley's proud friend Mr. Darcy. Unexpected encounters and family scandals force Elizabeth to reconsider her feelings and discover the true nature of love.",
+   "genres": [
+    "Drama"
+   ],
+   "poster_path": "/aqJpnEB4Vo6ergqMD7Sc2G7T1pe.jpg",
+   "backdrop_path": "/yeoijfjaZkx17Pcw2jsrz7pU0a7.jpg",
+   "providers": {},
+   "providers_sa": {
+    "US": [
+     {
+      "service": "Netflix",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://www.netflix.com/title/81737965"
+     }
+    ],
+    "AE": [
+     {
+      "service": "Netflix",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://www.netflix.com/title/81737965"
+     }
+    ]
+   },
+   "providers_source": "streaming-availability",
+   "tmdb_url": "https://www.themoviedb.org/tv/288672",
+   "seasons": 1,
+   "episodes": 6,
+   "runtime": null
+  },
+  {
+   "tmdb_id": 130853,
+   "kind": "tv",
+   "title": "Bad Monkey",
+   "year": "2024",
+   "rating": 7.2,
+   "votes": 248,
+   "overview": "A detective turned restaurant inspector in Southern Florida is pulled into a world of greed and corruption after a tourist finds a severed arm while fishing. And yes, there's a monkey.",
+   "genres": [
+    "Comedy",
+    "Crime"
+   ],
+   "poster_path": "/sDbpr5VoxlcQvzvWFECr7bXCAwg.jpg",
+   "backdrop_path": "/p9pvP3f2e5IeR6HOwqwumEU38lh.jpg",
+   "providers": {
+    "US": {
+     "stream": [
+      "Apple TV",
+      "Apple TV Amazon Channel"
+     ],
+     "link": "https://www.themoviedb.org/tv/130853-bad-monkey/watch?locale=US"
+    },
+    "AE": {
+     "stream": [
+      "Apple TV"
+     ],
+     "link": "https://www.themoviedb.org/tv/130853-bad-monkey/watch?locale=AE"
+    }
+   },
+   "providers_sa": {
+    "US": [
+     {
+      "service": "The Roku Channel",
+      "type": "addon",
+      "quality": "hd",
+      "price": null,
+      "link": "https://therokuchannel.roku.com/details/2a81f0eacf60d59649c1130734507f10"
+     },
+     {
+      "service": "Prime Video",
+      "type": "addon",
+      "quality": "uhd",
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0GT17MJKEIECVM1FQXNI6YVFWM"
+     },
+     {
+      "service": "Apple TV",
+      "type": "subscription",
+      "quality": "uhd",
+      "price": null,
+      "link": "https://tv.apple.com/us/show/bad-monkey/umc.cmc.2qoep59s6qukjonprttysfs8x"
+     }
+    ],
+    "AE": [
+     {
+      "service": "Apple TV",
+      "type": "subscription",
+      "quality": "uhd",
+      "price": null,
+      "link": "https://tv.apple.com/ae/show/bad-monkey/umc.cmc.2qoep59s6qukjonprttysfs8x"
+     }
+    ]
+   },
+   "providers_source": "streaming-availability",
+   "tmdb_url": "https://www.themoviedb.org/tv/130853",
+   "seasons": 2,
+   "episodes": 20,
+   "runtime": null
+  },
+  {
+   "tmdb_id": 153312,
+   "kind": "tv",
+   "title": "Tulsa King",
+   "year": "2022",
+   "rating": 8.3,
+   "votes": 2988,
+   "overview": "New York mafia capo Dwight \"The General\" Manfredi is released from prison after 25 years and exiled by his boss to set up shop in Tulsa, Oklahoma. Realizing that his mob family may not have his best interests in mind, Dwight slowly builds a crew.",
+   "genres": [
+    "Crime",
+    "Drama",
+    "Comedy"
+   ],
+   "poster_path": "/y13WOeZ2rz2Ezpws0RJ0I8sQpG4.jpg",
+   "backdrop_path": "/v1d3baYqMfyQKxBHXu5Pmu6vTZ3.jpg",
+   "providers": {
+    "US": {
+     "stream": [
+      "Paramount Plus Premium",
+      "Paramount Plus Essential",
+      "Paramount Plus Apple TV channel",
+      "Paramount+ Amazon Channel"
+     ],
+     "link": "https://www.themoviedb.org/tv/153312-tulsa-king/watch?locale=US"
+    },
+    "AE": {
+     "stream": [
+      "TOD"
+     ],
+     "link": "https://www.themoviedb.org/tv/153312-tulsa-king/watch?locale=AE"
+    }
+   },
+   "providers_sa": {
+    "US": [
+     {
+      "service": "Apple TV",
+      "type": "addon",
+      "quality": "uhd",
+      "price": null,
+      "link": "https://tv.apple.com/us/show/tulsa-king/umc.cmc.21009qwtuxt275lk04ai0okhl"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "hd",
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0M4YZTE8INA4XCX02CXN5OXQ3Q"
+     },
+     {
+      "service": "The Roku Channel",
+      "type": "addon",
+      "quality": "hd",
+      "price": null,
+      "link": "https://therokuchannel.roku.com/details/9ef5adf4b7055cb4b3523948a20b51b9"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "sd",
+      "price": null,
+      "link": "https://tv.apple.com/us/show/tulsa-king/umc.cmc.21009qwtuxt275lk04ai0okhl"
+     },
+     {
+      "service": "Paramount+",
+      "type": "subscription",
+      "quality": "hd",
+      "price": null,
+      "link": "https://www.paramountplus.com/shows/tulsa-king/"
+     },
+     {
+      "service": "Prime Video",
+      "type": "addon",
+      "quality": "uhd",
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0IYF42GTKZ63WN73T0UYHQ73CY"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "uhd",
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0IYF42GTKZ63WN73T0UYHQ73CY"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "sd",
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0IYF42GTKZ63WN73T0UYHQ73CY"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "hd",
+      "price": null,
+      "link": "https://tv.apple.com/us/show/tulsa-king/umc.cmc.21009qwtuxt275lk04ai0okhl"
+     }
+    ],
+    "AE": []
+   },
+   "providers_source": "streaming-availability",
+   "tmdb_url": "https://www.themoviedb.org/tv/153312",
+   "seasons": 4,
+   "episodes": 39,
+   "runtime": null
   },
   {
    "tmdb_id": 244447,
    "kind": "tv",
    "title": "The Hunting Wives",
    "year": "2025",
-   "rating": 7.0,
-   "votes": 130,
-   "overview": "Sophie trades New England for East Texas and falls into a wealthy socialite's magnetic orbit \u2014 where a clique of housewives hide deadly secrets.",
+   "rating": 6.9,
+   "votes": 131,
+   "overview": "Sophie trades New England for East Texas and falls into a wealthy socialite's magnetic orbit — where a clique of housewives hide deadly secrets.",
    "genres": [
     "Drama",
     "Mystery"
@@ -979,10 +1244,6 @@
      "link": "https://www.themoviedb.org/tv/244447-the-hunting-wives/watch?locale=AE"
     }
    },
-   "tmdb_url": "https://www.themoviedb.org/tv/244447",
-   "seasons": 2,
-   "episodes": 16,
-   "runtime": null,
    "providers_sa": {
     "US": [
      {
@@ -1038,123 +1299,11 @@
      }
     ]
    },
-   "providers_source": "streaming-availability"
-  },
-  {
-   "tmdb_id": 37854,
-   "kind": "tv",
-   "title": "One Piece",
-   "year": "1999",
-   "rating": 8.8,
-   "votes": 5676,
-   "overview": "Years ago, the fearsome Pirate King, Gol D. Roger was executed leaving a huge pile of treasure and the famous \"One Piece\" behind. Whoever claims the \"One Piece\" will be named the new King of the Pirates.\n\nMonkey D. Luffy, a boy who consumed a \"Devil Fruit,\" decides to follow in the footsteps of his idol, the pirate Shanks, and find the One Piece. It helps, of course, that his body has the properties of rubber and tha",
-   "genres": [
-    "Action & Adventure",
-    "Comedy",
-    "Animation"
-   ],
-   "poster_path": "/dB4EDhre2dsC2kxYDavyKWqLQwi.jpg",
-   "backdrop_path": "/v38qp4bySLTXYu3MF8r5GD51FN3.jpg",
-   "providers": {
-    "US": {
-     "stream": [
-      "Netflix",
-      "Hulu",
-      "Crunchyroll",
-      "Crunchyroll Amazon Channel"
-     ],
-     "link": "https://www.themoviedb.org/tv/37854-wanpisu/watch?locale=US"
-    },
-    "AE": {
-     "stream": [
-      "Netflix",
-      "Shahid VIP",
-      "Crunchyroll"
-     ],
-     "link": "https://www.themoviedb.org/tv/37854-wanpisu/watch?locale=AE"
-    }
-   },
-   "tmdb_url": "https://www.themoviedb.org/tv/37854",
-   "seasons": 23,
-   "episodes": 1180,
-   "runtime": 24,
-   "providers_sa": {
-    "US": [
-     {
-      "service": "Disney+",
-      "type": "addon",
-      "quality": "hd",
-      "price": null,
-      "link": "https://www.disneyplus.com/browse/entity-f5d4278b-6acb-4a63-a7a2-eab91de2611e"
-     },
-     {
-      "service": "Prime Video",
-      "type": "addon",
-      "quality": null,
-      "price": null,
-      "link": "https://www.amazon.com/gp/video/detail/0KMW6L8V9R6CVJT82YXFKEO46U"
-     },
-     {
-      "service": "Prime Video",
-      "type": "buy",
-      "quality": "hd",
-      "price": null,
-      "link": "https://www.amazon.com/gp/video/detail/0RUM3ZN4AHPXKRS9UP1Y4PX0T4"
-     },
-     {
-      "service": "Apple TV",
-      "type": "addon",
-      "quality": "sd",
-      "price": null,
-      "link": "https://tv.apple.com/us/show/one-piece/umc.cmc.2jf3h5bibsseewr9bh0rg5kcl"
-     },
-     {
-      "service": "Prime Video",
-      "type": "buy",
-      "quality": "sd",
-      "price": null,
-      "link": "https://www.amazon.com/gp/video/detail/0TKBYMUMJIDHL0Y20C2PQLYYSN"
-     },
-     {
-      "service": "Netflix",
-      "type": "subscription",
-      "quality": null,
-      "price": null,
-      "link": "https://www.netflix.com/title/80107103"
-     },
-     {
-      "service": "The Roku Channel",
-      "type": "addon",
-      "quality": "hd",
-      "price": null,
-      "link": "https://therokuchannel.roku.com/details/f7ca63188035563fb6f36c11ec8bfe13"
-     },
-     {
-      "service": "Crunchyroll",
-      "type": "subscription",
-      "quality": "sd",
-      "price": null,
-      "link": "https://www.crunchyroll.com/series/GRMG8ZQZR/one-piece"
-     }
-    ],
-    "AE": [
-     {
-      "service": "Netflix",
-      "type": "subscription",
-      "quality": null,
-      "price": null,
-      "link": "https://www.netflix.com/title/80107103"
-     },
-     {
-      "service": "Crunchyroll",
-      "type": "subscription",
-      "quality": "sd",
-      "price": null,
-      "link": "https://www.crunchyroll.com/series/GRMG8ZQZR/one-piece"
-     }
-    ]
-   },
-   "providers_source": "streaming-availability"
+   "providers_source": "streaming-availability",
+   "tmdb_url": "https://www.themoviedb.org/tv/244447",
+   "seasons": 2,
+   "episodes": 16,
+   "runtime": null
   },
   {
    "tmdb_id": 293607,
@@ -1162,8 +1311,8 @@
    "title": "100 Days of Deception",
    "year": "2026",
    "rating": 9.1,
-   "votes": 32,
-   "overview": "Hoping for freedom, Gyeongseong's top pickpocket infiltrates the Japanese colonial government to steal secrets \u2014 only to fall for her target's son.",
+   "votes": 33,
+   "overview": "Hoping for freedom, Gyeongseong's top pickpocket infiltrates the Japanese colonial government to steal secrets — only to fall for her target's son.",
    "genres": [
     "Action & Adventure",
     "Drama"
@@ -1185,10 +1334,6 @@
      "link": "https://www.themoviedb.org/tv/293607-100ilui-geojismal/watch?locale=AE"
     }
    },
-   "tmdb_url": "https://www.themoviedb.org/tv/293607",
-   "seasons": 1,
-   "episodes": 16,
-   "runtime": null,
    "providers_sa": {
     "US": [
      {
@@ -1209,163 +1354,132 @@
      }
     ]
    },
-   "providers_source": "streaming-availability"
-  },
-  {
-   "tmdb_id": 279246,
-   "kind": "tv",
-   "title": "The Remarried Empress",
-   "year": "2026",
-   "rating": 8.8,
-   "votes": 191,
-   "overview": "Beloved Empress Navier rules the Eastern Empire alongside Emperor Sovieshu. But when Sovieshu falls for a runaway slave and demands a divorce, Navier will agree on one condition: that she's given approval to remarry rival Prince Heinrey of the Western Kingdom.",
-   "genres": [
-    "Drama",
-    "Sci-Fi & Fantasy"
-   ],
-   "poster_path": "/3x6c9ybt0762idyzIifUZeTD5MZ.jpg",
-   "backdrop_path": "/fNcpHmuZLKoyhNMBEzdqzX8iIvg.jpg",
-   "providers": {
-    "US": {
-     "stream": [
-      "Disney Plus",
-      "Hulu"
-     ],
-     "link": "https://www.themoviedb.org/tv/279246-jaehon-hwanghu/watch?locale=US"
-    }
-   },
-   "tmdb_url": "https://www.themoviedb.org/tv/279246",
+   "providers_source": "streaming-availability",
+   "tmdb_url": "https://www.themoviedb.org/tv/293607",
    "seasons": 1,
-   "episodes": 10,
-   "runtime": null,
-   "providers_sa": {
-    "US": [
-     {
-      "service": "Hulu",
-      "type": "subscription",
-      "quality": "uhd",
-      "price": null,
-      "link": "https://www.hulu.com/series/the-remarried-empress-b02d61cd-3aab-4412-b33d-3512712a91f0"
-     },
-     {
-      "service": "Disney+",
-      "type": "subscription",
-      "quality": "hd",
-      "price": null,
-      "link": "https://www.disneyplus.com/browse/entity-541db1a6-4da5-480e-954b-9f5c36e3772e"
-     },
-     {
-      "service": "Disney+",
-      "type": "subscription",
-      "quality": "uhd",
-      "price": null,
-      "link": "https://www.disneyplus.com/browse/entity-b02d61cd-3aab-4412-b33d-3512712a91f0"
-     }
-    ],
-    "AE": []
-   },
-   "providers_source": "streaming-availability"
+   "episodes": 16,
+   "runtime": null
   },
   {
-   "tmdb_id": 218347,
+   "tmdb_id": 247718,
    "kind": "tv",
-   "title": "Sweetpea",
-   "year": "2024",
-   "rating": 7.5,
-   "votes": 329,
-   "overview": "Rhiannon Lewis doesn't make much of an impression - people walk past her in the street without a second glance. That is until she is pushed over the edge and loses control. Rhiannon's life transforms, but can she keep her killer secret?",
+   "title": "MobLand",
+   "year": "2025",
+   "rating": 8.7,
+   "votes": 1346,
+   "overview": "Two mob families clash in a war that threatens to topple empires and lives.",
    "genres": [
-    "Comedy",
+    "Crime",
     "Drama"
    ],
-   "poster_path": "/A4A0juWk4ofqP6Q0TFY6CRhcCAa.jpg",
-   "backdrop_path": "/xE8SLBIwNQ1kkCz45XDaPYzv0wz.jpg",
+   "poster_path": "/5Xc7WpWsgflfgEMoBlf9TmWhfbH.jpg",
+   "backdrop_path": "/h0OC7ouop8YLwbAVfS3UUE2Lw4T.jpg",
    "providers": {
     "US": {
      "stream": [
-      "Philo",
-      "Starz Amazon Channel",
-      "Starz",
-      "Starz Roku Premium Channel"
+      "fuboTV",
+      "Paramount Plus Premium",
+      "Paramount Plus Essential",
+      "Paramount Plus Apple TV channel"
      ],
-     "link": "https://www.themoviedb.org/tv/218347-sweetpea/watch?locale=US"
+     "link": "https://www.themoviedb.org/tv/247718-mobland/watch?locale=US"
     },
     "AE": {
      "stream": [
-      "OSN+"
+      "Netflix",
+      "TOD"
      ],
-     "link": "https://www.themoviedb.org/tv/218347-sweetpea/watch?locale=AE"
+     "link": "https://www.themoviedb.org/tv/247718-mobland/watch?locale=AE"
     }
    },
-   "tmdb_url": "https://www.themoviedb.org/tv/218347",
-   "seasons": 2,
-   "episodes": 12,
-   "runtime": null,
    "providers_sa": {
     "US": [
      {
-      "service": "Starz",
-      "type": "subscription",
-      "quality": "hd",
+      "service": "Apple TV",
+      "type": "addon",
+      "quality": "uhd",
       "price": null,
-      "link": "https://www.starz.com/us/en/series/sweetpea/72128"
+      "link": "https://tv.apple.com/us/show/mobland/umc.cmc.6zjgmokttx7mvjc3x44kd5dqi"
      },
      {
-      "service": "Starz",
-      "type": "free",
-      "quality": "hd",
+      "service": "Prime Video",
+      "type": "addon",
+      "quality": "uhd",
       "price": null,
-      "link": "https://www.starz.com/us/en/series/sweetpea/72128"
+      "link": "https://www.amazon.com/gp/video/detail/0KQS7JC4ENL8YNTOPRPQLSATNJ"
      },
      {
       "service": "Hulu",
       "type": "addon",
       "quality": "hd",
       "price": null,
-      "link": "https://www.hulu.com/series/sweetpea-0c468531-d3c1-447c-9ba8-f97e015c84b0"
+      "link": "https://www.hulu.com/series/mobland-05d080b6-bf16-48fc-b336-3a95388b2e37"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "hd",
+      "price": null,
+      "link": "https://tv.apple.com/us/show/mobland/umc.cmc.6zjgmokttx7mvjc3x44kd5dqi"
      },
      {
       "service": "The Roku Channel",
       "type": "addon",
       "quality": "hd",
       "price": null,
-      "link": "https://therokuchannel.roku.com/details/3d27eaf57c61cc64f62c7f897f31e14c"
+      "link": "https://therokuchannel.roku.com/details/1f0357dde5959e8e198132f3dac5374b"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "hd",
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0KQS7JC4ENL8YNTOPRPQLSATNJ"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "sd",
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0KQS7JC4ENL8YNTOPRPQLSATNJ"
      },
      {
       "service": "Apple TV",
-      "type": "addon",
+      "type": "buy",
+      "quality": "sd",
+      "price": null,
+      "link": "https://tv.apple.com/us/show/mobland/umc.cmc.6zjgmokttx7mvjc3x44kd5dqi"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "uhd",
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0KQS7JC4ENL8YNTOPRPQLSATNJ"
+     },
+     {
+      "service": "Paramount+",
+      "type": "subscription",
       "quality": "hd",
       "price": null,
-      "link": "https://tv.apple.com/us/show/sweetpea/umc.cmc.5g7ykorsugyjbv8d7894lzwgb"
-     },
-     {
-      "service": "Prime Video",
-      "type": "free",
-      "quality": null,
-      "price": null,
-      "link": "https://www.amazon.com/gp/video/detail/0GNZ92FX4H0JZU4KYV10IMKR6E"
-     },
-     {
-      "service": "Prime Video",
-      "type": "addon",
-      "quality": null,
-      "price": null,
-      "link": "https://www.amazon.com/gp/video/detail/0GNZ92FX4H0JZU4KYV10IMKR6E"
+      "link": "https://www.paramountplus.com/shows/mobland/"
      }
     ],
     "AE": [
      {
-      "service": "OSN+",
+      "service": "Netflix",
       "type": "subscription",
-      "quality": "uhd",
+      "quality": null,
       "price": null,
-      "link": "https://osnplus.com/en-ae/series/sweetpea-44839"
+      "link": "https://www.netflix.com/title/82058991"
      }
     ]
    },
-   "providers_source": "streaming-availability"
+   "providers_source": "streaming-availability",
+   "tmdb_url": "https://www.themoviedb.org/tv/247718",
+   "seasons": 3,
+   "episodes": 20,
+   "runtime": null
   }
- ],
- "providers_fetched": "2026-12-03",
- "providers_source": "Streaming Availability API (Movie of the Night, via RapidAPI)"
+ ]
 }

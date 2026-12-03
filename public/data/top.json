@@ -1,6 +1,8 @@
 {
- "fetched": "2026-12-02",
+ "fetched": "2026-12-03",
  "source": "TMDB /movie/top_rated + /tv/top_rated (page 1)",
+ "providers_fetched": "2026-12-03",
+ "providers_source": "Streaming Availability API (Movie of the Night, via RapidAPI)",
  "top_movies": [
   {
    "tmdb_id": 1560520,
@@ -63,7 +65,7 @@
    "tmdb_id": 980431,
    "title": "Avatar Aang: The Last Airbender",
    "year": "2026",
-   "rating": 9.0,
+   "rating": 9,
    "poster_path": "/3sgnSfNT27Bx5O5ukr7B26mhEQq.jpg",
    "providers_sa": {
     "US": [
@@ -914,7 +916,7 @@
    "tmdb_id": 1396,
    "title": "Breaking Bad",
    "year": "2008",
-   "rating": 9.0,
+   "rating": 9,
    "poster_path": "/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg",
    "providers_sa": {
     "US": [
@@ -1271,7 +1273,5 @@
    },
    "providers_source": "streaming-availability"
   }
- ],
- "providers_fetched": "2026-12-03",
- "providers_source": "Streaming Availability API (Movie of the Night, via RapidAPI)"
+ ]
 }
