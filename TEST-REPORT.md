@@ -1,37 +1,43 @@
 # Test Report — Classic Films
 
-Date: **2 December 2026**, updated **3 December 2026** (direct MP4 player).
+Date: **2 December 2026**, updated **3 December 2026** (direct MP4 player, then full watch page).
 All results below are from tests actually run on those dates. Nothing in
 this file claims a test that was not run.
 
 ## Summary
 
-- Static checks (`npm test`): **42 passed, 0 failed** (final run, 3 Dec 2026;
-  was 40 on 2 Dec — 2 new checks added for the direct MP4 player).
-- Local server (`npm start`, Express on port 3101): all 9 pages, all CSS/JS/
-  data files, and `/health` returned **HTTP 200**.
+- Static checks (`npm test`): **46 passed, 0 failed** (final run, 3 Dec 2026;
+  was 42 before the watch page — 4 new checks added for it, see §11).
+- Local server (`npm start`, Express): all pages, all CSS/JS/data files,
+  and `/health` returned **HTTP 200** (9 pages on 2 Dec; 10 pages
+  including `/watch.html` on 3 Dec).
 - API proxies: TMDB proxy verified **live with a token** (200) and without
   a token (503, as designed); Archive search + metadata verified **live**
   (200). Vercel handler logic verified locally with mocked requests.
 - Browser (Playwright + Chromium, desktop 1440×900 and mobile 390×844):
-  home renders 46 cards, hero carousel + theatre player work, detail
-  pages render, filters and search work, live Archive search works.
-  No horizontal overflow at either width. No JavaScript page errors.
+  home renders 46 cards, hero carousel works, detail pages render,
+  filters and search work, live Archive search works. No horizontal
+  overflow at either width. No JavaScript page errors.
+- **Full watch page (3 Dec 2026):** the theatre modal is gone. Classics
+  now play on a dedicated full page, `public/watch.html?id=…`, with a
+  large native `<video>` streaming the same verified Archive MP4; the
+  hero and detail "Watch" buttons link to it. See §11.
 - **Direct MP4 player (3 Dec 2026):** all 16 chosen MP4 URLs verified
-  live with a Range request (HTTP 206, `video/mp4`); theatre opens a
-  native `<video>` with the correct `archive.org/download/…` source,
-  0 iframes, and Escape closes it and removes the video. See §10.
+  live with a Range request (HTTP 206, `video/mp4`); the (now removed)
+  theatre opened a native `<video>` with the correct
+  `archive.org/download/…` source, 0 iframes. See §10.
 - **Not verified:** Render deployment, Vercel deployment, and playback of
   a film inside a real user's browser. See "What was NOT verified".
 
 ## 1. Static checks — `npm test` (node test/smoke.js)
 
-Run: `npm install` then `npm test`. Final run: **42 passed, 0 failed**
-(3 December 2026; 40 on 2 December, plus 2 new MP4 checks — see §10).
+Run: `npm install` then `npm test`. Final run: **46 passed, 0 failed**
+(3 December 2026; 42 before the watch page, plus 4 new watch-page checks
+— see §11).
 
 | Check | Result |
 |---|---|
-| All 29 required files exist (pages, CSS/JS, data, server, api, configs, docs, tests) | PASS |
+| All 30 required files exist (pages incl. watch.html, CSS/JS, data, server, api, configs, docs, tests) | PASS |
 | `package.json` parses; `start` = `node server.js`, `test` present | PASS |
 | `vercel.json` parses | PASS |
 | `render.yaml` parses; has `buildCommand: npm install`, `startCommand: npm start`, `healthCheckPath: /health` | PASS |
@@ -163,7 +169,7 @@ Full identifier list: `night-of-the-living-dead_1968`, `nosferatu_201508`,
   mocked requests (§5), but the Vercel runtime, its routing of the
   `[...path].js` catch-all files, and the deployed site were not tested.
 - **Film playback in a real browser was not verified end-to-end.** The
-  theatre player opens the correct Archive MP4 URL (see §10) and the MP4
+  watch page renders the correct Archive MP4 URL (see §11) and the MP4
   URL returns HTTP 206, but archive.org was unreachable from the headless
   test browser (see §6), so actual video playback was not observed.
   The parent should play *Night of the Living Dead* on the deployed
@@ -243,3 +249,70 @@ Tests run for this change (3 December 2026):
   the error-fallback message was coded and its listener wired, but was
   not triggered in the browser test because the video could not load
   in that environment at all.
+
+## 11. Full watch page — 3 December 2026
+
+The theatre modal is gone. Every trace was removed: the `.theater`
+markup from all 10 HTML pages, `initTheater` and every
+`data-play-classic` trigger from `public/js/app.js`, and the theatre
+styles from `public/css/style.css` (replaced by `.watch-player` /
+`.watch-page` / `.watch-error` styles). A grep for `theater`,
+`initTheater` and `data-play-classic` across `public/`, `test/` and
+`tools/` returns nothing.
+
+What replaced it — `public/watch.html` (`data-page="watch"`, same
+header/footer/nav as the other pages) with `initWatch` in
+`public/js/app.js`:
+
+- Reads `?id=classic-01` from the URL, finds the classic in the baked
+  `public/data/classics.json`, and renders a large native
+  `<video id="watch-video" controls autoplay playsinline
+  preload="metadata">` whose `<source>` is the film's verified
+  `archive.org/download/…` `mp4_url`, with the backdrop as poster.
+- Below the player: title, year, rating, runtime, genres, overview,
+  director, cast, collection, source and TMDB rows; links back to the
+  film's detail page and the home page, plus "Open on Internet Archive".
+- A "More classics" rail shows the other 15 films.
+- A missing or unknown `?id=` shows "That film was not found" with a
+  home link (no player rendered).
+- If the video/source errors, a fallback message with a link to the
+  film's Archive page is shown.
+- The hero "Watch free" button and the detail page's "Watch the full
+  film — free" button are now plain links to `/watch.html?id=…`. The
+  detail page keeps its "View on Internet Archive" link.
+
+Tests run for this change (3 December 2026):
+
+- `npm test`: **46 passed, 0 failed** (4 new checks: the watch page
+  uses a native `<video>` with `mp4_url` and no embed iframe; no
+  theatre modal remains; hero + detail link to `/watch.html?id=`;
+  `watch.html` is a full page with header/footer and `watch-root` /
+  `watch-more`).
+- `node --check`: `public/js/app.js` and `test/smoke.js` pass.
+- Local server (port 3103): `/` **200**, `/watch.html` **200**,
+  `/watch.html?id=classic-01` **200**, `/watch.html?id=nope` **200**,
+  `/detail.html` **200**, `/health` **200**.
+- Headless Chromium (Playwright, 1440×900): `/watch.html?id=classic-01`
+  shows `<video id="watch-video">` with `controls` + `autoplay` and
+  source
+  `https://archive.org/download/night-of-the-living-dead_1968/Night%20of%20the%20Living%20Dead%20-%20%281968%29.mp4`,
+  title "Night of the Living Dead", document title
+  "Night of the Living Dead (1968) — Watch free — Classic Films",
+  15 cards in the "More classics" rail, and no `.theater` element.
+  `/watch.html?id=nope` shows the not-found message with a home link.
+  Clicking "Watch free" on the home page navigates to
+  `http://localhost:3103/watch.html?id=classic-01` (a real page
+  navigation, not a modal) and the same MP4 source is present there.
+  The classic detail page's watch button links to
+  `/watch.html?id=classic-01`. **0 JavaScript page errors.**
+- The error fallback was observed working in the test browser: because
+  headless Chromium in this VM cannot reach archive.org, the video
+  source errored and the "could not be loaded … Watch it on archive.org
+  instead" message became visible — the fallback is wired and fires.
+- **Not verified:** actual video playback in a real browser (see §8);
+  the video could not load at all in the headless test browser, so
+  playback was not observed. The parent should play *Night of the
+  Living Dead* on the deployed site.
+- Note: the §6 rows "Watch free (hero) opens theatre" and "Theatre
+  close button" describe the 2 December build and are superseded by
+  this section — the theatre no longer exists.

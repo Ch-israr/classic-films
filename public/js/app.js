@@ -95,7 +95,7 @@
           (c.runtime ? " &middot; " + c.runtime + " min" : "") + " &middot; " + esc(c.category) + "</div>" +
           "<p>" + esc((c.overview || "").slice(0, 220)) + "</p>" +
           '<div class="hero-actions">' +
-          '<button class="btn" data-play-classic="' + esc(c.id) + '">&#9654; Watch free</button>' +
+          '<a class="btn" href="/watch.html?id=' + encodeURIComponent(c.id) + '">&#9654; Watch free</a>' +
           '<a class="btn btn-ghost" href="/detail.html?type=classic&id=' + encodeURIComponent(c.id) + '">Details</a>' +
           "</div></div></div>";
       }).join("");
@@ -300,7 +300,7 @@
       (item.overview ? '<p class="overview">' + esc(item.overview) + "</p>" : "") +
       '<div class="detail-actions">';
     if (isClassic) {
-      html += '<button class="btn" data-play-classic="' + esc(item.id) + '">&#9654; Watch the full film — free</button>' +
+      html += '<a class="btn" href="/watch.html?id=' + encodeURIComponent(item.id) + '">&#9654; Watch the full film — free</a>' +
         '<a class="btn btn-ghost" href="' + esc(item.archive_url) + '" target="_blank" rel="noopener">View on Internet Archive</a>';
     } else {
       html += '<a class="btn" href="https://www.themoviedb.org/' + (type === "tv" ? "tv" : "movie") + '/' + item.tmdb_id + '" target="_blank" rel="noopener">View on TMDB</a>';
@@ -309,7 +309,7 @@
     if (isClassic) {
       html += '<div class="watch-box"><h2>Watch it here — free, in full</h2>' +
         "<p>This film is in the public domain in the United States, so it plays in full from the Internet Archive. " +
-        "No account, no payment. The player is a direct MP4 stream from the Internet Archive, not an embed.</p>" +
+        "No account, no payment. It plays on its own watch page, as a direct MP4 stream from the Internet Archive, not an embed.</p>" +
         '<p class="small muted">' + esc(item.public_domain_note) + "</p></div>";
     } else {
       html += '<div class="watch-box"><h2>Where to watch</h2><p>This title is under copyright, so it does not play on this site. ' +
@@ -376,55 +376,69 @@
     });
   }
 
-  /* ---------- Theater overlay ---------- */
-  function initTheater(data) {
-    var theater = document.getElementById("theater");
-    if (!theater) return;
-    var frame = document.getElementById("theater-frame");
-    var titleEl = document.getElementById("theater-title");
-    var noteEl = document.getElementById("theater-note");
-    function openClassic(id) {
-      var c = data.classics.find(function (x) { return x.id === id; });
-      if (!c) return;
-      titleEl.textContent = c.title + " (" + c.year + ")";
-      noteEl.innerHTML = "Playing in full — a direct MP4 stream from the Internet Archive — <a href='" + esc(c.archive_url) + "' target='_blank' rel='noopener'>open on archive.org</a>.";
-      var posterUrl = c.backdrop_path ? IMG_ORIG + c.backdrop_path : poster(c.poster_path);
-      frame.innerHTML = '<video id="theater-video" controls preload="metadata" playsinline poster="' + esc(posterUrl) + '">' +
-        '<source src="' + esc(c.mp4_url) + '" type="video/mp4">' +
-        "Your browser cannot play this video. <a href='" + esc(c.archive_url) + "' target='_blank' rel='noopener'>Watch it on archive.org instead</a>." +
-        "</video>" +
-        '<p class="theater-error" id="theater-error" hidden>This video could not be loaded from the Internet Archive. <a href="' + esc(c.archive_url) + '" target="_blank" rel="noopener">Watch it on archive.org instead</a>.</p>';
-      var video = document.getElementById("theater-video");
-      if (video) {
-        video.addEventListener("error", function () {
-          var err = document.getElementById("theater-error");
-          if (err) err.hidden = false;
-        });
-        var src = video.querySelector("source");
-        if (src) src.addEventListener("error", function () {
-          var err = document.getElementById("theater-error");
-          if (err) err.hidden = false;
-        });
-      }
-      theater.classList.add("open");
-      document.body.style.overflow = "hidden";
+  /* ---------- Watch page (full page, not a modal) ---------- */
+  function initWatch(data) {
+    var params = new URLSearchParams(location.search);
+    var id = params.get("id") || "";
+    var root = document.getElementById("watch-root");
+    if (!root) return;
+    var c = data.classics.find(function (x) { return x.id === id; }) || null;
+    if (!c) {
+      document.title = "Film not found — Classic Films";
+      root.innerHTML = '<p class="empty">That film was not found. It may have been removed, or the link may be wrong. <a href="/">Back to the home page</a>.</p>';
+      return;
     }
-    function close() {
-      var video = document.getElementById("theater-video");
-      if (video) { video.pause(); video.removeAttribute("src"); video.load(); }
-      theater.classList.remove("open");
-      frame.innerHTML = "";
-      document.body.style.overflow = "";
+    document.title = c.title + " (" + c.year + ") — Watch free — Classic Films";
+    var posterUrl = c.backdrop_path ? IMG_ORIG + c.backdrop_path : poster(c.poster_path);
+    var facts = [ratingBadge(c.rating), c.year,
+      c.runtime ? c.runtime + " min" : "",
+      (c.genres || []).join(", ")].filter(Boolean).join(" &middot; ");
+    var html = '<div class="watch-page">' +
+      '<div class="watch-player">' +
+      '<video id="watch-video" controls autoplay playsinline preload="metadata" poster="' + esc(posterUrl) + '">' +
+      '<source src="' + esc(c.mp4_url) + '" type="video/mp4">' +
+      "Your browser cannot play this video. <a href='" + esc(c.archive_url) + "' target='_blank' rel='noopener'>Watch it on archive.org instead</a>." +
+      "</video></div>" +
+      '<p class="watch-error" id="watch-error" hidden>This video could not be loaded from the Internet Archive. <a href="' + esc(c.archive_url) + '" target="_blank" rel="noopener">Watch it on archive.org instead</a>.</p>' +
+      "<h1>" + esc(c.title) + "</h1>" +
+      '<div class="facts">' + facts + "</div>" +
+      (c.overview ? '<p class="overview">' + esc(c.overview) + "</p>" : "") +
+      '<div class="detail-actions">' +
+      '<a class="btn btn-ghost" href="/detail.html?type=classic&id=' + encodeURIComponent(c.id) + '">&larr; Back to film details</a>' +
+      '<a class="btn btn-ghost" href="/">Back to home</a>' +
+      '<a class="btn btn-ghost" href="' + esc(c.archive_url) + '" target="_blank" rel="noopener">Open on Internet Archive</a>' +
+      "</div>" +
+      '<div class="watch-box"><h2>Free, in full</h2>' +
+      "<p>This film is in the public domain in the United States, so it plays in full from the Internet Archive. " +
+      "No account, no payment. The player is a direct MP4 stream from the Internet Archive, not an embed.</p>" +
+      '<p class="small muted">' + esc(c.public_domain_note) + "</p></div>" +
+      '<table class="meta-table"><tbody>' +
+      (c.director ? "<tr><th>Director</th><td>" + esc(c.director) + "</td></tr>" : "") +
+      (c.cast && c.cast.length ? "<tr><th>Cast</th><td>" + esc(c.cast.join(", ")) + "</td></tr>" : "") +
+      (c.category ? "<tr><th>Collection</th><td>" + esc(c.category) + "</td></tr>" : "") +
+      "<tr><th>Source</th><td>Internet Archive — <a href='" + esc(c.archive_url) + "' target='_blank' rel='noopener'>" + esc(c.archive_id) + "</a></td></tr>" +
+      "<tr><th>TMDB</th><td><a href='https://www.themoviedb.org/movie/" + c.tmdb_id + "' target='_blank' rel='noopener'>View on TMDB</a></td></tr>" +
+      "</tbody></table></div>";
+    root.innerHTML = html;
+    var video = document.getElementById("watch-video");
+    if (video) {
+      video.addEventListener("error", function () {
+        var err = document.getElementById("watch-error");
+        if (err) err.hidden = false;
+      });
+      var src = video.querySelector("source");
+      if (src) src.addEventListener("error", function () {
+        var err = document.getElementById("watch-error");
+        if (err) err.hidden = false;
+      });
     }
-    document.addEventListener("click", function (e) {
-      var btn = e.target.closest("[data-play-classic]");
-      if (btn) { e.preventDefault(); openClassic(btn.getAttribute("data-play-classic")); }
-    });
-    theater.addEventListener("click", function (e) { if (e.target === theater) close(); });
-    var closeBtn = document.getElementById("theater-close");
-    if (closeBtn) closeBtn.addEventListener("click", close);
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    var more = data.classics.filter(function (x) { return x.id !== c.id; });
+    var moreEl = document.getElementById("watch-more");
+    if (moreEl && more.length) {
+      moreEl.innerHTML = "<h2>More classics</h2><div class='grid'>" + more.map(classicCardHTML).join("") + "</div>";
+    }
   }
+
 
   /* ---------- Header search + nav ---------- */
   function initChrome() {
@@ -447,15 +461,15 @@
     initChrome();
     var page = document.body.getAttribute("data-page") || "home";
     loadAll().then(function (data) {
-      initTheater(data);
       if (page === "home") { initHome(data); initArchiveSearch(data); }
       if (page === "movies") initListing(data, "movie");
       if (page === "series") initListing(data, "tv");
       if (page === "search") { initSearch(data); initArchiveSearch(data); }
       if (page === "detail") initDetail(data);
+      if (page === "watch") initWatch(data);
     }).catch(function (err) {
       console.error(err);
-      ["latest-movies", "recent-movies", "recent-series", "classics-grid", "listing-grid", "search-results", "detail-root"].forEach(function (id) {
+      ["latest-movies", "recent-movies", "recent-series", "classics-grid", "listing-grid", "search-results", "detail-root", "watch-root"].forEach(function (id) {
         var el = document.getElementById(id);
         if (el) el.innerHTML = '<p class="empty">The catalogue data could not be loaded. Please refresh the page.</p>';
       });

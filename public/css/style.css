@@ -274,24 +274,13 @@ section { margin-top: 36px; }
 .meta-table th, .meta-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
 .meta-table th { width: 150px; color: var(--muted); font-weight: 600; }
 
-/* ---- Theater overlay ---- */
-.theater {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(0, 0, 0, 0.92);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-.theater.open { display: flex; }
-.theater-inner { width: min(960px, 100%); }
-.theater-inner h2 { margin: 0 0 4px; }
-.theater-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; overflow: hidden; margin-top: 12px; }
-.theater-frame iframe, .theater-frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
-.theater-error { margin-top: 10px; color: #f2b8b5; }
-.theater-close { margin-top: 12px; }
+/* ---- Watch page ---- */
+.watch-page h1 { margin: 20px 0 8px; font-size: 2rem; line-height: 1.15; }
+.watch-page .facts { color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.watch-page .overview { max-width: 720px; }
+.watch-player { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; overflow: hidden; margin-top: 12px; }
+.watch-player video { width: 100%; height: 100%; display: block; background: #000; }
+.watch-error { margin-top: 10px; color: #f2b8b5; }
 
 /* ---- Filters / search ---- */
 .filters {

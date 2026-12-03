@@ -32,7 +32,7 @@ const required = [
   "tools/fetch-data.js",
   "api/tmdb/[...path].js", "api/archive/[...path].js",
   "public/index.html", "public/movies.html", "public/series.html",
-  "public/search.html", "public/detail.html", "public/dmca.html",
+  "public/search.html", "public/detail.html", "public/watch.html", "public/dmca.html",
   "public/privacy.html", "public/terms.html", "public/about.html",
   "public/css/style.css", "public/js/app.js",
   "public/data/classics.json", "public/data/trending.json",
@@ -68,8 +68,17 @@ try {
   check("every classic has a direct archive.org/download mp4_url + file + size", noMp4.length === 0,
     noMp4.map((c) => c.title).join(", "));
   const appJs = read("public/js/app.js");
-  check("theatre uses a native <video> with mp4_url, not an embed iframe",
-    appJs.includes("<video") && appJs.includes("c.mp4_url") && !appJs.includes("archive.org/embed") && !appJs.includes("<iframe"));
+  check("watch page uses a native <video> with mp4_url, not an embed iframe",
+    appJs.includes("initWatch") && appJs.includes("<video") && appJs.includes("c.mp4_url") && !appJs.includes("archive.org/embed") && !appJs.includes("<iframe"));
+  check("no theatre modal remains (no data-play-classic / initTheater / theatre markup)",
+    !appJs.includes("data-play-classic") && !appJs.includes("initTheater") && !appJs.includes("theater") &&
+    !read("public/index.html").includes('id="theater"') && !read("public/detail.html").includes('id="theater"'));
+  check("watch page links from hero + detail point to /watch.html?id=",
+    (appJs.match(/\/watch\.html\?id=/g) || []).length >= 2);
+  const watchHtml = read("public/watch.html");
+  check("watch.html exists as a full page (data-page=watch, watch-root, watch-more, same header/footer)",
+    watchHtml.includes('data-page="watch"') && watchHtml.includes('id="watch-root"') && watchHtml.includes('id="watch-more"') &&
+    watchHtml.includes('class="site-header"') && watchHtml.includes('class="site-footer"'));
 } catch (e) { check("classics.json parses", false, e.message); }
 try {
   trending = JSON.parse(read("public/data/trending.json"));
@@ -86,7 +95,7 @@ try {
 
 /* --- internal links resolve --- */
 const pages = ["index.html", "movies.html", "series.html", "search.html", "detail.html",
-  "dmca.html", "privacy.html", "terms.html", "about.html"];
+  "watch.html", "dmca.html", "privacy.html", "terms.html", "about.html"];
 const pageSet = new Set(pages);
 let broken = [];
 pages.forEach((p) => {

@@ -9,11 +9,12 @@ content and the model are this site's own, legal ones:
   (*Night of the Living Dead*, *Nosferatu*, *Metropolis*, *Charade*,
   *His Girl Friday*, *The General*, and 10 more). Every Archive identifier
   was verified live against `archive.org/metadata` on 2 December 2026.
-  The theatre player is a native HTML5 `<video>` element streaming the
-  film's MP4 directly from `archive.org/download/…` (one verified MP4 per
-  film, recorded in `public/data/classics.json` as `mp4_url` — see
-  "Direct MP4 player" below); if the video fails to load, the player shows
-  a link to the film's Archive page instead.
+  Each classic plays on its own full watch page (`/watch.html?id=…`)
+  with a large native HTML5 `<video>` element streaming the film's MP4
+  directly from `archive.org/download/…` (one verified MP4 per film,
+  recorded in `public/data/classics.json` as `mp4_url` — see "Watch page"
+  below); if the video fails to load, the page shows a link to the film's
+  Archive page instead. There is no pop-up/modal player.
 - **New movies and series are a TMDB catalogue only.** They never play on
   this site. Each title page shows its rating, overview and runtime, and
   where it streams in the US and UAE where TMDB reports it. Unreleased or
@@ -52,10 +53,11 @@ classic-films/
 │   ├── movies.html         # movies listing with genre / year / rating / sort filters
 │   ├── series.html         # series listing with the same filters
 │   ├── search.html         # catalogue search + live Internet Archive search
-│   ├── detail.html         # title detail: player for classics, where-to-watch for TMDB
+│   ├── detail.html         # title detail: watch-page link for classics, where-to-watch for TMDB
+│   ├── watch.html          # full watch page: large <video> player + film info + more classics
 │   ├── dmca.html  privacy.html  terms.html  about.html
 │   ├── css/style.css
-│   ├── js/app.js           # rendering, filters, search, carousel, theatre player
+│   ├── js/app.js           # rendering, filters, search, carousel, watch page
 │   └── data/               # baked catalogue, fetched 2026-12-02
 │       ├── classics.json   # 16 public-domain films + verified Archive identifiers
 │       ├── trending.json   # 12 trending movies + 12 trending series (TMDB)
@@ -97,11 +99,19 @@ check fails, then rewrites `public/data/*.json` and updates the fetch date.
 After refreshing, also update the "fetched 2 December 2026" wording in the
 page footers and detail-page copy if the date has changed.
 
-## Direct MP4 player
+## Watch page
 
-The theatre overlay (`public/js/app.js`, `initTheater`) plays classics with
-a native `<video controls preload="metadata">` element, not an Archive
-embed iframe. Each classic in `public/data/classics.json` carries:
+Each classic plays on its own full page, `public/watch.html?id=<classic-id>`
+(`public/js/app.js`, `initWatch`) — not a pop-up modal. The page has a
+large native `<video controls autoplay playsinline preload="metadata">`
+element, not an Archive embed iframe, and below it the film's title, year,
+rating, runtime, director, cast and overview, links back to the film's
+detail page and the home page, a link to the film on the Internet Archive,
+and a "More classics" rail with the other 15 films. A missing or unknown
+`?id=` shows a "film not found" message with a home link. The hero
+"Watch free" button and the detail page's "Watch the full film — free"
+button both link to `/watch.html?id=…`. Each classic in
+`public/data/classics.json` carries:
 
 - `mp4_url` — e.g. `https://archive.org/download/night-of-the-living-dead_1968/Night%20of%20the%20Living%20Dead%20-%20%281968%29.mp4`
 - `mp4_file` — the file name inside the Archive item
@@ -112,9 +122,8 @@ main full-film MP4, unless it is over 1 GB and a 512Kb derivative exists,
 in which case the 512Kb file is used. Charade (3,554 MB), Plan 9
 (1,335 MB) and The Stranger (1,520 MB) have no smaller full-film MP4, so
 their large main files are used. Every chosen URL was verified with a
-Range request returning HTTP 206 `video/mp4`. Closing the theatre pauses
-the video and clears its source, so playback stops. If the video errors,
-the player shows a fallback link to the film's Archive page.
+Range request returning HTTP 206 `video/mp4`. If the video errors, the
+watch page shows a fallback link to the film's Archive page.
 `tools/fetch-data.js` re-verifies the same MP4 file on every refresh, so
 a future data refresh cannot silently drop the player URLs.
 
