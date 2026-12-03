@@ -108,6 +108,30 @@ try {
     badTop.map((t) => t.title).join(", "));
 } catch (e) { check("top.json parses", false, e.message); }
 
+/* --- search covers the full catalogue (trending + top + classics) --- */
+try {
+  const appJs = read("public/js/app.js");
+  check("initSearch merges topMovies/topShows into the search set, de-duplicated by tmdb_id",
+    appJs.includes("data.movies.concat(data.topMovies") && appJs.includes("data.shows.concat(data.topShows") &&
+    appJs.includes("mergeUnique"));
+  const seen = new Set();
+  let unique = 0;
+  [...trending.movies, ...trending.shows, ...top.top_movies, ...top.top_shows].forEach((t) => {
+    if (!seen.has(t.tmdb_id)) { seen.add(t.tmdb_id); unique++; }
+  });
+  check("search covers 60 titles: 16 classics + 44 unique trending/top titles",
+    classics.classics.length === 16 && unique === 44, "unique trending/top: " + unique);
+  const topOnly = [...top.top_movies, ...top.top_shows].filter((t) =>
+    ![...trending.movies, ...trending.shows].some((x) => x.tmdb_id === t.tmdb_id));
+  check("top-only titles exist and are now searchable (e.g. The Godfather, Breaking Bad)",
+    topOnly.length > 0 && topOnly.some((t) => t.title === "The Godfather") &&
+    topOnly.some((t) => t.title === "Breaking Bad"), "top-only: " + topOnly.length);
+  const allTitles = [...classics.classics.map((c) => c.title),
+    ...trending.movies, ...trending.shows, ...top.top_movies, ...top.top_shows].map((t) => typeof t === "string" ? t : t.title);
+  check("Inception is not in the catalogue and stays unfindable",
+    !allTitles.some((t) => (t || "").toLowerCase() === "inception"));
+} catch (e) { check("search coverage checks", false, e.message); }
+
 /* --- Streaming Availability attribution + rendering --- */
 try {
   const appJs = read("public/js/app.js");

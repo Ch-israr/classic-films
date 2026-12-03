@@ -228,8 +228,21 @@
         if (needle === "shorts" || needle === "short") return c.runtime && c.runtime <= 20;
         return (c.title + " " + c.director + " " + c.category).toLowerCase().includes(needle);
       });
-      var movies = data.movies.filter(function (m) { return (m.title || "").toLowerCase().includes(needle); });
-      var shows = data.shows.filter(function (s) { return (s.title || "").toLowerCase().includes(needle); });
+      // Search the full catalogue: trending + top, de-duplicated by tmdb_id
+      // (same pattern as initListing). Top-only titles such as The Godfather
+      // and Breaking Bad were previously invisible to search.
+      function mergeUnique(list) {
+        var seen = {}, out = [];
+        list.forEach(function (it) {
+          var key = it.tmdb_id != null ? it.tmdb_id : it.title;
+          if (!seen[key]) { seen[key] = true; out.push(it); }
+        });
+        return out;
+      }
+      var allMovies = mergeUnique(data.movies.concat(data.topMovies || []));
+      var allShows = mergeUnique(data.shows.concat(data.topShows || []));
+      var movies = allMovies.filter(function (m) { return (m.title || "").toLowerCase().includes(needle); });
+      var shows = allShows.filter(function (s) { return (s.title || "").toLowerCase().includes(needle); });
       var html = "";
       if (classics.length) html += "<h2>Free classics — watch in full</h2><div class='grid'>" + classics.map(classicCardHTML).join("") + "</div>";
       if (movies.length) html += "<h2>Movies</h2><div class='grid'>" + movies.map(function (m) { return cardHTML(m, "movie"); }).join("") + "</div>";

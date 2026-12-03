@@ -25,6 +25,10 @@ content and the model are this site's own, legal ones:
   honestly instead of inventing a provider.
 - **No downloads of copyrighted films, no torrents, no piracy links, no
   unlicensed embeds.** Ever.
+- **Search covers the whole catalogue** — all 60 titles (16 classics +
+  44 unique trending/top movies and series), de-duplicated by TMDB id.
+  The Top Movies / Top Shows lists are included, so titles such as The
+  Godfather and Breaking Bad are findable, not just the trending ones.
 
 ## Quick start (local)
 

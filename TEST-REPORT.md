@@ -1,14 +1,13 @@
 # Test Report — Classic Films
 
-Date: **2 December 2026**, updated **3 December 2026** (direct MP4 player, full watch page, then Streaming Availability where-to-watch).
+Date: **2 December 2026**, updated **3 December 2026** (direct MP4 player, full watch page, Streaming Availability where-to-watch, then search covering Top Movies/Shows).
 All results below are from tests actually run on those dates. Nothing in
 this file claims a test that was not run.
 
 ## Summary
 
-- Static checks (`npm test`): **54 passed, 0 failed** (final run, 3 Dec 2026;
-  was 46 before the Streaming Availability change — 8 new checks added
-  for it, see §12).
+- Static checks (`npm test`): **58 passed, 0 failed** (final run, 3 Dec 2026;
+  was 54 before the search fix — 4 new checks added for it, see §13).
 - Local server (`npm start`, Express): all pages, all CSS/JS/data files,
   and `/health` returned **HTTP 200** (9 pages on 2 Dec; 10 pages
   including `/watch.html` on 3 Dec).
@@ -39,9 +38,8 @@ this file claims a test that was not run.
 
 ## 1. Static checks — `npm test` (node test/smoke.js)
 
-Run: `npm install` then `npm test`. Final run: **54 passed, 0 failed**
-(3 December 2026; 46 before the Streaming Availability change, plus 8
-new checks — see §12).
+Run: `npm install` then `npm test`. Final run: **58 passed, 0 failed**
+(3 December 2026; 54 before the search fix, plus 4 new checks — see §13).
 
 | Check | Result |
 |---|---|
@@ -409,5 +407,50 @@ Tests run for this change (3 December 2026):
   resource loads the VM cannot reach — poster images via
   `image.tmdb.org` and a favicon 404, both pre-existing and unrelated
   to this change).
+- **Not verified:** a live Vercel deploy of this change has not been
+  run (the parent pushes, Vercel auto-deploys).
+
+## 13. Search covers Top Movies / Top Shows — 3 December 2026
+
+Root cause: `initSearch` in `public/js/app.js` only filtered
+`data.classics`, `data.movies` (trending) and `data.shows` (trending).
+It never searched `data.topMovies` / `data.topShows`, so 20 titles
+visible on the home page — The Godfather, The Shawshank Redemption,
+12 Angry Men, Breaking Bad and 16 others — returned "Nothing in the
+catalogue matches". The search feature itself worked; it was searching
+only 40 of the 60 catalogue titles. (Live browser test on 3 December
+2026 confirmed: Nosferatu and Dune returned results, Inception returned
+no match because it is not in the catalogue at all.)
+
+What changed:
+
+- `public/js/app.js` — `initSearch` now merges trending + top before
+  filtering, de-duplicated by `tmdb_id` (keep first occurrence, same
+  pattern as `initListing`): `data.movies.concat(data.topMovies)` and
+  `data.shows.concat(data.topShows)`. Search now covers all 60 titles
+  (16 classics + 44 unique trending/top). No title was added to the
+  catalogue — Inception is still not on the site and still returns no
+  match. The sections (Free classics / Movies / TV series), the
+  silent/shorts special cases, and the "nothing matches" message with
+  the live Archive search fallback are unchanged.
+- `test/smoke.js` — 4 new checks: `initSearch` merges topMovies/topShows
+  with de-duplication; the catalogue is 16 classics + 44 unique
+  trending/top titles; top-only titles include The Godfather and
+  Breaking Bad; Inception is not in the catalogue.
+- `README.md` — search bullet: the whole 60-title catalogue is searched.
+- `TEST-REPORT.md` — this section; summary and §1 counts updated to 58.
+
+Tests run for this change (3 December 2026):
+
+- `npm test`: **58 passed, 0 failed** (4 new search checks).
+- `node --check`: `public/js/app.js`, `test/smoke.js` — both pass.
+- Local server (port 3105): `/` **200**, `/search.html?q=Godfather` **200**.
+- Headless Chromium (Playwright, 1440×900): `search.html?q=Godfather`
+  returns 1 card (Movies — The Godfather, ★ 8.7, 1972);
+  `?q=Breaking%20Bad` returns 1 card (TV series — Breaking Bad,
+  ★ 9.0, 2008); `?q=Nosferatu` still returns 1 card (Free classics —
+  Nosferatu, ★ 7.6, 1922, 94 min, FREE TO WATCH); `?q=Inception`
+  returns 0 cards with the "Nothing in the catalogue matches" message.
+  **0 JavaScript page errors.**
 - **Not verified:** a live Vercel deploy of this change has not been
   run (the parent pushes, Vercel auto-deploys).
