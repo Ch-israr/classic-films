@@ -1,13 +1,13 @@
 # Test Report — Classic Films
 
-Date: **2 December 2026**, updated **3 December 2026** (direct MP4 player, full watch page, Streaming Availability where-to-watch, search covering Top Movies/Shows, then live TMDB search + live detail pages).
+Date: **2 December 2026**, updated **3 December 2026** (direct MP4 player, full watch page, Streaming Availability where-to-watch, search covering Top Movies/Shows, live TMDB search + live detail pages, then classics expanded to 100).
 All results below are from tests actually run on those dates. Nothing in
 this file claims a test that was not run.
 
 ## Summary
 
-- Static checks (`npm test`): **65 passed, 0 failed** (final run, 3 Dec 2026;
-  was 58 before the live TMDB work — 7 new checks added for it, see §14).
+- Static checks (`npm test`): **66 passed, 0 failed** (final run, 3 Dec 2026;
+  was 65 before the classics expansion — 1 new check added for it, see §15).
 - Local server (`npm start`, Express): all pages, all CSS/JS/data files,
   and `/health` returned **HTTP 200** (9 pages on 2 Dec; 10 pages
   including `/watch.html` on 3 Dec).
@@ -33,6 +33,11 @@ this file claims a test that was not run.
   unreleased titles have none in either source, 0 errors. The detail
   page now shows service, type, quality and price in local currency
   with deep links. See §12.
+- **Classics expanded to 100 (3 Dec 2026):** 84 new public-domain films
+  harvested from the Archive's `feature_films` collection sorted by
+  downloads (1920s–1970s), each with a Range-verified playable MP4;
+  96 TMDB-enriched, 4 with no confident TMDB match (Archive thumbnail
+  poster, Unrated). Search now covers 144 titles. See §15.
 - **Live TMDB search + live detail pages, "View on TMDB" button removed
   (3 Dec 2026):** search asks TMDB live only when the baked catalogue
   has no movie/show match; a detail page for a TMDB id not in the baked
@@ -44,8 +49,8 @@ this file claims a test that was not run.
 
 ## 1. Static checks — `npm test` (node test/smoke.js)
 
-Run: `npm install` then `npm test`. Final run: **65 passed, 0 failed**
-(3 December 2026; 58 before the live TMDB work, plus 7 new checks — see §14).
+Run: `npm install` then `npm test`. Final run: **66 passed, 0 failed**
+(3 December 2026; 65 before the classics expansion, plus 1 new check — see §15).
 
 | Check | Result |
 |---|---|
@@ -53,7 +58,7 @@ Run: `npm install` then `npm test`. Final run: **65 passed, 0 failed**
 | `package.json` parses; `start` = `node server.js`, `test` present | PASS |
 | `vercel.json` parses | PASS |
 | `render.yaml` parses; has `buildCommand: npm install`, `startCommand: npm start`, `healthCheckPath: /health` | PASS |
-| `classics.json`: 16 films, each with `archive_id` + poster + embed + `tmdb_id` | PASS |
+| `classics.json`: 100 films, each with `archive_id` + embed + (TMDB poster or Archive thumbnail fallback) | PASS |
 | Every classic embed URL is `https://archive.org/embed/…` | PASS |
 | `trending.json`: 12 movies + 12 shows; no download/piracy fields | PASS |
 | `top.json`: 10 top movies + 10 top shows | PASS |
@@ -544,3 +549,113 @@ Tests run for this change (3 December 2026):
   deployed site also needs `TMDB_READ_ACCESS_TOKEN` set in Vercel
   (Project Settings → Environment Variables, Production) — without it the
   live site stays baked-only, as verified above.
+
+## 15. Classics expanded to 100 — 3 December 2026
+
+- `public/data/classics.json` — original 16 unchanged and in place
+  (classic-01 to classic-16); 84 new films added as classic-17 to
+  classic-100, harvested in four batches (1920s–30s, 1940s, 1950s,
+  1960s–70s) from the Internet Archive `advancedsearch` API
+  (`collection:feature_films AND mediatype:movies`, sorted by downloads
+  descending). Decade spread: 1920s 5, 1930s 16, 1940s 21, 1950s 21,
+  1960s 18, 1970s 3. Categories: Sci-Fi 16, Horror 13, Comedy 9,
+  Film Noir 9, Western 9, Drama 8, Adventure 5, Thriller 4, Action 3,
+  Crime 2, Documentary 2, History 1, Animation 1, Family 1, Fantasy 1.
+- **Checked vs kept:** batch A checked 60 candidates, kept 21;
+  batch B checked 34, kept 21 (13 skipped: 4 duplicates of the
+  original 16, 1 duplicate of a kept film, 4 likely still-copyrighted
+  studio titles, 2 non-fiction/training films, 2 under 20 min);
+  batch C metadata-fetched all 150 rows, kept 21 (129 skipped:
+  ~18 duplicates, ~20 clearly still-copyrighted studio films, ~6
+  shorts/TV, the rest surplus eligible titles); batch D
+  metadata-fetched + Range-verified 57 candidates, kept 21
+  (35 not kept, including Death Rides a Horse — only 4 split-part
+  MP4s, no full-film file). Every kept film's chosen MP4 was verified
+  with a Range request returning HTTP 206 `video/mp4` (batch A/B/C/D
+  each verified their own; the parent spot-checked 5 more after the
+  merge — all 206, including Sex Madness on its exact file name).
+  MP4 pick rule as before: main full-film MP4, unless over 1 GB and a
+  512Kb derivative exists, then the 512Kb file.
+- **Enrichment:** 96 of the 100 are TMDB-enriched (poster, backdrop,
+  rating, votes, overview, genres, director, top-5 cast, runtime).
+  4 have no confident TMDB match (title + year within 1 year):
+  Reefer Madness, The Amazing Adventure, Grave of the Vampire,
+  In the Year 2889 — they keep the Archive title/year, `poster_path:
+  null`, `rating: 0`, overview from the Archive description, and the
+  site now shows the Archive thumbnail
+  (`archive.org/services/img/<id>`) as their poster
+  (`classicPoster` in `public/js/app.js`, used by the classic card,
+  detail page and watch page) instead of the generic placeholder.
+- **Site changes for 100 films:** `public/js/app.js` — `classicPoster`
+  fallback above; the watch page "More classics" rail is capped at
+  12 (same category first) instead of rendering all 99 other films.
+  `tools/fetch-data.js` — the `ARCHIVE` list and `MP4_FILES` map now
+  cover all 100 films, so a future data refresh cannot drop the
+  collection back to 16. `test/smoke.js` — counts updated (100
+  classics; search covers 144 titles: 100 classics + 44 unique
+  trending/top) and a new check that the 4 no-TMDB films are rating 0
+  with an Archive thumbnail fallback. `public/data/meta.json` —
+  fetch date and the 100-film verification note.
+- **New titles (84):** Sex Madness, Reefer Madness, Abraham Lincoln,
+  Tarzan's Revenge, The Phantom of the Opera, Gulliver's Travels,
+  The Lost World, As You Like It, The Flying Deuces, The Little
+  Princess, Tarzan and the Green Goddess, Battleship Potemkin,
+  The Ghoul, The Iron Mask, Child Bride, The Amazing Adventure,
+  Mr. Robinson Crusoe, Secret Agent, Que Viva Mexico, Great Guy,
+  Haxan, Dressed to Kill, Meet John Doe, Impact, Sherlock Holmes
+  and the Secret Weapon, War of the Wildcats, Inner Sanctum,
+  Africa Screams, Captain Kidd, Blood on the Sun, Angel on My
+  Shoulder, The Strange Love of Martha Ivers, Angel and the Badman,
+  Private Snuffy Smith, Behind Green Lights, Dishonored Lady,
+  The Red House, He Walked by Night, The Ghost Train, Abilene Town,
+  Road to Happiness, Two Weeks to Live, House on Haunted Hill,
+  The Bat, The Screaming Skull, Attack of the Giant Leeches,
+  The Killer Shrews, Bride of the Gorilla, Teenagers from Outer
+  Space, Killers from Space, Phantom from Space, Unknown World,
+  The Incredible Petrified World, Indestructible Man, The Giant
+  Gila Monster, Rage at Dawn, The Bushwhackers, Flesh and the Spur,
+  My Outlaw Brother, The Hitch-Hiker, Kansas City Confidential,
+  The Big Combo, Cyrano de Bergerac, Voyage to the Planet of
+  Prehistoric Women, Bloody Pit of Horror, McLintock!, Grave of the
+  Vampire, War of the Planets, Horror Express, Five Minutes to Live,
+  The Over the Hill Gang, Sword of Lancelot, The City of the Dead,
+  In the Year 2889, Assignment: Outer Space, Hercules and the
+  Captive Women, Nightmare Castle, The Phantom Planet, The Silent
+  Star, The Magic Sword, Atom Age Vampire, Gamera vs. Viras,
+  The Terror, Creature from the Haunted Sea.
+
+Tests run for this change (3 December 2026):
+
+- `npm test`: **66 passed, 0 failed** (65 before, +1 new check).
+- `node --check`: `public/js/app.js`, `tools/fetch-data.js`,
+  `test/smoke.js` — all pass.
+- Local server (port 3110): home **200**, served `classics.json`
+  count 100, detail and watch pages for a new film **200**.
+- Headless Chromium (Playwright, 1440×900), **0 JavaScript page
+  errors**: home classics grid shows **100 cards**; detail page for
+  classic-38 (Dressed to Kill) renders with a watch link; its watch
+  page shows `<video id="watch-video">` with source
+  `https://archive.org/download/dressed_to_kill/dressed_to_kill.mp4`
+  and a "More classics" rail of **12** cards; Reefer Madness detail
+  shows the Archive thumbnail poster
+  (`archive.org/services/img/reefer_madness1938`); search for
+  "Haunted Hill" returns 1 card.
+- **Not verified:** actual video playback in a real browser was not
+  observed — headless Chromium in this VM cannot reach the public
+  internet (the same MP4 URLs return 206 via shell curl). No GitHub
+  push and no deploy were done — the parent pushes, Vercel
+  auto-deploys.
+- **Flags for the parent (not blockers, from the harvest batches):**
+  public-domain status was checked only as membership in the
+  Archive's `feature_films` collection plus excluding obvious
+  still-copyrighted studio titles — no per-title copyright-renewal
+  check was done, and the 1960s–70s batch is inherently riskier
+  (Horror Express, The Terror, McLintock! and the Italian peplum
+  titles deserve a quick PD sanity check before publishing).
+  Child Bride (1938) is an exploitation film about child marriage —
+  a well-known public-domain title, but flagged on taste grounds.
+  A few titles use their TMDB canonical title where it differs from
+  the Archive title (e.g. The Silent Star = First Spaceship on
+  Venus, Gamera vs. Viras = Destroy All Planets, War of the
+  Wildcats = In Old Oklahoma); Archive titles were kept as display
+  titles where the batch noted a difference.

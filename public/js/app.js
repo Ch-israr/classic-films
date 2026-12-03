@@ -53,6 +53,14 @@
     return posterPath ? IMG + posterPath : PLACEHOLDER;
   }
 
+  /* Classics without a TMDB poster (no confident TMDB match) use the
+     Internet Archive thumbnail for their item instead of the placeholder. */
+  function classicPoster(c) {
+    if (c.poster_path) return IMG + c.poster_path;
+    if (c.archive_id) return "https://archive.org/services/img/" + encodeURIComponent(c.archive_id);
+    return PLACEHOLDER;
+  }
+
   function detailHref(item, kind) {
     return "/detail.html?type=" + kind + "&id=" + encodeURIComponent(item.tmdb_id != null ? item.tmdb_id : item.id);
   }
@@ -74,7 +82,7 @@
   function classicCardHTML(c) {
     return '<article class="card">' +
       '<a href="/detail.html?type=classic&id=' + encodeURIComponent(c.id) + '">' +
-      '<img src="' + poster(c.poster_path) + '" alt="Poster for ' + esc(c.title) + '" loading="lazy">' +
+      '<img src="' + classicPoster(c) + '" alt="Poster for ' + esc(c.title) + '" loading="lazy">' +
       '<div class="card-body"><h3>' + esc(c.title) + '</h3>' +
       '<div class="card-meta">' + ratingBadge(c.rating) +
       "<span>" + c.year + "</span>" +
@@ -400,7 +408,7 @@
       item.runtime ? item.runtime + " min" : (item.seasons ? item.seasons + " season" + (item.seasons > 1 ? "s" : "") : ""),
       (item.genres || []).join(", ")].filter(Boolean).join(" &middot; ");
     var html = '<div class="detail"><div>' +
-      '<img class="poster" src="' + poster(item.poster_path) + '" alt="Poster for ' + esc(title) + '">' +
+      '<img class="poster" src="' + (isClassic ? classicPoster(item) : poster(item.poster_path)) + '" alt="Poster for ' + esc(title) + '">' +
       "</div><div><h1>" + esc(title) + "</h1>" +
       '<div class="facts">' + facts + "</div>" +
       (item.overview ? '<p class="overview">' + esc(item.overview) + "</p>" : "");
@@ -544,7 +552,7 @@
       return;
     }
     document.title = c.title + " (" + c.year + ") — Watch free — Classic Films";
-    var posterUrl = c.backdrop_path ? IMG_ORIG + c.backdrop_path : poster(c.poster_path);
+    var posterUrl = c.backdrop_path ? IMG_ORIG + c.backdrop_path : classicPoster(c);
     var facts = [ratingBadge(c.rating), c.year,
       c.runtime ? c.runtime + " min" : "",
       (c.genres || []).join(", ")].filter(Boolean).join(" &middot; ");
@@ -586,7 +594,11 @@
         if (err) err.hidden = false;
       });
     }
-    var more = data.classics.filter(function (x) { return x.id !== c.id; });
+    /* More classics: same category first, capped at 12 — with 100 films
+       rendering all 99 others would be a huge page. */
+    var sameCat = data.classics.filter(function (x) { return x.id !== c.id && x.category === c.category; });
+    var others = data.classics.filter(function (x) { return x.id !== c.id && x.category !== c.category; });
+    var more = sameCat.concat(others).slice(0, 12);
     var moreEl = document.getElementById("watch-more");
     if (moreEl && more.length) {
       moreEl.innerHTML = "<h2>More classics</h2><div class='grid'>" + more.map(classicCardHTML).join("") + "</div>";

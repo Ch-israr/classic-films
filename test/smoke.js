@@ -58,10 +58,13 @@ check("package.json has start + test scripts",
 let classics, trending, top;
 try {
   classics = JSON.parse(read("public/data/classics.json"));
-  check("classics.json parses, 16 films", classics.count === 16 && classics.classics.length === 16);
-  const bad = classics.classics.filter((c) => !c.archive_id || !c.poster_path || !c.embed_url || !c.tmdb_id);
-  check("every classic has archive_id + poster + embed + tmdb_id", bad.length === 0,
+  check("classics.json parses, 100 films", classics.count === 100 && classics.classics.length === 100);
+  const bad = classics.classics.filter((c) => !c.archive_id || !c.embed_url || (!c.poster_path && !c.archive_id) || (!c.tmdb_id && c.poster_path));
+  check("every classic has archive_id + embed + (TMDB poster or Archive thumbnail fallback)", bad.length === 0,
     bad.map((c) => c.title).join(", "));
+  const noTmdb = classics.classics.filter((c) => !c.tmdb_id);
+  check("classics without a TMDB match have rating 0 and an Archive thumbnail fallback",
+    noTmdb.every((c) => c.rating === 0 && !c.poster_path), noTmdb.map((c) => c.title).join(", "));
   const noMp4Note = classics.classics.filter((c) => !c.embed_url.startsWith("https://archive.org/embed/"));
   check("every classic embed is an archive.org embed", noMp4Note.length === 0);
   const noMp4 = classics.classics.filter((c) => !c.mp4_url || !c.mp4_url.startsWith("https://archive.org/download/") || !c.mp4_file || !c.mp4_size_bytes);
@@ -119,8 +122,8 @@ try {
   [...trending.movies, ...trending.shows, ...top.top_movies, ...top.top_shows].forEach((t) => {
     if (!seen.has(t.tmdb_id)) { seen.add(t.tmdb_id); unique++; }
   });
-  check("search covers 60 titles: 16 classics + 44 unique trending/top titles",
-    classics.classics.length === 16 && unique === 44, "unique trending/top: " + unique);
+  check("search covers 144 titles: 100 classics + 44 unique trending/top titles",
+    classics.classics.length === 100 && unique === 44, "unique trending/top: " + unique);
   const topOnly = [...top.top_movies, ...top.top_shows].filter((t) =>
     ![...trending.movies, ...trending.shows].some((x) => x.tmdb_id === t.tmdb_id));
   check("top-only titles exist and are now searchable (e.g. The Godfather, Breaking Bad)",

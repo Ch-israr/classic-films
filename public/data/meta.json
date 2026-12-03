@@ -5,7 +5,7 @@
   "TMDB data baked in on 2026-12-02 from api.themoviedb.org/3. TMDB allows caching up to 6 months; refresh with tools/fetch-data.js.",
   "Where-to-watch data refreshed 2026-12-03 from the Streaming Availability API (Movie of the Night, via RapidAPI, Get Show per title for US and AE). 40 of 44 titles have Streaming Availability providers; the 4 without are unreleased titles with no providers in either source. The TMDB providers field is kept as a fallback. See API.md.",
   "Trending titles with no watch providers and a 0.0 rating are unreleased/theatrical at fetch time; the site says so instead of inventing a provider.",
-  "All 16 classics were verified live against archive.org/metadata on 2026-12-02: mediatype=movies and a playable MP4 file exist for each identifier.",
+  "All 100 classics were verified live against archive.org/metadata: mediatype=movies and a playable MP4 file exist for each identifier (original 16 on 2026-12-02, 84 more harvested 2026-12-03 from collection:feature_films sorted by downloads).",
   "Posters are served from image.tmdb.org (TMDB image CDN) using the poster_path values in the data files.",
   "Streaming Availability data is shown with attribution, as required when the data is shown publicly."
  ]

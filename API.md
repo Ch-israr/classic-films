@@ -47,9 +47,9 @@ rated 3.4, "Not Official", unstable). TMDB was the clear fit.
 ### How it is integrated
 
 - **Baked data (primary):** `tools/fetch-data.js` fetches trending movies/TV,
-  top-rated movies/TV, and details/credits for the 16 classics, and writes
+  top-rated movies/TV, and details/credits for the 100 classics, and writes
   `public/data/classics.json`, `public/data/trending.json`, `public/data/top.json`
-  (fetched 2 December 2026). The front end (`public/js/app.js`) reads these
+  (fetched 3 December 2026). The front end (`public/js/app.js`) reads these
   files; the site works fully without any live API call.
 - **Live proxy (optional):** `GET /api/tmdb/<path>` is proxied server-side
   by `server.js` (Render/local, via `lib/proxy.js`) and by
@@ -421,19 +421,28 @@ does both, and its items carry their own rights metadata.
 
 ### How it is integrated
 
-- **The 16 classics** are baked into `public/data/classics.json` with
-  their verified `archive_id`, `archive_url`, and `embed_url`. The theatre
-  player (`public/js/app.js`, `initTheater`) opens an iframe to the
-  Archive embed URL. No video file is ever copied to this repo or server.
+- **The 100 classics** are baked into `public/data/classics.json` with
+  their verified `archive_id`, `archive_url`, and `embed_url`. The watch
+  page (`public/watch.html`, `public/js/app.js`, `initWatch`) plays each
+  film as a direct MP4 stream from `archive.org/download/…` (see "Direct
+  MP4 player" in the README). No video file is ever copied to this repo
+  or server. The 4 classics with no confident TMDB match (Reefer Madness,
+  The Amazing Adventure, Grave of the Vampire, In the Year 2889) have
+  `poster_path: null` and `rating: 0`; the site shows the Archive
+  thumbnail (`archive.org/services/img/<id>`) as their poster and
+  "Unrated" instead of inventing a poster or rating.
 - **Live search** (home + search pages) calls `GET /api/archive/search`,
   proxied server-side by `server.js` / `api/archive/[...path].js` to
   `advancedsearch.php?q=collection:feature_films AND mediatype:movies …`.
   If the live search fails, the page falls back to searching the baked
   classics only and says so.
-- **Verification:** on 2 December 2026 every identifier was checked live
-  against `/metadata/{id}` — each returned `mediatype: "movies"` and at
-  least one playable MP4 file. `tools/fetch-data.js` re-runs this check
-  on every refresh and aborts if any identifier fails.
+- **Verification:** on 2 December 2026 the original 16 identifiers were
+  checked live against `/metadata/{id}` — each returned `mediatype:
+  "movies"` and at least one playable MP4 file. On 3 December 2026 the
+  collection was expanded to 100 the same way: 84 more films harvested
+  from `collection:feature_films` sorted by downloads, each Range-verified
+  (HTTP 206, video/mp4) on its chosen MP4. `tools/fetch-data.js` re-runs
+  this check on every refresh and aborts if any identifier fails.
 
 ### Endpoints used
 

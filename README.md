@@ -5,10 +5,13 @@ recently updated movies and series, genre browsing, detail pages, DMCA page).
 Only the **layout** is modelled on a familiar streaming-site pattern — the
 content and the model are this site's own, legal ones:
 
-- **16 public-domain classics play in full, free**, from the Internet Archive
+- **100 public-domain classics play in full, free**, from the Internet Archive
   (*Night of the Living Dead*, *Nosferatu*, *Metropolis*, *Charade*,
-  *His Girl Friday*, *The General*, and 10 more). Every Archive identifier
-  was verified live against `archive.org/metadata` on 2 December 2026.
+  *His Girl Friday*, *The General*, and 94 more). The original 16 were
+  verified live against `archive.org/metadata` on 2 December 2026; 84 more
+  were harvested on 3 December 2026 from the Archive's `feature_films`
+  collection sorted by downloads (1920s–1970s, horror, sci-fi, western,
+  film noir, comedy and drama), each verified live the same way.
   Each classic plays on its own full watch page (`/watch.html?id=…`)
   with a large native HTML5 `<video>` element streaming the film's MP4
   directly from `archive.org/download/…` (one verified MP4 per film,
@@ -25,7 +28,7 @@ content and the model are this site's own, legal ones:
   honestly instead of inventing a provider.
 - **No downloads of copyrighted films, no torrents, no piracy links, no
   unlicensed embeds.** Ever.
-- **Search covers the whole catalogue** — all 60 titles (16 classics +
+- **Search covers the whole catalogue** — all 144 titles (100 classics +
   44 unique trending/top movies and series), de-duplicated by TMDB id.
   The Top Movies / Top Shows lists are included, so titles such as The
   Godfather and Breaking Bad are findable, not just the trending ones.
@@ -73,8 +76,8 @@ classic-films/
 │   ├── dmca.html  privacy.html  terms.html  about.html
 │   ├── css/style.css
 │   ├── js/app.js           # rendering, filters, search, carousel, watch page
-│   └── data/               # baked catalogue, fetched 2026-12-02
-│       ├── classics.json   # 16 public-domain films + verified Archive identifiers
+│   └── data/               # baked catalogue, fetched 2026-12-03
+│       ├── classics.json   # 100 public-domain films + verified Archive identifiers
 │       ├── trending.json   # 12 trending movies + 12 trending series (TMDB)
 │       ├── top.json        # top 10 movies + top 10 series (TMDB)
 │       └── meta.json       # fetch date + notes
@@ -126,7 +129,7 @@ large native `<video controls autoplay playsinline preload="metadata">`
 element, not an Archive embed iframe, and below it the film's title, year,
 rating, runtime, director, cast and overview, links back to the film's
 detail page and the home page, a link to the film on the Internet Archive,
-and a "More classics" rail with the other 15 films. A missing or unknown
+and a "More classics" rail with 12 more films (same category first). A missing or unknown
 `?id=` shows a "film not found" message with a home link. The hero
 "Watch free" button and the detail page's "Watch the full film — free"
 button both link to `/watch.html?id=…`. Each classic in
