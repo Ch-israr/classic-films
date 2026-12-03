@@ -30,7 +30,7 @@ const required = [
   ".env.example", ".gitignore", "README.md", "API.md", "TEST-REPORT.md",
   "lib/proxy.js",
   "tools/fetch-data.js",
-  "api/tmdb/[...path].js", "api/archive/[...path].js",
+  "api/tmdb.js", "api/archive.js",
   "public/index.html", "public/movies.html", "public/series.html",
   "public/search.html", "public/detail.html", "public/watch.html", "public/dmca.html",
   "public/privacy.html", "public/terms.html", "public/about.html",
@@ -46,6 +46,18 @@ try { pkg = JSON.parse(read("package.json")); check("package.json parses", true)
 catch (e) { check("package.json parses", false, e.message); }
 try { JSON.parse(read("vercel.json")); check("vercel.json parses", true); }
 catch (e) { check("vercel.json parses", false, e.message); }
+try {
+  const vercel = JSON.parse(read("vercel.json"));
+  const rewrites = vercel.rewrites || [];
+  check("vercel.json rewrites /api/tmdb/(.*) to /api/tmdb",
+    rewrites.some((r) => r.source === "/api/tmdb/(.*)" && r.destination === "/api/tmdb"));
+  check("vercel.json rewrites /api/archive/(.*) to /api/archive",
+    rewrites.some((r) => r.source === "/api/archive/(.*)" && r.destination === "/api/archive"));
+} catch (e) { check("vercel.json rewrites readable", false, e.message); }
+check("no catch-all [...path].js API files remain (single entry points only)",
+  !exists("api/tmdb/[...path].js") && !exists("api/archive/[...path].js"));
+check("Vercel API entry points parse the sub-path from req.url",
+  read("api/tmdb.js").includes("req.url") && read("api/archive.js").includes("req.url"));
 try {
   const yaml = read("render.yaml");
   check("render.yaml has build/start commands",

@@ -1,1 +1,1 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","framework":null,"functions":{"api/**/*.js":{"maxDuration":10}}}
+{"$schema":"https://openapi.vercel.sh/vercel.json","framework":null,"functions":{"api/**/*.js":{"maxDuration":10}},"rewrites":[{"destination":"/api/tmdb","source":"/api/tmdb/(.*)"},{"destination":"/api/archive","source":"/api/archive/(.*)"}]}
