@@ -86,12 +86,44 @@ try {
     trending.movies.length === 12 && trending.shows.length === 12);
   check("trending titles have no download/piracy fields",
     !JSON.stringify(trending).match(/\btorrent\b|\bmagnet\b|download_url|watch_url|embed_url|[^a-z]magnet:/i));
+  const allTrending = [...trending.movies, ...trending.shows];
+  const badSa = allTrending.filter((t) => !t.providers_sa || !Array.isArray(t.providers_sa.US) || !Array.isArray(t.providers_sa.AE) ||
+    ![...t.providers_sa.US, ...t.providers_sa.AE].every((o) => o.service && o.type && "quality" in o && "price" in o && "link" in o));
+  check("every trending title has providers_sa {US, AE} with service/type/quality/price/link options",
+    badSa.length === 0, badSa.map((t) => t.title).join(", "));
+  const badSrc = allTrending.filter((t) => !["streaming-availability", "tmdb", "none"].includes(t.providers_source));
+  check("every trending title has a providers_source of streaming-availability/tmdb/none",
+    badSrc.length === 0, badSrc.map((t) => t.title).join(", "));
+  const saCount = allTrending.filter((t) => t.providers_source === "streaming-availability").length;
+  check("at least 20 trending titles have Streaming Availability providers", saCount >= 20, "got " + saCount);
 } catch (e) { check("trending.json parses", false, e.message); }
 try {
   top = JSON.parse(read("public/data/top.json"));
   check("top.json: 10 top movies + 10 top shows",
     top.top_movies.length === 10 && top.top_shows.length === 10);
+  const allTop = [...top.top_movies, ...top.top_shows];
+  const badTop = allTop.filter((t) => !t.providers_sa || !Array.isArray(t.providers_sa.US) || !Array.isArray(t.providers_sa.AE) ||
+    !["streaming-availability", "tmdb", "none"].includes(t.providers_source));
+  check("every top title has providers_sa + providers_source", badTop.length === 0,
+    badTop.map((t) => t.title).join(", "));
 } catch (e) { check("top.json parses", false, e.message); }
+
+/* --- Streaming Availability attribution + rendering --- */
+try {
+  const appJs = read("public/js/app.js");
+  check("detail page renders providers_sa first with service/type/quality/price/link",
+    appJs.includes("providers_sa") && appJs.includes("Streaming Availability, fetched 3 December 2026") &&
+    appJs.includes("o.price.formatted") && appJs.includes("class=\\\"providers\\\""));
+  check("detail page keeps TMDB providers as fallback when Streaming Availability has nothing",
+    appJs.includes("Streaming Availability had no listing for this title"));
+  const footerPages = ["index.html", "detail.html", "movies.html", "series.html", "search.html",
+    "dmca.html", "about.html", "terms.html", "privacy.html", "watch.html"];
+  const noAttr = footerPages.filter((p) => !read("public/" + p).includes("Where-to-watch data: Streaming Availability"));
+  check("every page footer carries the Streaming Availability attribution", noAttr.length === 0, noAttr.join(", "));
+  const meta = JSON.parse(read("public/data/meta.json"));
+  check("meta.json records the 2026-12-03 Streaming Availability refresh",
+    meta.fetched === "2026-12-03" && JSON.stringify(meta.notes).includes("Streaming Availability"));
+} catch (e) { check("Streaming Availability checks", false, e.message); }
 
 /* --- internal links resolve --- */
 const pages = ["index.html", "movies.html", "series.html", "search.html", "detail.html",

@@ -7,70 +7,732 @@
    "title": "Batman: Knightfall Part 1: Knightfall",
    "year": "2026",
    "rating": 9.1,
-   "poster_path": "/360qdtu2hLnqMu8SVHMywn420w1.jpg"
+   "poster_path": "/360qdtu2hLnqMu8SVHMywn420w1.jpg",
+   "providers_sa": {
+    "US": [
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "uhd",
+      "price": {
+       "amount": "9.99",
+       "currency": "USD",
+       "formatted": "9.99 USD"
+      },
+      "link": "https://www.amazon.com/gp/video/detail/0NK4WVGH93LSXBEKI0ONQ45ZCK?ref_=atv_dp"
+     },
+     {
+      "service": "Prime Video",
+      "type": "rent",
+      "quality": "uhd",
+      "price": {
+       "amount": "5.99",
+       "currency": "USD",
+       "formatted": "5.99 USD"
+      },
+      "link": "https://www.amazon.com/gp/video/detail/0NK4WVGH93LSXBEKI0ONQ45ZCK?ref_=atv_dp"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "hd",
+      "price": {
+       "amount": "9.99",
+       "currency": "USD",
+       "formatted": "9.99 USD"
+      },
+      "link": "https://tv.apple.com/us/movie/batman-knightfall-part-1-knightfall/umc.cmc.g1hjthf6tc6jermx33enkps?playableId=tvs.sbd.9001%3A6784810082"
+     },
+     {
+      "service": "Apple TV",
+      "type": "rent",
+      "quality": "hd",
+      "price": {
+       "amount": "5.99",
+       "currency": "USD",
+       "formatted": "5.99 USD"
+      },
+      "link": "https://tv.apple.com/us/movie/batman-knightfall-part-1-knightfall/umc.cmc.g1hjthf6tc6jermx33enkps?playableId=tvs.sbd.9001%3A6784810082"
+     }
+    ],
+    "AE": []
+   },
+   "providers_source": "streaming-availability"
   },
   {
    "tmdb_id": 980431,
    "title": "Avatar Aang: The Last Airbender",
    "year": "2026",
    "rating": 9.0,
-   "poster_path": "/3sgnSfNT27Bx5O5ukr7B26mhEQq.jpg"
+   "poster_path": "/3sgnSfNT27Bx5O5ukr7B26mhEQq.jpg",
+   "providers_sa": {
+    "US": [
+     {
+      "service": "Paramount+",
+      "type": "subscription",
+      "quality": "hd",
+      "price": null,
+      "link": "https://www.paramountplus.com/movies/video/ALVE01KRF3YJMCEJB92T78193MJ4HP/"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "hd",
+      "price": {
+       "amount": "9.99",
+       "currency": "USD",
+       "formatted": "9.99 USD"
+      },
+      "link": "https://tv.apple.com/us/movie/avatar-aang-the-last-airbender/umc.cmc.6lc41hrre6v0erzpbeib7aafn?playableId=tvs.sbd.9001%3A6783677219"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "uhd",
+      "price": {
+       "amount": "19.99",
+       "currency": "USD",
+       "formatted": "19.99 USD"
+      },
+      "link": "https://www.amazon.com/gp/video/detail/0KQI7X5NBHGYGBSQITKYQI018P?ref_=atv_dp"
+     },
+     {
+      "service": "Prime Video",
+      "type": "addon",
+      "quality": "uhd",
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0KQI7X5NBHGYGBSQITKYQI018P?ref_=atv_dp"
+     },
+     {
+      "service": "Apple TV",
+      "type": "addon",
+      "quality": "uhd",
+      "price": null,
+      "link": "https://tv.apple.com/us/movie/avatar-aang-the-last-airbender/umc.cmc.6lc41hrre6v0erzpbeib7aafn?playableId=tvs.sbd.1000230%3AALVE01KRF3YJMCEJB92T78193MJ4HP"
+     },
+     {
+      "service": "The Roku Channel",
+      "type": "addon",
+      "quality": "hd",
+      "price": null,
+      "link": "https://therokuchannel.roku.com/details/d546fc15574e5a72273d886e6780916f"
+     }
+    ],
+    "AE": []
+   },
+   "providers_source": "streaming-availability"
   },
   {
    "tmdb_id": 1007757,
    "title": "Swapped",
    "year": "2026",
    "rating": 8.8,
-   "poster_path": "/tHhxWxge06goXU6ZQH1hj7vK8Hd.jpg"
+   "poster_path": "/tHhxWxge06goXU6ZQH1hj7vK8Hd.jpg",
+   "providers_sa": {
+    "US": [
+     {
+      "service": "Netflix",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://www.netflix.com/title/81749852"
+     }
+    ],
+    "AE": [
+     {
+      "service": "Netflix",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://www.netflix.com/title/81749852"
+     }
+    ]
+   },
+   "providers_source": "streaming-availability"
   },
   {
    "tmdb_id": 1311031,
    "title": "Demon Slayer: Kimetsu no Yaiba Infinity Castle",
    "year": "2025",
    "rating": 8.8,
-   "poster_path": "/fWVSwgjpT2D78VUh6X8UBd2rorW.jpg"
+   "poster_path": "/fWVSwgjpT2D78VUh6X8UBd2rorW.jpg",
+   "providers_sa": {
+    "US": [
+     {
+      "service": "Hulu",
+      "type": "subscription",
+      "quality": "hd",
+      "price": null,
+      "link": "https://www.hulu.com/movie/demon-slayer:-kimetsu-no-yaiba---infinity-castle-%28dub%29-02f99c88-a74a-434e-8dd3-5456112f5a75"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "hd",
+      "price": {
+       "amount": "19.99",
+       "currency": "USD",
+       "formatted": "19.99 USD"
+      },
+      "link": "https://www.amazon.com/gp/video/detail/0LROVE1YRZPXZBXGSFZB4G4LFQ?ref_=atv_dp"
+     },
+     {
+      "service": "The Roku Channel",
+      "type": "addon",
+      "quality": "hd",
+      "price": null,
+      "link": "https://therokuchannel.roku.com/details/dbae8f2dfb3ae3897e994283c9eeb5f2"
+     },
+     {
+      "service": "Netflix",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://www.netflix.com/title/82723106"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "hd",
+      "price": {
+       "amount": "12.99",
+       "currency": "USD",
+       "formatted": "12.99 USD"
+      },
+      "link": "https://tv.apple.com/us/movie/demon-slayer-kimetsu-no-yaiba-infinity-castle-i---the-movie/umc.cmc.2wjjuo3n2g63rons2u18f5jtn?playableId=tvs.sbd.9001%3A6786784049"
+     },
+     {
+      "service": "Disney+",
+      "type": "addon",
+      "quality": "hd",
+      "price": null,
+      "link": "https://www.disneyplus.com/browse/entity-895bb6a4-90b6-4135-a444-423ff3f0b148"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "sd",
+      "price": {
+       "amount": "9.99",
+       "currency": "USD",
+       "formatted": "9.99 USD"
+      },
+      "link": "https://tv.apple.com/us/movie/demon-slayer-kimetsu-no-yaiba-infinity-castle-i---the-movie/umc.cmc.2wjjuo3n2g63rons2u18f5jtn?playableId=tvs.sbd.9001%3A6786784049"
+     },
+     {
+      "service": "Apple TV",
+      "type": "addon",
+      "quality": "hd",
+      "price": null,
+      "link": "https://tv.apple.com/us/movie/demon-slayer-kimetsu-no-yaiba-infinity-castle-i---the-movie/umc.cmc.2wjjuo3n2g63rons2u18f5jtn?playableId=tvs.sbd.1000631%3AE00351144A00351145"
+     },
+     {
+      "service": "Crunchyroll",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://www.crunchyroll.com/series/G8DHV7809/demon-slayer-kimetsu-no-yaiba-infinity-castle-i"
+     },
+     {
+      "service": "Prime Video",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.cf16c3ee-07f4-4987-87d6-8329d6116776"
+     },
+     {
+      "service": "Prime Video",
+      "type": "addon",
+      "quality": null,
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0REZ47ICHK0ZBU6MF0R6WSBH4M?ref_=atv_dp"
+     }
+    ],
+    "AE": [
+     {
+      "service": "Crunchyroll",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://www.crunchyroll.com/series/G8DHV7809/demon-slayer-kimetsu-no-yaiba-infinity-castle-i"
+     },
+     {
+      "service": "Netflix",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://www.netflix.com/title/82723106"
+     },
+     {
+      "service": "Prime Video",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.cf16c3ee-07f4-4987-87d6-8329d6116776"
+     }
+    ]
+   },
+   "providers_source": "streaming-availability"
   },
   {
    "tmdb_id": 1632181,
    "title": "Accidental Partners",
    "year": "2026",
    "rating": 8.8,
-   "poster_path": "/j0CIVzeR7hRAPBPGR54qDZoOQpp.jpg"
+   "poster_path": "/j0CIVzeR7hRAPBPGR54qDZoOQpp.jpg",
+   "providers_sa": {
+    "US": [
+     {
+      "service": "The Roku Channel",
+      "type": "addon",
+      "quality": "hd",
+      "price": null,
+      "link": "https://therokuchannel.roku.com/details/036c0e583b76d509ebcdb88072312599"
+     },
+     {
+      "service": "Prime Video",
+      "type": "addon",
+      "quality": null,
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0SYC71KVJFSOQYDEDAT1V07NSC?ref_=atv_dp"
+     }
+    ],
+    "AE": []
+   },
+   "providers_source": "streaming-availability"
   },
   {
    "tmdb_id": 278,
    "title": "The Shawshank Redemption",
    "year": "1994",
    "rating": 8.7,
-   "poster_path": "/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg"
+   "poster_path": "/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg",
+   "providers_sa": {
+    "US": [
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "uhd",
+      "price": {
+       "amount": "7.99",
+       "currency": "USD",
+       "formatted": "7.99 USD"
+      },
+      "link": "https://www.amazon.com/gp/video/detail/0H3BD1NXV10WDK34UPWWVK4NNS?ref_=atv_dp"
+     },
+     {
+      "service": "Tubi",
+      "type": "free",
+      "quality": "hd",
+      "price": null,
+      "link": "https://tubitv.com/movies/602430/the-shawshank-redemption"
+     },
+     {
+      "service": "Prime Video",
+      "type": "rent",
+      "quality": "uhd",
+      "price": {
+       "amount": "5.99",
+       "currency": "USD",
+       "formatted": "5.99 USD"
+      },
+      "link": "https://www.amazon.com/gp/video/detail/0H3BD1NXV10WDK34UPWWVK4NNS?ref_=atv_dp"
+     }
+    ],
+    "AE": [
+     {
+      "service": "OSN+",
+      "type": "subscription",
+      "quality": "uhd",
+      "price": null,
+      "link": "https://osnplus.com/en-ae/movie/the-shawshank-redemption-19607"
+     }
+    ]
+   },
+   "providers_source": "streaming-availability"
   },
   {
    "tmdb_id": 1621552,
    "title": "Facing El Chapo",
    "year": "2026",
    "rating": 8.7,
-   "poster_path": "/alpf5v4UqSFawPmG9RX03Or4BDk.jpg"
+   "poster_path": "/alpf5v4UqSFawPmG9RX03Or4BDk.jpg",
+   "providers_sa": {
+    "US": [
+     {
+      "service": "Netflix",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://www.netflix.com/title/82048151"
+     }
+    ],
+    "AE": [
+     {
+      "service": "Netflix",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://www.netflix.com/title/82048151"
+     }
+    ]
+   },
+   "providers_source": "streaming-availability"
   },
   {
    "tmdb_id": 238,
    "title": "The Godfather",
    "year": "1972",
    "rating": 8.7,
-   "poster_path": "/3bhkrj58Vtu7enYsRolD1fZdja1.jpg"
+   "poster_path": "/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
+   "providers_sa": {
+    "US": [
+     {
+      "service": "The Roku Channel",
+      "type": "addon",
+      "quality": "hd",
+      "price": null,
+      "link": "https://therokuchannel.roku.com/details/975178e1c7200c0c209a1015a0dac16f"
+     },
+     {
+      "service": "Paramount+",
+      "type": "subscription",
+      "quality": "hd",
+      "price": null,
+      "link": "https://www.paramountplus.com/movies/video/d1xdkOt5uh339gZVfKlF_o6Y65b_yAeD/"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "hd",
+      "price": {
+       "amount": "4.99",
+       "currency": "USD",
+       "formatted": "4.99 USD"
+      },
+      "link": "https://tv.apple.com/us/movie/the-godfather/umc.cmc.3ew9fykdnpfaq9t2jq5da011c?playableId=tvs.sbd.9001%3A285494571"
+     },
+     {
+      "service": "Apple TV",
+      "type": "rent",
+      "quality": "hd",
+      "price": {
+       "amount": "3.99",
+       "currency": "USD",
+       "formatted": "3.99 USD"
+      },
+      "link": "https://tv.apple.com/us/movie/the-godfather/umc.cmc.3ew9fykdnpfaq9t2jq5da011c?playableId=tvs.sbd.9001%3A285494571"
+     },
+     {
+      "service": "Pluto TV",
+      "type": "free",
+      "quality": null,
+      "price": null,
+      "link": "https://pluto.tv/gsa/on-demand/movies/6137ee7dc79f030013e056d0/details"
+     },
+     {
+      "service": "Apple TV",
+      "type": "addon",
+      "quality": "uhd",
+      "price": null,
+      "link": "https://tv.apple.com/us/movie/the-godfather/umc.cmc.3ew9fykdnpfaq9t2jq5da011c?playableId=tvs.sbd.1000230%3Ad1xdkOt5uh339gZVfKlF_o6Y65b_yAeD"
+     }
+    ],
+    "AE": [
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "hd",
+      "price": {
+       "amount": "54.99",
+       "currency": "AED",
+       "formatted": "54.99 AED"
+      },
+      "link": "https://tv.apple.com/ae/movie/the-godfather/umc.cmc.3ew9fykdnpfaq9t2jq5da011c?playableId=tvs.sbd.9001%3A534906082"
+     },
+     {
+      "service": "Netflix",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://www.netflix.com/title/60011152"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "sd",
+      "price": {
+       "amount": "34.99",
+       "currency": "AED",
+       "formatted": "34.99 AED"
+      },
+      "link": "https://tv.apple.com/ae/movie/the-godfather/umc.cmc.3ew9fykdnpfaq9t2jq5da011c?playableId=tvs.sbd.9001%3A534906082"
+     },
+     {
+      "service": "Apple TV",
+      "type": "rent",
+      "quality": "hd",
+      "price": {
+       "amount": "18.99",
+       "currency": "AED",
+       "formatted": "18.99 AED"
+      },
+      "link": "https://tv.apple.com/ae/movie/the-godfather/umc.cmc.3ew9fykdnpfaq9t2jq5da011c?playableId=tvs.sbd.9001%3A534906082"
+     }
+    ]
+   },
+   "providers_source": "streaming-availability"
   },
   {
    "tmdb_id": 687163,
    "title": "Project Hail Mary",
    "year": "2026",
    "rating": 8.6,
-   "poster_path": "/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg"
+   "poster_path": "/iOb2fjXLbpJgyQXe46n1WtGCnaa.jpg",
+   "providers_sa": {
+    "US": [
+     {
+      "service": "Prime Video",
+      "type": "rent",
+      "quality": "uhd",
+      "price": {
+       "amount": "3.99",
+       "currency": "USD",
+       "formatted": "3.99 USD"
+      },
+      "link": "https://www.amazon.com/gp/video/detail/0J0SQMKFG51K9S3UTU9SDEMT7D?ref_=atv_dp"
+     },
+     {
+      "service": "The Roku Channel",
+      "type": "addon",
+      "quality": "hd",
+      "price": null,
+      "link": "https://therokuchannel.roku.com/details/50e46a5a790f596482a6bbb63ea31cb3"
+     },
+     {
+      "service": "Apple TV",
+      "type": "addon",
+      "quality": "uhd",
+      "price": null,
+      "link": "https://tv.apple.com/us/movie/project-hail-mary/umc.cmc.7jxdlxvz304lj3iwhtrhbe8fv?playableId=tvs.sbd.1000185%3AMV021986510000"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "hd",
+      "price": {
+       "amount": "19.99",
+       "currency": "USD",
+       "formatted": "19.99 USD"
+      },
+      "link": "https://tv.apple.com/us/movie/project-hail-mary/umc.cmc.7jxdlxvz304lj3iwhtrhbe8fv?playableId=tvs.sbd.9001%3A1880810604"
+     },
+     {
+      "service": "Prime Video",
+      "type": "subscription",
+      "quality": "uhd",
+      "price": null,
+      "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.414eb1af-ee27-476c-bc46-bedd48595f59"
+     },
+     {
+      "service": "Prime Video",
+      "type": "addon",
+      "quality": "uhd",
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0J0SQMKFG51K9S3UTU9SDEMT7D?ref_=atv_dp"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "uhd",
+      "price": {
+       "amount": "9.99",
+       "currency": "USD",
+       "formatted": "9.99 USD"
+      },
+      "link": "https://www.amazon.com/gp/video/detail/0J0SQMKFG51K9S3UTU9SDEMT7D?ref_=atv_dp"
+     },
+     {
+      "service": "Prime Video",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.eb88085b-27f7-4117-b318-a01c66788756"
+     },
+     {
+      "service": "Apple TV",
+      "type": "rent",
+      "quality": "hd",
+      "price": {
+       "amount": "5.99",
+       "currency": "USD",
+       "formatted": "5.99 USD"
+      },
+      "link": "https://tv.apple.com/us/movie/project-hail-mary/umc.cmc.7jxdlxvz304lj3iwhtrhbe8fv?playableId=tvs.sbd.9001%3A1880810604"
+     }
+    ],
+    "AE": [
+     {
+      "service": "Apple TV",
+      "type": "rent",
+      "quality": "hd",
+      "price": {
+       "amount": "18.99",
+       "currency": "AED",
+       "formatted": "18.99 AED"
+      },
+      "link": "https://tv.apple.com/ae/movie/project-hail-mary/umc.cmc.7jxdlxvz304lj3iwhtrhbe8fv?playableId=tvs.sbd.9001%3A1880810604"
+     },
+     {
+      "service": "Prime Video",
+      "type": "subscription",
+      "quality": "uhd",
+      "price": null,
+      "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.414eb1af-ee27-476c-bc46-bedd48595f59"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "hd",
+      "price": {
+       "amount": "59.99",
+       "currency": "AED",
+       "formatted": "59.99 AED"
+      },
+      "link": "https://tv.apple.com/ae/movie/project-hail-mary/umc.cmc.7jxdlxvz304lj3iwhtrhbe8fv?playableId=tvs.sbd.9001%3A1880810604"
+     }
+    ]
+   },
+   "providers_source": "streaming-availability"
   },
   {
    "tmdb_id": 389,
    "title": "12 Angry Men",
    "year": "1957",
    "rating": 8.6,
-   "poster_path": "/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg"
+   "poster_path": "/zhG3vKWyDRaZYoaww1UVAi29T9h.jpg",
+   "providers_sa": {
+    "US": [
+     {
+      "service": "The Roku Channel",
+      "type": "addon",
+      "quality": "hd",
+      "price": null,
+      "link": "https://therokuchannel.roku.com/details/1078d87d8b265e4a9dff5f7abdccfbf5"
+     },
+     {
+      "service": "Tubi",
+      "type": "free",
+      "quality": "hd",
+      "price": null,
+      "link": "https://tubitv.com/movies/310154/12-angry-men"
+     },
+     {
+      "service": "Kanopy",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://www.kanopy.com/en/product/11814729"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "hd",
+      "price": {
+       "amount": "6.99",
+       "currency": "USD",
+       "formatted": "6.99 USD"
+      },
+      "link": "https://www.amazon.com/gp/video/detail/0R1DYZPH9XC72I479NEXF195HL?ref_=atv_dp"
+     },
+     {
+      "service": "Apple TV",
+      "type": "addon",
+      "quality": "hd",
+      "price": null,
+      "link": "https://tv.apple.com/us/movie/12-angry-men/umc.cmc.2w9gsodu34xfgr9wjpa4a3llb?playableId=tvs.sbd.1000185%3AMV000033830000"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "hd",
+      "price": {
+       "amount": "14.99",
+       "currency": "USD",
+       "formatted": "14.99 USD"
+      },
+      "link": "https://tv.apple.com/us/movie/12-angry-men/umc.cmc.2w9gsodu34xfgr9wjpa4a3llb?playableId=tvs.sbd.9001%3A299020164"
+     },
+     {
+      "service": "Prime Video",
+      "type": "rent",
+      "quality": "hd",
+      "price": {
+       "amount": "3.99",
+       "currency": "USD",
+       "formatted": "3.99 USD"
+      },
+      "link": "https://www.amazon.com/gp/video/detail/0R1DYZPH9XC72I479NEXF195HL?ref_=atv_dp"
+     },
+     {
+      "service": "Prime Video",
+      "type": "addon",
+      "quality": null,
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0R1DYZPH9XC72I479NEXF195HL?ref_=atv_dp"
+     },
+     {
+      "service": "Pluto TV",
+      "type": "free",
+      "quality": null,
+      "price": null,
+      "link": "https://pluto.tv/gsa/on-demand/movies/61c227de161b65001a94cdf3/details"
+     },
+     {
+      "service": "Apple TV",
+      "type": "rent",
+      "quality": "hd",
+      "price": {
+       "amount": "3.99",
+       "currency": "USD",
+       "formatted": "3.99 USD"
+      },
+      "link": "https://tv.apple.com/us/movie/12-angry-men/umc.cmc.2w9gsodu34xfgr9wjpa4a3llb?playableId=tvs.sbd.9001%3A299020164"
+     }
+    ],
+    "AE": [
+     {
+      "service": "Prime Video",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.c8b6b788-95ee-1a10-9b93-672cd7835109"
+     },
+     {
+      "service": "Apple TV",
+      "type": "rent",
+      "quality": "hd",
+      "price": {
+       "amount": "14.99",
+       "currency": "AED",
+       "formatted": "14.99 AED"
+      },
+      "link": "https://tv.apple.com/ae/movie/twelve-angry-men/umc.cmc.2w9gsodu34xfgr9wjpa4a3llb?playableId=tvs.sbd.9001%3A299020164"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "hd",
+      "price": {
+       "amount": "39.99",
+       "currency": "AED",
+       "formatted": "39.99 AED"
+      },
+      "link": "https://tv.apple.com/ae/movie/twelve-angry-men/umc.cmc.2w9gsodu34xfgr9wjpa4a3llb?playableId=tvs.sbd.9001%3A299020164"
+     }
+    ]
+   },
+   "providers_source": "streaming-availability"
   }
  ],
  "top_shows": [
@@ -79,70 +741,537 @@
    "title": "Dragon Ball Super: Beerus",
    "year": "2026",
    "rating": 9.6,
-   "poster_path": "/AojgldgsOlzZV8ahyOzaiAjJWvV.jpg"
+   "poster_path": "/AojgldgsOlzZV8ahyOzaiAjJWvV.jpg",
+   "providers_sa": {
+    "US": [
+     {
+      "service": "Hulu",
+      "type": "subscription",
+      "quality": "hd",
+      "price": null,
+      "link": "https://www.hulu.com/series/dragon-ball-super:-beerus-cbfdd45c-2b4c-43e9-821f-92928c4b2af1"
+     },
+     {
+      "service": "Crunchyroll",
+      "type": "subscription",
+      "quality": "hd",
+      "price": null,
+      "link": "https://www.crunchyroll.com/series/GT00389311/dragon-ball-super-beerus"
+     },
+     {
+      "service": "The Roku Channel",
+      "type": "addon",
+      "quality": "hd",
+      "price": null,
+      "link": "https://therokuchannel.roku.com/details/3a5b1e8b7f4d01de4a156171fea4bcd6"
+     },
+     {
+      "service": "Netflix",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://www.netflix.com/title/83189604"
+     },
+     {
+      "service": "Apple TV",
+      "type": "addon",
+      "quality": "hd",
+      "price": null,
+      "link": "https://tv.apple.com/us/show/dragon-ball-super-beerus/umc.cmc.fewuaz9p8ypms5tsp8dzlsle"
+     },
+     {
+      "service": "Disney+",
+      "type": "addon",
+      "quality": "hd",
+      "price": null,
+      "link": "https://www.disneyplus.com/browse/entity-cbfdd45c-2b4c-43e9-821f-92928c4b2af1"
+     },
+     {
+      "service": "Prime Video",
+      "type": "addon",
+      "quality": null,
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0QK5MA42AVA9Y63U1WWTNWKIEZ"
+     }
+    ],
+    "AE": [
+     {
+      "service": "Crunchyroll",
+      "type": "subscription",
+      "quality": "hd",
+      "price": null,
+      "link": "https://www.crunchyroll.com/series/GT00389311/dragon-ball-super-beerus"
+     },
+     {
+      "service": "Netflix",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://www.netflix.com/title/83189604"
+     }
+    ]
+   },
+   "providers_source": "streaming-availability"
   },
   {
    "tmdb_id": 276161,
    "title": "Teach You a Lesson",
    "year": "2026",
    "rating": 9.3,
-   "poster_path": "/fMECSPrTmRClSViMsXFYmiYIcWP.jpg"
+   "poster_path": "/fMECSPrTmRClSViMsXFYmiYIcWP.jpg",
+   "providers_sa": {
+    "US": [
+     {
+      "service": "Netflix",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://www.netflix.com/title/81947300"
+     }
+    ],
+    "AE": [
+     {
+      "service": "Netflix",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://www.netflix.com/title/81947300"
+     }
+    ]
+   },
+   "providers_source": "streaming-availability"
   },
   {
    "tmdb_id": 299167,
    "title": "Dutton Ranch",
    "year": "2026",
    "rating": 9.1,
-   "poster_path": "/xsiecCxd8lkcAluw0wWwbW5CwSv.jpg"
+   "poster_path": "/xsiecCxd8lkcAluw0wWwbW5CwSv.jpg",
+   "providers_sa": {
+    "US": [
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "hd",
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0OP8KKMCO5H2ZNQJWSHOU5FCO6"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "uhd",
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0OP8KKMCO5H2ZNQJWSHOU5FCO6"
+     },
+     {
+      "service": "Paramount+",
+      "type": "subscription",
+      "quality": "hd",
+      "price": null,
+      "link": "https://www.paramountplus.com/shows/dutton-ranch/"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "sd",
+      "price": null,
+      "link": "https://tv.apple.com/us/show/dutton-ranch/umc.cmc.362g9hbxw058ewo7tklt1llar"
+     },
+     {
+      "service": "The Roku Channel",
+      "type": "addon",
+      "quality": "hd",
+      "price": null,
+      "link": "https://therokuchannel.roku.com/details/4f98c6de3114dbdb6214844e5dd50af8"
+     },
+     {
+      "service": "Apple TV",
+      "type": "addon",
+      "quality": "uhd",
+      "price": null,
+      "link": "https://tv.apple.com/us/show/dutton-ranch/umc.cmc.362g9hbxw058ewo7tklt1llar"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "hd",
+      "price": null,
+      "link": "https://tv.apple.com/us/show/dutton-ranch/umc.cmc.362g9hbxw058ewo7tklt1llar"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "sd",
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0OP8KKMCO5H2ZNQJWSHOU5FCO6"
+     }
+    ],
+    "AE": []
+   },
+   "providers_source": "streaming-availability"
   },
   {
    "tmdb_id": 1396,
    "title": "Breaking Bad",
    "year": "2008",
    "rating": 9.0,
-   "poster_path": "/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg"
+   "poster_path": "/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg",
+   "providers_sa": {
+    "US": [
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "hd",
+      "price": null,
+      "link": "https://tv.apple.com/us/show/breaking-bad/umc.cmc.1v90fu25sgywa1e14jwnrt9uc"
+     },
+     {
+      "service": "Netflix",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://www.netflix.com/title/70143836"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "hd",
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0K1LLWD1LLPP2PT5E6TIOB2UXB"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "sd",
+      "price": null,
+      "link": "https://tv.apple.com/us/show/breaking-bad/umc.cmc.1v90fu25sgywa1e14jwnrt9uc"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "uhd",
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0K1LLWD1LLPP2PT5E6TIOB2UXB"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "sd",
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0K1LLWD1LLPP2PT5E6TIOB2UXB"
+     }
+    ],
+    "AE": [
+     {
+      "service": "Netflix",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://www.netflix.com/title/70143836"
+     }
+    ]
+   },
+   "providers_source": "streaming-availability"
   },
   {
    "tmdb_id": 229544,
    "title": "Among Us",
    "year": "2026",
    "rating": 8.9,
-   "poster_path": "/ourBbG4B1dAjfFUCzuUYEZpR101.jpg"
+   "poster_path": "/ourBbG4B1dAjfFUCzuUYEZpR101.jpg",
+   "providers_sa": {
+    "US": [
+     {
+      "service": "Paramount+",
+      "type": "subscription",
+      "quality": "hd",
+      "price": null,
+      "link": "https://www.paramountplus.com/shows/among-us/"
+     },
+     {
+      "service": "The Roku Channel",
+      "type": "addon",
+      "quality": "hd",
+      "price": null,
+      "link": "https://therokuchannel.roku.com/details/e56f9908dc16ebb4c7b32293cbb940de"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "hd",
+      "price": null,
+      "link": "https://tv.apple.com/us/show/among-us/umc.cmc.mq6gadyojo51qx5qfxitby2"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "hd",
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0I6SFKS72DQDFKWKC358SWV5O4"
+     },
+     {
+      "service": "Prime Video",
+      "type": "free",
+      "quality": null,
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0I6SFKS72DQDFKWKC358SWV5O4"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "sd",
+      "price": null,
+      "link": "https://tv.apple.com/us/show/among-us/umc.cmc.mq6gadyojo51qx5qfxitby2"
+     },
+     {
+      "service": "Prime Video",
+      "type": "addon",
+      "quality": null,
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0I6SFKS72DQDFKWKC358SWV5O4"
+     },
+     {
+      "service": "Apple TV",
+      "type": "addon",
+      "quality": "hd",
+      "price": null,
+      "link": "https://tv.apple.com/us/show/among-us/umc.cmc.mq6gadyojo51qx5qfxitby2"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "sd",
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0I6SFKS72DQDFKWKC358SWV5O4"
+     }
+    ],
+    "AE": []
+   },
+   "providers_source": "streaming-availability"
   },
   {
    "tmdb_id": 278573,
    "title": "Perfect Crown",
    "year": "2026",
    "rating": 8.9,
-   "poster_path": "/ocXkHSslrSWMz2ZJGl5MjF6dQr3.jpg"
+   "poster_path": "/ocXkHSslrSWMz2ZJGl5MjF6dQr3.jpg",
+   "providers_sa": {
+    "US": [
+     {
+      "service": "Disney+",
+      "type": "subscription",
+      "quality": "hd",
+      "price": null,
+      "link": "https://www.disneyplus.com/browse/entity-5599fd38-0dda-4ffc-95c1-37610b17e878"
+     },
+     {
+      "service": "Hulu",
+      "type": "subscription",
+      "quality": "hd",
+      "price": null,
+      "link": "https://www.hulu.com/series/perfect-crown-5599fd38-0dda-4ffc-95c1-37610b17e878"
+     }
+    ],
+    "AE": []
+   },
+   "providers_source": "streaming-availability"
   },
   {
    "tmdb_id": 85077,
    "title": "The Chosen",
    "year": "2019",
    "rating": 8.9,
-   "poster_path": "/nr0r7YTn1l84KLG1iCSO5ofHTvO.jpg"
+   "poster_path": "/nr0r7YTn1l84KLG1iCSO5ofHTvO.jpg",
+   "providers_sa": {
+    "US": [
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "hd",
+      "price": null,
+      "link": "https://tv.apple.com/us/show/the-chosen/umc.cmc.3uvdj53zyopw8voaf9lh2twh"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "sd",
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0OUAOS1UYT65XJT57HEC4666U2"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "hd",
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0OUAOS1UYT65XJT57HEC4666U2"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "sd",
+      "price": null,
+      "link": "https://tv.apple.com/us/show/the-chosen/umc.cmc.3uvdj53zyopw8voaf9lh2twh"
+     },
+     {
+      "service": "Prime Video",
+      "type": "subscription",
+      "quality": "uhd",
+      "price": null,
+      "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.a39aa8c4-6e25-4f68-8931-c58dbd01fe1a"
+     }
+    ],
+    "AE": []
+   },
+   "providers_source": "streaming-availability"
   },
   {
    "tmdb_id": 214999,
    "title": "The Good Bad Mother",
    "year": "2023",
    "rating": 8.9,
-   "poster_path": "/m3xAWhl5Au7EYm6d2EQ26lPjuQF.jpg"
+   "poster_path": "/m3xAWhl5Au7EYm6d2EQ26lPjuQF.jpg",
+   "providers_sa": {
+    "US": [
+     {
+      "service": "Netflix",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://www.netflix.com/title/81669775"
+     }
+    ],
+    "AE": [
+     {
+      "service": "Netflix",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://www.netflix.com/title/81669775"
+     }
+    ]
+   },
+   "providers_source": "streaming-availability"
   },
   {
    "tmdb_id": 273240,
    "title": "Off Campus",
    "year": "2026",
    "rating": 8.8,
-   "poster_path": "/tcPc5ZMBO4y2BtCJMe3o2nwZb2B.jpg"
+   "poster_path": "/tcPc5ZMBO4y2BtCJMe3o2nwZb2B.jpg",
+   "providers_sa": {
+    "US": [
+     {
+      "service": "Prime Video",
+      "type": "free",
+      "quality": "uhd",
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0I4OWKAPLUWIO5013W3F3ZN952"
+     },
+     {
+      "service": "Prime Video",
+      "type": "subscription",
+      "quality": "uhd",
+      "price": null,
+      "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.323e3624-9644-491a-bf4e-7a4abaca2d06"
+     }
+    ],
+    "AE": [
+     {
+      "service": "Prime Video",
+      "type": "subscription",
+      "quality": "uhd",
+      "price": null,
+      "link": "https://app.primevideo.com/detail?gti=amzn1.dv.gti.323e3624-9644-491a-bf4e-7a4abaca2d06"
+     }
+    ]
+   },
+   "providers_source": "streaming-availability"
   },
   {
    "tmdb_id": 209867,
    "title": "Frieren: Beyond Journey's End",
    "year": "2023",
    "rating": 8.8,
-   "poster_path": "/dqZENchTd7lp5zht7BdlqM7RBhD.jpg"
+   "poster_path": "/dqZENchTd7lp5zht7BdlqM7RBhD.jpg",
+   "providers_sa": {
+    "US": [
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "hd",
+      "price": null,
+      "link": "https://tv.apple.com/us/show/frieren-beyond-journeys-end/umc.cmc.5xpadyi4v82jo7w8ypikenm7u"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "sd",
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0L9GBGL4H77KZZSPBGVW5PEIGB"
+     },
+     {
+      "service": "Prime Video",
+      "type": "buy",
+      "quality": "hd",
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0K3OZ97HU3LC41TH4PGLN06D2C"
+     },
+     {
+      "service": "Prime Video",
+      "type": "addon",
+      "quality": null,
+      "price": null,
+      "link": "https://www.amazon.com/gp/video/detail/0L9GBGL4H77KZZSPBGVW5PEIGB"
+     },
+     {
+      "service": "Netflix",
+      "type": "subscription",
+      "quality": null,
+      "price": null,
+      "link": "https://www.netflix.com/title/81726714"
+     },
+     {
+      "service": "Apple TV",
+      "type": "addon",
+      "quality": "hd",
+      "price": null,
+      "link": "https://tv.apple.com/us/show/frieren-beyond-journeys-end/umc.cmc.5xpadyi4v82jo7w8ypikenm7u"
+     },
+     {
+      "service": "Apple TV",
+      "type": "buy",
+      "quality": "sd",
+      "price": null,
+      "link": "https://tv.apple.com/us/show/frieren-beyond-journeys-end/umc.cmc.5xpadyi4v82jo7w8ypikenm7u"
+     },
+     {
+      "service": "Crunchyroll",
+      "type": "subscription",
+      "quality": "hd",
+      "price": null,
+      "link": "https://www.crunchyroll.com/series/GG5H5XQX4/frieren-beyond-journeys-end"
+     },
+     {
+      "service": "The Roku Channel",
+      "type": "addon",
+      "quality": "hd",
+      "price": null,
+      "link": "https://therokuchannel.roku.com/details/71faa0fced4b5a65872e77767a25c54c"
+     }
+    ],
+    "AE": [
+     {
+      "service": "Crunchyroll",
+      "type": "subscription",
+      "quality": "hd",
+      "price": null,
+      "link": "https://www.crunchyroll.com/series/GG5H5XQX4/frieren-beyond-journeys-end"
+     }
+    ]
+   },
+   "providers_source": "streaming-availability"
   }
- ]
+ ],
+ "providers_fetched": "2026-12-03",
+ "providers_source": "Streaming Availability API (Movie of the Night, via RapidAPI)"
 }

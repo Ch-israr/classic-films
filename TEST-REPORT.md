@@ -1,13 +1,14 @@
 # Test Report — Classic Films
 
-Date: **2 December 2026**, updated **3 December 2026** (direct MP4 player, then full watch page).
+Date: **2 December 2026**, updated **3 December 2026** (direct MP4 player, full watch page, then Streaming Availability where-to-watch).
 All results below are from tests actually run on those dates. Nothing in
 this file claims a test that was not run.
 
 ## Summary
 
-- Static checks (`npm test`): **46 passed, 0 failed** (final run, 3 Dec 2026;
-  was 42 before the watch page — 4 new checks added for it, see §11).
+- Static checks (`npm test`): **54 passed, 0 failed** (final run, 3 Dec 2026;
+  was 46 before the Streaming Availability change — 8 new checks added
+  for it, see §12).
 - Local server (`npm start`, Express): all pages, all CSS/JS/data files,
   and `/health` returned **HTTP 200** (9 pages on 2 Dec; 10 pages
   including `/watch.html` on 3 Dec).
@@ -26,14 +27,21 @@ this file claims a test that was not run.
   live with a Range request (HTTP 206, `video/mp4`); the (now removed)
   theatre opened a native `<video>` with the correct
   `archive.org/download/…` source, 0 iframes. See §10.
+- **Streaming Availability where-to-watch (3 Dec 2026):** the stale
+  TMDB watch-provider data (baked 2 December 2026) is replaced as the
+  primary source by the Streaming Availability API, fetched live per
+  title for the US and UAE — 40 of 44 titles have providers, 4
+  unreleased titles have none in either source, 0 errors. The detail
+  page now shows service, type, quality and price in local currency
+  with deep links. See §12.
 - **Not verified:** Render deployment, Vercel deployment, and playback of
   a film inside a real user's browser. See "What was NOT verified".
 
 ## 1. Static checks — `npm test` (node test/smoke.js)
 
-Run: `npm install` then `npm test`. Final run: **46 passed, 0 failed**
-(3 December 2026; 42 before the watch page, plus 4 new watch-page checks
-— see §11).
+Run: `npm install` then `npm test`. Final run: **54 passed, 0 failed**
+(3 December 2026; 46 before the Streaming Availability change, plus 8
+new checks — see §12).
 
 | Check | Result |
 |---|---|
@@ -316,3 +324,90 @@ Tests run for this change (3 December 2026):
 - Note: the §6 rows "Watch free (hero) opens theatre" and "Theatre
   close button" describe the 2 December build and are superseded by
   this section — the theatre no longer exists.
+
+## 12. Streaming Availability where-to-watch — 3 December 2026
+
+The where-to-watch data baked on 2 December 2026 came from TMDB watch
+providers: a flat list of streaming services per country, no rent/buy
+prices, no deep links, no quality. It is replaced as the primary source
+by the Streaming Availability API (Movie of the Night, via RapidAPI),
+using the already-connected connector `custom.streaming-availability`
+(RapidAPI key in secure storage, never in a file).
+
+What was fetched, live, on 3 December 2026 (script in `/tmp/fetch_sa.py`,
+same pattern as the connector test helper
+`~/workspace/custom-connectors/custom.streaming-availability/bin/test_streaming_availability.py`):
+
+- Get Show for each of the 44 unique catalogue titles (12 trending
+  movies + 12 trending shows + 10 top movies + 10 top shows), once for
+  `country=us` and once for `country=ae` — **88 calls, 0 errors, 0
+  retries needed**, well inside the free Basic plan's 1,000/month limit.
+- Result: **40 of 44 titles have Streaming Availability providers**
+  (40 in the US, 27 in the UAE; 158 options US + 40 AE in total).
+  **4 titles have none in either source** — Avengers: Doomsday
+  (movie/1003596), Violent Night 2 (movie/1078446), Dune: Part Three
+  (movie/1170608), Hexed (movie/1538497) — all unreleased, and all had
+  empty TMDB providers too, so **no title needed the TMDB fallback**
+  (`providers_source` is `"streaming-availability"` for 40 titles,
+  `"none"` for 4, `"tmdb"` for 0).
+- Stored per title in `public/data/trending.json` and
+  `public/data/top.json` as `providers_sa: { US: [...], AE: [...] }`,
+  each option `{ service, type, quality, price, link }` (at most 12 per
+  country, de-duplicated), plus `providers_source`. The TMDB `providers`
+  field is kept unchanged as a fallback. `public/data/meta.json` records
+  the 3 December 2026 refresh and the source.
+
+What changed in the site:
+
+- `public/js/app.js` — `providersHTML` renders `providers_sa` first,
+  grouped by country (United States, UAE), each option as a linked
+  service name with type, quality and price in local currency
+  (`price.formatted`, e.g. "18.99 AED"), plus a "Where-to-watch data
+  from Streaming Availability, fetched 3 December 2026" line. When
+  Streaming Availability has nothing it falls back to the TMDB list
+  (with a note saying so); when neither has anything it keeps the
+  honest "not currently listed as streaming" message.
+- `public/css/style.css` — `.watch-box ul.providers` list styling.
+- All 10 HTML pages — footer attribution now reads "Where-to-watch
+  data: Streaming Availability, fetched 3 December 2026"; `about.html`
+  and `terms.html` also name the source and its attribution requirement.
+- `tools/fetch-data.js` — `saProviders`/`saCountry`/`providersSource`
+  functions fetch Get Show per title (US + AE) from the RapidAPI host
+  with the `RAPIDAPI_KEY` env var (never committed; documented in
+  `.env.example` and `API.md`). A 404 or error for one title returns
+  `[]` and never aborts the refresh. Top-rated titles now get the same
+  treatment as trending titles. Without the key the script still runs
+  and bakes in TMDB providers only.
+- `API.md` — new §2 for Streaming Availability (why selected,
+  endpoints, auth, env vars, rate limits/pricing/limitations, how to
+  replace it); TMDB's watch-provider data is now documented as a
+  fallback. `README.md` — where-to-watch bullet, `RAPIDAPI_KEY` env
+  var, refresh command, commercial-use note.
+
+Tests run for this change (3 December 2026):
+
+- `npm test`: **54 passed, 0 failed** (8 new checks: `providers_sa`
+  shape + `providers_source` values for trending and top titles, at
+  least 20 trending titles with Streaming Availability providers,
+  detail rendering with price/link, TMDB fallback note, footer
+  attribution on all 10 pages, `meta.json` refresh record).
+- `node --check`: `public/js/app.js`, `tools/fetch-data.js`,
+  `test/smoke.js` — all pass.
+- Local server (port 3104): `/` **200**, `/detail.html?type=movie&id=238`
+  **200**, `/health` **200**.
+- Headless Chromium (Playwright, 1440×900): the Godfather detail page
+  renders the new provider list — **10 options** (6 US: The Roku
+  Channel addon HD, Paramount+ subscription HD, Apple TV buy HD
+  4.99 USD, Apple TV rent HD 3.99 USD, Pluto TV free, Apple TV addon
+  UHD; 4 UAE: Apple TV buy HD 54.99 AED, Netflix subscription, Apple TV
+  buy SD 34.99 AED, Apple TV rent HD 18.99 AED), each service name a
+  deep link to the service, plus the "Where-to-watch data from
+  Streaming Availability, fetched 3 December 2026" line. The
+  Avengers: Doomsday detail page (no providers in either source) shows
+  the honest "Not currently listed as streaming … looks unreleased"
+  message. **0 JavaScript page errors** (the only console entries were
+  resource loads the VM cannot reach — poster images via
+  `image.tmdb.org` and a favicon 404, both pre-existing and unrelated
+  to this change).
+- **Not verified:** a live Vercel deploy of this change has not been
+  run (the parent pushes, Vercel auto-deploys).

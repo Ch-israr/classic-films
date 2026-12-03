@@ -247,23 +247,43 @@
 
   /* ---------- Detail page ---------- */
   function providersHTML(item) {
+    var sa = item.providers_sa || {};
+    var saRegions = ["US", "AE"].filter(function (r) { return (sa[r] || []).length; });
+    if (saRegions.length) {
+      var html = "";
+      saRegions.forEach(function (region) {
+        html += "<p><strong>" + esc(region === "US" ? "United States" : "UAE") + ":</strong></p><ul class=\"providers\">";
+        (sa[region] || []).forEach(function (o) {
+          var bits = [esc(o.type || "")];
+          if (o.quality) bits.push(esc(o.quality.toUpperCase()));
+          if (o.price && o.price.formatted) bits.push(esc(o.price.formatted));
+          var label = esc(o.service || "Provider");
+          var inner = o.link
+            ? '<a href="' + esc(o.link) + '" target="_blank" rel="noopener">' + label + "</a>"
+            : label;
+          html += "<li>" + inner + " — " + bits.filter(Boolean).join(" &middot; ") + "</li>";
+        });
+        html += "</ul>";
+      });
+      return html + '<p class="small muted">Where-to-watch data from Streaming Availability, fetched 3 December 2026. Prices and availability change — the service link is the current source.</p>';
+    }
     var p = item.providers || {};
     var regions = Object.keys(p);
-    if (!regions.length) {
-      var unreleased = !item.rating || item.rating <= 0;
-      return "<p>" + (unreleased
-        ? "Not currently listed as streaming in the US or UAE — this title looks unreleased or cinema-only at the moment, so we are not inventing a provider for it. Check back, or open its TMDB page for the latest availability."
-        : "No streaming provider is listed for the US or UAE in the data we have (fetched 2 December 2026). It may be available to rent or buy — open its TMDB page for the latest availability.") + "</p>";
+    if (regions.length) {
+      var tmdbHtml = "";
+      regions.forEach(function (region) {
+        var r = p[region];
+        var services = (r.stream || []).join(", ");
+        tmdbHtml += "<p><strong>" + esc(region === "US" ? "United States" : region === "AE" ? "UAE" : region) + ":</strong> " +
+          (services ? "streaming on " + esc(services) : "available") +
+          (r.link ? ' — <a href="' + esc(r.link) + '" target="_blank" rel="noopener">see on TMDB watch</a>' : "") + "</p>";
+      });
+      return tmdbHtml + '<p class="small muted">Availability from TMDB watch providers, fetched 2 December 2026 (Streaming Availability had no listing for this title). Providers change — the TMDB link is the current source.</p>';
     }
-    var html = "";
-    regions.forEach(function (region) {
-      var r = p[region];
-      var services = (r.stream || []).join(", ");
-      html += "<p><strong>" + esc(region === "US" ? "United States" : region === "AE" ? "UAE" : region) + ":</strong> " +
-        (services ? "streaming on " + esc(services) : "available") +
-        (r.link ? ' — <a href="' + esc(r.link) + '" target="_blank" rel="noopener">see on TMDB watch</a>' : "") + "</p>";
-    });
-    return html + '<p class="small muted">Availability from TMDB watch providers, fetched 2 December 2026. Providers change — the TMDB link is the current source.</p>';
+    var unreleased = !item.rating || item.rating <= 0;
+    return "<p>" + (unreleased
+      ? "Not currently listed as streaming in the US or UAE — this title looks unreleased or cinema-only at the moment, so we are not inventing a provider for it. Check back, or open its TMDB page for the latest availability."
+      : "No streaming provider is listed for the US or UAE in the data we have (Streaming Availability, fetched 3 December 2026). It may be available to rent or buy — open its TMDB page for the latest availability.") + "</p>";
   }
 
   function initDetail(data) {

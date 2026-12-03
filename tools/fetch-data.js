@@ -1,14 +1,19 @@
 /* Refresh the baked-in catalogue data (public/data/*.json).
-   Usage:  TMDB_READ_ACCESS_TOKEN=<your Read Access Token> node tools/fetch-data.js
+   Usage:  TMDB_READ_ACCESS_TOKEN=<your Read Access Token> RAPIDAPI_KEY=<your RapidAPI key> node tools/fetch-data.js
    - Fetches TMDB trending (week) movies + TV, top-rated movies + TV, and
      details/credits for the 16 classics.
+   - Fetches where-to-watch data from the Streaming Availability API
+     (Movie of the Night, via RapidAPI) for every title, US + AE, and
+     stores it as providers_sa; the TMDB watch-provider data is kept as
+     a fallback for titles Streaming Availability has nothing for.
    - Verifies every classic's Internet Archive identifier live against
      archive.org/metadata: the item must exist, be mediatype "movies", and
      have a playable video file. A failed check aborts the run so a bad
      identifier can never be baked in silently.
-   - The token is read from the environment only and is never written to a
-     file. Without a token the script refuses to run; the site still works
-     from the data already baked in.
+   - Both keys are read from the environment only and are never written to
+     a file. Without the TMDB token the script refuses to run; without the
+     RapidAPI key it runs but bakes in TMDB providers only and says so.
+     The site still works from the data already baked in.
    Run it at most every few months — TMDB allows caching up to 6 months. */
 "use strict";
 
@@ -16,6 +21,8 @@ const fs = require("fs");
 const path = require("path");
 
 const TOKEN = process.env.TMDB_READ_ACCESS_TOKEN || "";
+const RAPIDAPI_KEY = process.env.RAPIDAPI_KEY || "";
+const SA_HOST = "streaming-availability.p.rapidapi.com";
 const TMDB = "https://api.themoviedb.org/3";
 const OUT = path.join(__dirname, "..", "public", "data");
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -99,9 +106,61 @@ async function providers(kind, id) {
   return out;
 }
 
+/* Streaming Availability Get Show, one country at a time.
+   Returns the option list for that country, or [] on a 404 / error —
+   a missing listing must never abort the whole refresh, and no provider
+   is ever invented. The key is env-only; without it, returns [] so the
+   caller falls back to the TMDB providers. */
+async function saCountry(kind, id, country) {
+  if (!RAPIDAPI_KEY) return [];
+  const url = `https://${SA_HOST}/shows/${kind}/${id}?country=${country}`;
+  let res;
+  try {
+    res = await fetch(url, { headers: { Accept: "application/json", "x-rapidapi-key": RAPIDAPI_KEY, "x-rapidapi-host": SA_HOST } });
+  } catch (e) {
+    console.warn(`Streaming Availability ${kind}/${id} ${country}: request failed (${e.message})`);
+    return [];
+  }
+  if (!res.ok) {
+    if (res.status !== 404) console.warn(`Streaming Availability ${kind}/${id} ${country}: HTTP ${res.status}`);
+    return [];
+  }
+  const data = await res.json();
+  const seen = new Set();
+  const out = [];
+  for (const e of ((data.streamingOptions || {})[country] || [])) {
+    const service = (e.service || {}).name;
+    if (!service) continue;
+    const key = [service, e.type, e.quality, JSON.stringify(e.price || null)].join("|");
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ service, type: e.type || null, quality: e.quality || null, price: e.price || null, link: e.link || null });
+    if (out.length >= 12) break;
+  }
+  return out;
+}
+
+async function saProviders(kind, id) {
+  const out = { US: [], AE: [] };
+  out.US = await saCountry(kind, id, "us");
+  await sleep(150);
+  out.AE = await saCountry(kind, id, "ae");
+  await sleep(150);
+  return out;
+}
+
+function providersSource(sa, tmdbProviders) {
+  if ((sa.US || []).length || (sa.AE || []).length) return "streaming-availability";
+  const p = tmdbProviders || {};
+  if (Object.values(p).some((r) => (r.stream || []).length)) return "tmdb";
+  return "none";
+}
+
 async function enrich(kind, item) {
   const d = await tmdb(`/${kind}/${item.id}`);
   await sleep(50);
+  const tmdbProviders = await providers(kind, item.id);
+  const sa = await saProviders(kind, item.id);
   const entry = {
     tmdb_id: item.id,
     kind,
@@ -113,7 +172,9 @@ async function enrich(kind, item) {
     genres: (d.genres || []).map((g) => g.name).slice(0, 3),
     poster_path: d.poster_path || item.poster_path,
     backdrop_path: d.backdrop_path || item.backdrop_path,
-    providers: await providers(kind, item.id),
+    providers: tmdbProviders,
+    providers_sa: sa,
+    providers_source: providersSource(sa, tmdbProviders),
     tmdb_url: `https://www.themoviedb.org/${kind}/${item.id}`,
   };
   if (kind === "movie") entry.runtime = d.runtime || null;
@@ -157,14 +218,19 @@ async function main() {
   }
   const topM = await tmdb("/movie/top_rated");
   const topT = await tmdb("/tv/top_rated");
-  const topMovies = (topM.results || []).slice(0, 10).map((r) => ({
-    tmdb_id: r.id, title: r.title, year: (r.release_date || "").slice(0, 4),
-    rating: Math.round((r.vote_average || 0) * 10) / 10, poster_path: r.poster_path,
-  }));
-  const topShows = (topT.results || []).slice(0, 10).map((r) => ({
-    tmdb_id: r.id, title: r.name, year: (r.first_air_date || "").slice(0, 4),
-    rating: Math.round((r.vote_average || 0) * 10) / 10, poster_path: r.poster_path,
-  }));
+  async function topEntry(kind, r) {
+    const sa = await saProviders(kind, r.id);
+    return {
+      tmdb_id: r.id, title: kind === "movie" ? r.title : r.name, year: ((kind === "movie" ? r.release_date : r.first_air_date) || "").slice(0, 4),
+      rating: Math.round((r.vote_average || 0) * 10) / 10, poster_path: r.poster_path,
+      providers_sa: sa,
+      providers_source: providersSource(sa, null),
+    };
+  }
+  const topMovies = [];
+  for (const r of (topM.results || []).slice(0, 10)) topMovies.push(await topEntry("movie", r));
+  const topShows = [];
+  for (const r of (topT.results || []).slice(0, 10)) topShows.push(await topEntry("tv", r));
 
   // 3. Classics: details + credits from TMDB, identifiers already verified.
   const classics = [];
@@ -209,13 +275,15 @@ async function main() {
   fs.mkdirSync(OUT, { recursive: true });
   const write = (name, obj) => fs.writeFileSync(path.join(OUT, name), JSON.stringify(obj, null, 1) + "\n");
   write("classics.json", { fetched: TODAY, source: "TMDB (api.themoviedb.org/3) + Internet Archive (archive.org/metadata, advancedsearch.php)", count: classics.length, classics });
-  write("trending.json", { fetched: TODAY, source: "TMDB trending/movie/week + trending/tv/week, enriched with /watch/providers for US and AE", movies, shows });
-  write("top.json", { fetched: TODAY, source: "TMDB /movie/top_rated + /tv/top_rated (page 1)", top_movies: topMovies, top_shows: topShows });
+  write("trending.json", { fetched: TODAY, source: "TMDB trending/movie/week + trending/tv/week, enriched with /watch/providers for US and AE", providers_fetched: TODAY, providers_source: "Streaming Availability API (Movie of the Night, via RapidAPI)", movies, shows });
+  write("top.json", { fetched: TODAY, source: "TMDB /movie/top_rated + /tv/top_rated (page 1)", providers_fetched: TODAY, providers_source: "Streaming Availability API (Movie of the Night, via RapidAPI)", top_movies: topMovies, top_shows: topShows });
   write("meta.json", { fetched: TODAY, site: "Classic Films", notes: [
     "TMDB data baked in on " + TODAY + " from api.themoviedb.org/3. TMDB allows caching up to 6 months; refresh with tools/fetch-data.js.",
+    "Where-to-watch data from the Streaming Availability API (Movie of the Night, via RapidAPI, Get Show per title for US and AE), fetched " + TODAY + ". The TMDB providers field is kept as a fallback for titles Streaming Availability has nothing for. See API.md.",
     "Trending titles with no watch providers and a 0.0 rating are unreleased/theatrical at fetch time; the site says so instead of inventing a provider.",
     "All 16 classics were verified live against archive.org/metadata: mediatype=movies and a playable MP4 file exist for each identifier.",
     "Posters are served from image.tmdb.org (TMDB image CDN) using the poster_path values in the data files.",
+    "Streaming Availability data is shown with attribution, as required when the data is shown publicly.",
   ] });
   console.log(`\nDone. Wrote ${classics.length} classics, ${movies.length} trending movies, ${shows.length} trending shows (fetched ${TODAY}).`);
 }

@@ -3,10 +3,11 @@
 Separate from the README. This file documents every API / external service
 the site uses, how each is integrated, and how to replace it.
 
-The site uses exactly two external services:
+The site uses exactly three external services:
 
-1. **TMDB** — catalogue data (titles, posters, ratings, overviews, watch providers).
-2. **Internet Archive** — the films themselves (public-domain video) and live search.
+1. **TMDB** — catalogue data (titles, posters, ratings, overviews).
+2. **Streaming Availability** — where-to-watch data (which services stream/rent/sell a title, per country, with prices and deep links).
+3. **Internet Archive** — the films themselves (public-domain video) and live search.
 
 It uses no other API. There is no analytics, no ads service, and no payment
 service.
@@ -35,7 +36,10 @@ rated 3.4, "Not Official", unstable). TMDB was the clear fit.
 
 - Search, movie/TV details, credits, images, trending, popular, top-rated,
   now-playing, genres, discover, and **watch providers** (which services
-  stream/rent/sell a title, per country).
+  stream/rent/sell a title, per country). The watch-provider data is now
+  kept only as a **fallback**: the detail page shows Streaming Availability
+  data first (see §2) and uses TMDB providers only when Streaming
+  Availability has no listing for a title.
 - Poster/backdrop **paths only** — full image URLs are built from the
   configuration endpoint: `https://image.tmdb.org/t/p/w500/<poster_path>`.
 - **It provides no video.** A TMDB-only site is a catalogue, not a player.
@@ -161,17 +165,19 @@ Watch providers — `GET /movie/27205/watch/providers`:
 
 ### How to replace TMDB
 
-- **Watchmode** (`https://api.watchmode.com/`, docs at the same host) is
-  the closest replacement for the where-to-watch part: it returns streaming
-  availability for 436 services in 54 countries, maps titles by IMDb/TMDB
-  id, and has a free Developer plan (2,500 credits/month, non-commercial,
-  attribution). It also returns title metadata, but its catalogue is
-  smaller than TMDB's for posters/ratings. Swap: replace the
-  `/movie/{id}/watch/providers` calls in `tools/fetch-data.js` and
-  `lib/proxy.js` with Watchmode `/v1/title/{id}/sources/?apiKey=…&regions=US,AE`
-  (key as `apiKey` query parameter, server-side only), and keep TMDB — or
-  use Watchmode's `/v1/search/` — for metadata. Watchmode's paid plans
-  start at $349/month and include commercial use.
+- **Streaming Availability** (see §2) is the replacement already in
+  use for the where-to-watch part, and **Watchmode**
+  (`https://api.watchmode.com/`, docs at the same host) is the closest
+  alternative to it: it returns streaming availability for 436 services
+  in 54 countries, maps titles by IMDb/TMDB id, and has a free Developer
+  plan (2,500 credits/month, non-commercial, attribution). It also
+  returns title metadata, but its catalogue is smaller than TMDB's for
+  posters/ratings. Swap: replace the `/movie/{id}/watch/providers` calls
+  in `tools/fetch-data.js` and `lib/proxy.js` with Watchmode
+  `/v1/title/{id}/sources/?apiKey=…&regions=US,AE` (key as `apiKey` query
+  parameter, server-side only), and keep TMDB — or use Watchmode's
+  `/v1/search/` — for metadata. Watchmode's paid plans start at
+  $349/month and include commercial use.
 - **OMDb** (`https://www.omdbapi.com/`) is a simpler replacement for
   ratings/overviews only (1,000 requests/day free, IMDb/Rotten Tomatoes/
   Metacritic ratings in one call, non-commercial). It has no posters of
@@ -184,7 +190,177 @@ Watch providers — `GET /movie/27205/watch/providers`:
 
 ---
 
-## 2. Internet Archive (archive.org)
+## 2. Streaming Availability (Movie of the Night)
+
+- **Official site:** https://www.movieofthenight.com/
+- **Documentation:** https://docs.movieofthenight.com/
+- **RapidAPI listing:** https://rapidapi.com/movie-of-the-night-movie-of-the-night-default/api/streaming-availability
+- **Direct API base:** https://api.movieofthenight.com/v4 (this site uses the RapidAPI host instead)
+
+### Why Streaming Availability was selected
+
+TMDB's watch-provider data is a flat list of streaming services per
+country — no rent/buy prices, no deep links, no quality, and it was going
+stale between refreshes. Streaming Availability returns all of that, in
+local currency, for 65 countries, and — unlike TMDB and Watchmode's free
+plans — it allows **commercial use on every plan, free included**, with
+attribution when the data is shown publicly. That matters if the site is
+ever monetised. Watchmode (evaluated 2 December 2026) is the closest
+alternative: free Developer plan 2,500 credits/month, non-commercial only,
+paid from $349/month. Streaming Availability's free plan was verified
+working live on 3 December 2026 (6/6 test calls, HTTP 200, via the
+connector `custom.streaming-availability`).
+
+### What it provides
+
+- **Get Show** — one movie or series by IMDb id (`tt0068646`) or TMDB id
+  (`movie/27205`, `tv/1396`), with title, overview, genres, cast, rating,
+  images, and `streamingOptions` keyed by country code. Each option has
+  the service, type (`subscription`, `rent`, `buy`, `free`, `addon`),
+  video quality, subtitles/audio, a deep link into the service, and a
+  price object (`amount`, `currency`, `formatted`) for rent/buy options.
+- **Search by title / by filters** — find shows by title, genre, year,
+  streaming catalogue and more (used only in testing, not baked in).
+- **It provides no video and no playback.** It is where-to-watch only.
+
+### How it is integrated
+
+- **Baked data (primary):** `tools/fetch-data.js` calls Get Show for
+  every catalogue title (44 titles: 12 trending movies + 12 trending
+  shows + 10 top movies + 10 top shows), once for `country=us` and once
+  for `country=ae` — 88 calls per refresh, well inside the free
+  1,000/month limit. The result is stored per title in
+  `public/data/trending.json` and `public/data/top.json` as
+  `providers_sa: { US: [...], AE: [...] }`, each option
+  `{ service, type, quality, price, link }`, plus `providers_source`
+  (`"streaming-availability"`, `"tmdb"` or `"none"`). The TMDB
+  `providers` field is kept unchanged as a fallback. The front end
+  (`public/js/app.js`, `providersHTML`) renders the Streaming
+  Availability options first, grouped by country, with type, quality and
+  price; it falls back to the TMDB list only when Streaming Availability
+  has nothing for that title, and says honestly when neither source has
+  anything. A 404 or other error for one title never aborts the refresh
+  and never invents a provider.
+- **Live proxy:** none. There is no `/api/streaming-availability/*`
+  proxy — the data is baked in like the TMDB catalogue, so no RapidAPI
+  key is ever sent to the browser and no per-visitor call burns the
+  monthly quota.
+- **Attribution:** every page footer carries "Where-to-watch data:
+  Streaming Availability, fetched 3 December 2026", the detail page
+  carries the same source line under the provider list, and `public/about.html`
+  names the source — as the terms require when data is shown publicly.
+- **First refresh:** 3 December 2026. Of the 44 titles, 40 have
+  Streaming Availability providers (40 in the US, 27 in the UAE,
+  158 options US + 40 AE in total); the 4 without — Avengers: Doomsday,
+  Violent Night 2, Dune: Part Three, Hexed — are unreleased titles with
+  no providers in either source. No title needed the TMDB fallback.
+
+### Endpoints used
+
+Base (RapidAPI): `https://streaming-availability.p.rapidapi.com` (all GET).
+
+| Endpoint | Used for |
+|---|---|
+| `/shows/{id}?country=us` | Get Show, US options (`{id}` = `tt…`, `movie/<tmdb_id>` or `tv/<tmdb_id>`) |
+| `/shows/{id}?country=ae` | Get Show, UAE options |
+| `/shows/search/title?country=us&title=…` | Title search (tested only) |
+| `/shows/search/filters?country=us&catalogs=…&show_type=…` | Filter search (tested only) |
+
+### Request / response examples
+
+Request (refresh script only, server-side):
+
+```
+GET https://streaming-availability.p.rapidapi.com/shows/movie/27205?country=ae
+x-rapidapi-key: <RAPIDAPI_KEY>
+x-rapidapi-host: streaming-availability.p.rapidapi.com
+Accept: application/json
+```
+
+Response (abridged — Inception, UAE):
+
+```json
+{
+  "title": "Inception",
+  "releaseYear": 2010,
+  "rating": 86,
+  "tmdbId": "movie/27205",
+  "imdbId": "tt1375666",
+  "streamingOptions": {
+    "ae": [
+      { "service": { "name": "Apple TV" }, "type": "rent", "quality": "hd",
+        "price": { "amount": "18.99", "currency": "AED", "formatted": "18.99 AED" },
+        "link": "https://tv.apple.com/ae/movie/inception/…" },
+      { "service": { "name": "Apple TV" }, "type": "buy", "quality": "hd",
+        "price": { "amount": "54.99", "currency": "AED", "formatted": "54.99 AED" },
+        "link": "https://tv.apple.com/ae/movie/inception/…" }
+    ]
+  }
+}
+```
+
+### Authentication
+
+- **RapidAPI key** — the user's RapidAPI key, sent as the
+  `x-rapidapi-key` header with `x-rapidapi-host:
+  streaming-availability.p.rapidapi.com`. The same key works for any
+  RapidAPI API the user subscribes to; it is **not** a Movie of the Night
+  direct key (the direct API uses an `X-API-Key` header instead and is
+  not used here).
+- The key lives in the environment variable `RAPIDAPI_KEY` only, read by
+  `tools/fetch-data.js`. It is never in a file, never in a URL, and never
+  sent to the browser. Without it the refresh script still runs but bakes
+  in TMDB providers only and says so.
+
+### Environment variables
+
+| Variable | Value |
+|---|---|
+| `RAPIDAPI_KEY` | RapidAPI key for Streaming Availability (needed only for the data refresh) |
+| `TMDB_READ_ACCESS_TOKEN` | TMDB Read Access Token (see §1) |
+
+### Rate limits, pricing, limitations
+
+- **Pricing (RapidAPI):** free Basic plan **1,000 requests/month, hard
+  limit**, 1,000 requests/hour rate limit. Pro $69/month for 25,000,
+  Ultra $139 for 100,000, Mega $399 for 1,000,000. No overage fees —
+  the quota is a hard stop.
+- **Commercial use:** allowed on **every plan, free included**, with
+  attribution when the data is shown publicly.
+- **Usage by this site:** 88 calls per full refresh (44 titles × 2
+  countries). At one refresh every few months this is a small fraction of
+  the free quota. There are no per-visitor calls, so the quota cannot be
+  burned by traffic.
+- **Limitations:** availability and prices change — the baked data goes
+  stale between refreshes, so refresh every few months and keep the
+  "fetched 3 December 2026" date honest. A title can have options in the
+  US and none in the UAE (or vice versa); the page shows each country
+  separately. Search endpoints return a plain list for title search but
+  an object with `shows`/`hasMore` for filter search — the test helper
+  handles both.
+
+### How to replace Streaming Availability
+
+- **Watchmode** (`https://api.watchmode.com/`) is the closest
+  replacement for the where-to-watch part: `GET /v1/title/{id}/sources/?apiKey=…&regions=US,AE`
+  returns streaming sources by IMDb/TMDB id. Free Developer plan 2,500
+  credits/month, non-commercial with attribution; paid from $349/month
+  for commercial use. Swap: replace the `saProviders`/`saCountry`
+  functions in `tools/fetch-data.js` with Watchmode calls and map its
+  source objects into the same `providers_sa` shape
+  (`{ service, type, quality, price, link }`); the front end and the
+  baked JSON shape stay the same.
+- **TMDB watch providers** are already the fallback in this codebase —
+  removing Streaming Availability entirely just means deleting the
+  `providers_sa` fetch and letting `providersHTML` use `providers`
+  (it already does when `providers_sa` is empty).
+- In all cases: change only `tools/fetch-data.js` (what is fetched); the
+  baked JSON shape and the front end stay the same if you keep the same
+  field names.
+
+---
+
+## 3. Internet Archive (archive.org)
 
 - **Official site:** https://archive.org/
 - **Advanced Search API:** https://archive.org/advancedsearch.php

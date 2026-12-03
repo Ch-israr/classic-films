@@ -17,8 +17,12 @@ content and the model are this site's own, legal ones:
   Archive page instead. There is no pop-up/modal player.
 - **New movies and series are a TMDB catalogue only.** They never play on
   this site. Each title page shows its rating, overview and runtime, and
-  where it streams in the US and UAE where TMDB reports it. Unreleased or
-  cinema-only titles say so honestly instead of inventing a provider.
+  where it streams in the US and UAE — from the Streaming Availability API
+  (Movie of the Night, fetched 3 December 2026), with TMDB watch-provider
+  data kept as a fallback. Each option shows the service, type
+  (subscription / rent / buy / free / add-on), quality and price in local
+  currency, with a deep link. Unreleased or cinema-only titles say so
+  honestly instead of inventing a provider.
 - **No downloads of copyrighted films, no torrents, no piracy links, no
   unlicensed embeds.** Ever.
 
@@ -37,6 +41,7 @@ it reads the baked-in catalogue in `public/data/*.json`.
 | Variable | Required? | What it is |
 |---|---|---|
 | `TMDB_READ_ACCESS_TOKEN` | No | TMDB API Read Access Token (v4 auth) — the long token from TMDB account settings → API. Enables live TMDB lookups through `/api/tmdb/*` and the data refresh script. Without it the site uses baked data and `/api/tmdb/*` answers 503. |
+| `RAPIDAPI_KEY` | No | RapidAPI key for the Streaming Availability API (Movie of the Night, free Basic plan: 1,000 requests/month). Used only by `tools/fetch-data.js` to refresh where-to-watch data. Without it the refresh bakes in TMDB watch providers only. |
 | `PORT` | No | Port for the Express server (default `3000`). Render injects its own `PORT` — do not set it there. |
 | `NODE_ENV` | No | `production` on Render; `development` locally. |
 
@@ -91,13 +96,17 @@ limitations and how to swap providers — is in **`API.md`** (separate file).
 TMDB allows caching for up to 6 months. To refresh the baked data:
 
 ```bash
-TMDB_READ_ACCESS_TOKEN=<your Read Access Token> npm run fetch-data
+TMDB_READ_ACCESS_TOKEN=<your Read Access Token> RAPIDAPI_KEY=<your RapidAPI key> npm run fetch-data
 ```
 
 The script verifies every Archive identifier live first and aborts if any
 check fails, then rewrites `public/data/*.json` and updates the fetch date.
-After refreshing, also update the "fetched 2 December 2026" wording in the
-page footers and detail-page copy if the date has changed.
+It fetches where-to-watch data from Streaming Availability for every title
+(US + AE, 88 calls — well inside the free 1,000/month limit); a title with
+no listing in either source is recorded honestly with
+`providers_source: "none"`. After refreshing, also update the "fetched
+2 December 2026" / "fetched 3 December 2026" wording in the page footers
+and detail-page copy if the dates have changed.
 
 ## Watch page
 
@@ -192,4 +201,6 @@ were not run — only local build/runtime and config syntax were verified).
   each film's page.
 - TMDB's free licence is for **non-commercial** use with attribution
   (attribution is in the footer). Commercial use needs a separate TMDB
-  agreement — see `API.md`.
+  agreement — see `API.md`. Streaming Availability, by contrast, allows
+  commercial use on every plan including the free one, with attribution
+  (also in the footer).
